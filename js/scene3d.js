@@ -1,0 +1,507 @@
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { buildHiCapa3D } from './pistolGeometry.js';
+import { updatePartMaterialInPlace, resolveSpecColorHex } from './materials.js';
+import { STANDARD_BOX } from './ipscRules.js';
+
+function buildAuroraBackdropTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext('2d');
+
+  // Deep cosmos base
+  const base = ctx.createLinearGradient(0, 0, 512, 512);
+  base.addColorStop(0, '#100a2e');
+  base.addColorStop(0.5, '#0d1233');
+  base.addColorStop(1, '#08162d');
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Soft violet-magenta upper-left glow
+  const g1 = ctx.createRadialGradient(95, 95, 10, 95, 95, 290);
+  g1.addColorStop(0, 'rgba(168, 85, 247, 0.42)');
+  g1.addColorStop(0.5, 'rgba(124, 58, 237, 0.16)');
+  g1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Electric cyan-blue right glow
+  const g2 = ctx.createRadialGradient(430, 150, 10, 430, 150, 280);
+  g2.addColorStop(0, 'rgba(34, 211, 238, 0.34)');
+  g2.addColorStop(0.5, 'rgba(37, 99, 235, 0.15)');
+  g2.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = g2;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Bottom center indigo-violet horizon bounce
+  const g3 = ctx.createRadialGradient(256, 470, 10, 256, 470, 270);
+  g3.addColorStop(0, 'rgba(139, 92, 246, 0.36)');
+  g3.addColorStop(0.55, 'rgba(59, 130, 246, 0.14)');
+  g3.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = g3;
+  ctx.fillRect(0, 0, 512, 512);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+/**
+ * Custom High-Contrast Gunsmith Studio Softbox Environment (baked once into PMREM).
+ * Produces sharp overhead light-strip reflections & crisp metallic edges on CNC aluminum/TiN/steel.
+ */
+function buildStudioEnvironment(renderer) {
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0x0c1018);
+
+  const addPanel = (w, h, color, intensity, pos, rot) => {
+    const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(...pos);
+    mesh.rotation.set(...rot);
+    envScene.add(mesh);
+  };
+
+  // Main overhead dual studio light strips (creates classic gun-photography specular streaks along slide & barrel)
+  addPanel(32, 5.5, 0xffffff, 4.2, [0, 18, -4], [Math.PI / 2, 0, 0]);
+  addPanel(28, 3.2, 0xfff3de, 3.0, [2, 16, 8], [Math.PI / 2 + 0.3, 0, 0]);
+
+  // Front-left key softbox
+  addPanel(16, 12, 0xfff8ee, 2.4, [14, 8, -18], [0, -0.6, 0]);
+
+  // Cool tactical cyan/blue rim panel (rear-right highlights along slide chamfers)
+  addPanel(20, 10, 0x6cb4ff, 2.6, [-16, 7, 16], [0, Math.PI * 0.75, 0]);
+
+  // Warm subtle floor bounce strip (illuminates trigger guard undercut & flared magwell underside)
+  addPanel(26, 14, 0xd4a450, 0.9, [0, -14, -4], [-Math.PI / 2, 0, 0]);
+
+  // Side accent strips for crisp CNC serration highlights
+  addPanel(18, 4, 0xdce8ff, 1.8, [-18, 2, -10], [0, Math.PI / 3, 0]);
+  addPanel(14, 4, 0xffe4bd, 1.5, [18, 1, 10], [0, -Math.PI * 0.65, 0]);
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envTex = pmrem.fromScene(envScene, 0.025).texture;
+  pmrem.dispose();
+  envScene.traverse((o) => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) o.material.dispose();
+  });
+  return envTex;
+}
+
+/**
+ * High-FPS Three.js Studio Scene Controller
+ * Optimizations:
+ * - On-demand rendering (0% GPU when idle; 60fps during orbit/explode/blowback)
+ * - No preserveDrawingBuffer copy penalty (on-demand sync render for screenshots)
+ * - 1024x1024 shadow map with manual shadowMap.needsUpdate (no idle shadow redraws)
+ * - In-place PBR material updates for instant lag-free color/slider customization
+ */
+
+const CAMERA_PRESETS = {
+  hero:   { pos: [18.5, 9.8, -42.5], target: [1.0, -1.0, 0.0] },
+  left:   { pos: [0.8, -0.4, -44.0], target: [0.8, -1.0, 0.0] },
+  right:  { pos: [0.8, -0.4, 44.0],  target: [0.8, -1.0, 0.0] },
+  top:    { pos: [0.8, 40.0, -5.0],  target: [0.8, 0.5, 0.0] },
+  ads:    { pos: [-26.0, 5.2, 0.0],  target: [6.0, 4.4, 0.0] },
+  muzzle: { pos: [35.0, 5.8, -16.0], target: [0.5, -0.4, 0.0] },
+};
+
+export class PistolStudio3D {
+  constructor(container) {
+    this.container = container;
+    this.explodeTarget = 0;
+    this.explodeCurrent = 0;
+    this.blowbackProgress = -1;
+    this.autoCycle = false;
+    this.autoRotate = false;
+    this.showBox = false;
+    this.boxFits = true;
+    this.camLerp = null;
+    this.pistolData = null;
+    this.needsRender = true;
+    this.dampingFrames = 0;
+
+    this._initScene();
+    this._initLights();
+    this._initStage();
+    this._initStandardBoxGauge();
+    this._bindResize();
+    this._animate();
+  }
+
+  requestRender(withShadow = false) {
+    this.needsRender = true;
+    if (withShadow && this.renderer) {
+      this.renderer.shadowMap.needsUpdate = true;
+    }
+  }
+
+  _initScene() {
+    const w = this.container.clientWidth || 960;
+    const h = this.container.clientHeight || 620;
+
+    this.scene = new THREE.Scene();
+    this.scene.background = buildAuroraBackdropTexture();
+
+    this.camera = new THREE.PerspectiveCamera(36, w / h, 0.5, 160);
+    this.camera.position.set(...CAMERA_PRESETS.hero.pos);
+
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: false,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: false,
+    });
+    this.renderer.setSize(w, h);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.16;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;
+    this.renderer.shadowMap.needsUpdate = true;
+    this.container.appendChild(this.renderer.domElement);
+
+    // High-contrast Gunsmith Studio Softbox IBL reflections (baked once, zero FPS cost!)
+    this.scene.environment = buildStudioEnvironment(this.renderer);
+
+    this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.09;
+    this.controls.minDistance = 12;
+    this.controls.maxDistance = 68;
+    this.controls.maxPolarAngle = Math.PI * 0.85;
+    this.controls.target.set(...CAMERA_PRESETS.hero.target);
+    this.controls.update();
+
+    this.controls.addEventListener('change', () => {
+      this.needsRender = true;
+      this.dampingFrames = 18;
+    });
+    this.controls.addEventListener('start', () => {
+      this.camLerp = null;
+      this.needsRender = true;
+      this.dampingFrames = 24;
+    });
+
+    this.clock = new THREE.Clock();
+  }
+
+  _initLights() {
+    const key = new THREE.DirectionalLight(0xfff5e8, 2.2);
+    key.position.set(14, 22, -16);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.near = 4;
+    key.shadow.camera.far = 58;
+    const d = 18;
+    key.shadow.camera.left = -d;
+    key.shadow.camera.right = d;
+    key.shadow.camera.top = d;
+    key.shadow.camera.bottom = -d;
+    key.shadow.bias = -0.0005;
+    this.scene.add(key);
+
+    const rim = new THREE.DirectionalLight(0x7cb8ff, 1.45);
+    rim.position.set(-18, 12, 18);
+    this.scene.add(rim);
+
+    const fill = new THREE.DirectionalLight(0xffd2a6, 0.7);
+    fill.position.set(8, -10, 12);
+    this.scene.add(fill);
+
+    this.scene.add(new THREE.HemisphereLight(0xdbe8ff, 0x181c26, 0.55));
+  }
+
+  _initStage() {
+    const floorY = -9.6;
+    const floorGeo = new THREE.CircleGeometry(34, 48);
+    const floorMat = new THREE.MeshStandardMaterial({
+      color: 0x111530,
+      metalness: 0.25,
+      roughness: 0.42,
+      transparent: true,
+      opacity: 0.48,
+    });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = floorY;
+    floor.receiveShadow = true;
+    this.scene.add(floor);
+
+    const grid = new THREE.GridHelper(48, 28, 0x6366f1, 0x262d54);
+    grid.material.transparent = true;
+    grid.material.opacity = 0.36;
+    grid.position.y = floorY + 0.02;
+    this.scene.add(grid);
+
+    const ringGeo = new THREE.RingGeometry(10.8, 11.12, 64);
+    const ringMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.38,
+      side: THREE.DoubleSide,
+    });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = floorY + 0.04;
+    this.scene.add(ring);
+
+    const outerRingGeo = new THREE.RingGeometry(11.35, 11.46, 64);
+    const outerRingMat = new THREE.MeshBasicMaterial({
+      color: 0xa855f7,
+      transparent: true,
+      opacity: 0.28,
+      side: THREE.DoubleSide,
+    });
+    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
+    outerRing.rotation.x = -Math.PI / 2;
+    outerRing.position.y = floorY + 0.045;
+    this.scene.add(outerRing);
+  }
+
+  _initStandardBoxGauge() {
+    const len = STANDARD_BOX.lengthMm / 10;
+    const h = STANDARD_BOX.heightMm / 10;
+    const w = STANDARD_BOX.widthMm / 10;
+
+    this.boxGroup = new THREE.Group();
+    const boxGeo = new THREE.BoxGeometry(len, h, w);
+
+    this.boxFillMat = new THREE.MeshBasicMaterial({
+      color: 0x22c55e,
+      transparent: true,
+      opacity: 0.08,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    this.boxGroup.add(new THREE.Mesh(boxGeo, this.boxFillMat));
+
+    const edges = new THREE.EdgesGeometry(boxGeo);
+    this.boxEdgeMat = new THREE.LineBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.85 });
+    this.boxGroup.add(new THREE.LineSegments(edges, this.boxEdgeMat));
+
+    this.boxGroup.position.set(-0.2, -1.1, 0);
+    this.boxGroup.visible = false;
+    this.scene.add(this.boxGroup);
+  }
+
+  rebuildPistol(config, fitsStandardBox = true) {
+    if (this.pistolData?.root) {
+      this.scene.remove(this.pistolData.root);
+      const disposedMats = new Set();
+      this.pistolData.root.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          const list = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const m of list) {
+            if (!disposedMats.has(m)) {
+              disposedMats.add(m);
+              m.dispose();
+            }
+          }
+        }
+      });
+    }
+
+    this.pistolData = buildHiCapa3D(config);
+    this.scene.add(this.pistolData.root);
+    this.setStandardBoxStatus(fitsStandardBox);
+    this._applyPose(this.explodeCurrent, 0);
+    this.requestRender(true);
+  }
+
+  /**
+   * Instant zero-rebuild material update when user clicks swatches or drags sliders!
+   * Returns true if updated in-place, false if caller should fall back to rebuildPistol().
+   */
+  updateMaterialSlot(slotKey, config) {
+    const slots = this.pistolData?.materialSlots;
+    if (!slots || !slots[slotKey]) return false;
+
+    const spec = config.finishes?.[slotKey];
+    const insertHex = resolveSpecColorHex(config.finishes?.gripInsert);
+    const ok = updatePartMaterialInPlace(slots[slotKey].mat, spec, slots[slotKey].surface, { insertHex });
+    if (!ok) return false;
+
+    // Keep smooth trigger-guard/ear alloy synced with main grip finish
+    if (slotKey === 'grip' && slots.gripSmooth) {
+      if (!updatePartMaterialInPlace(slots.gripSmooth.mat, spec, slots.gripSmooth.surface)) return false;
+    }
+    // When changing gripInsert color on INF NEXUS, re-blend the live dual-color NEXUS bio-wave texture!
+    if (slotKey === 'gripInsert' && slots.grip && slots.grip.surface === 'nexus_wave') {
+      if (!updatePartMaterialInPlace(slots.grip.mat, config.finishes?.grip, 'nexus_wave', { insertHex })) return false;
+    }
+
+    // If two-tone is OFF for slide or frame, mirror main color to accent material
+    if (slotKey === 'slide' && !config.twoTone?.slide && slots.slideAccent) {
+      if (!updatePartMaterialInPlace(slots.slideAccent.mat, spec, null)) return false;
+    }
+    if (slotKey === 'frame' && !config.twoTone?.frame && slots.frameAccent) {
+      if (!updatePartMaterialInPlace(slots.frameAccent.mat, spec, null)) return false;
+    }
+
+    this.requestRender(false);
+    return true;
+  }
+
+  setStandardBoxVisible(visible) {
+    this.showBox = visible;
+    this.boxGroup.visible = visible;
+    this.requestRender(false);
+  }
+
+  setStandardBoxStatus(fits) {
+    this.boxFits = fits;
+    const col = fits ? 0x22c55e : 0xef4444;
+    this.boxFillMat.color.setHex(col);
+    this.boxEdgeMat.color.setHex(col);
+    this.requestRender(false);
+  }
+
+  setExplode(amount) {
+    this.explodeTarget = Math.max(0, Math.min(1, amount));
+    this.requestRender(true);
+  }
+
+  setAutoRotate(enabled) {
+    this.autoRotate = enabled;
+    this.controls.autoRotate = enabled;
+    this.controls.autoRotateSpeed = 1.6;
+    this.requestRender(false);
+  }
+
+  triggerBlowback() {
+    this.blowbackProgress = 0;
+    this.requestRender(false);
+  }
+
+  setAutoCycle(enabled) {
+    this.autoCycle = enabled;
+    if (enabled && this.blowbackProgress < 0) {
+      this.blowbackProgress = 0;
+    }
+    this.requestRender(false);
+  }
+
+  setCameraPreset(name) {
+    const preset = CAMERA_PRESETS[name];
+    if (!preset) return;
+    this.camLerp = {
+      startPos: this.camera.position.clone(),
+      endPos: new THREE.Vector3(...preset.pos),
+      startTarget: this.controls.target.clone(),
+      endTarget: new THREE.Vector3(...preset.target),
+      t: 0,
+    };
+    this.requestRender(false);
+  }
+
+  captureScreenshotDataUrl() {
+    this.renderer.shadowMap.needsUpdate = true;
+    this.renderer.render(this.scene, this.camera);
+    return this.renderer.domElement.toDataURL('image/png');
+  }
+
+  _applyPose(explodeAmt, recoilAmt) {
+    if (!this.pistolData) return;
+    const { assemblies, rmrRidesSlide, root } = this.pistolData;
+
+    for (const [key, grp] of Object.entries(assemblies)) {
+      if (key === 'hammerPivot') continue;
+      if (!grp.userData.homePos || !grp.userData.explodeOffset) continue;
+      grp.position.copy(grp.userData.homePos).addScaledVector(grp.userData.explodeOffset, explodeAmt);
+    }
+
+    const slideStroke = recoilAmt * 3.85;
+    if (assemblies.slide) assemblies.slide.position.x -= slideStroke;
+    if (assemblies.slideRacker) assemblies.slideRacker.position.x -= slideStroke;
+    if (assemblies.ironSights && !this.pistolData.isSplitSlide) assemblies.ironSights.position.x -= slideStroke;
+    if (rmrRidesSlide && assemblies.optic) assemblies.optic.position.x -= slideStroke;
+    if (assemblies.trigger) assemblies.trigger.position.x -= recoilAmt * 0.45;
+    if (assemblies.hammerPivot) assemblies.hammerPivot.rotation.z = recoilAmt * 0.95;
+    root.rotation.z = recoilAmt * 0.055;
+  }
+
+  _bindResize() {
+    const onResize = () => {
+      const w = this.container.clientWidth;
+      const h = this.container.clientHeight;
+      if (!w || !h) return;
+      this.camera.aspect = w / h;
+      this.camera.updateProjectionMatrix();
+      this.renderer.setSize(w, h);
+      this.requestRender(false);
+    };
+    window.addEventListener('resize', onResize);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(onResize).observe(this.container);
+    }
+  }
+
+  _animate() {
+    requestAnimationFrame(() => this._animate());
+    const dt = Math.min(this.clock.getDelta(), 0.05);
+
+    let activeAnim = false;
+
+    // Camera fly-to
+    if (this.camLerp) {
+      activeAnim = true;
+      this.camLerp.t += dt * 3.4;
+      const ease = 1 - Math.pow(1 - Math.min(this.camLerp.t, 1), 3);
+      this.camera.position.lerpVectors(this.camLerp.startPos, this.camLerp.endPos, ease);
+      this.controls.target.lerpVectors(this.camLerp.startTarget, this.camLerp.endTarget, ease);
+      if (this.camLerp.t >= 1) this.camLerp = null;
+    }
+
+    // Exploded View smooth lerp
+    const explodeDiff = this.explodeTarget - this.explodeCurrent;
+    if (Math.abs(explodeDiff) > 0.002) {
+      activeAnim = true;
+      this.explodeCurrent += explodeDiff * Math.min(1, dt * 8.0);
+      this.renderer.shadowMap.needsUpdate = true;
+    } else if (this.explodeCurrent !== this.explodeTarget) {
+      this.explodeCurrent = this.explodeTarget;
+      activeAnim = true;
+      this.renderer.shadowMap.needsUpdate = true;
+    }
+
+    // Blowback recoil animation
+    let recoilAmt = 0;
+    if (this.blowbackProgress >= 0) {
+      activeAnim = true;
+      this.blowbackProgress += dt * (this.autoCycle ? 2.6 : 4.2);
+      if (this.blowbackProgress >= 1) {
+        this.blowbackProgress = this.autoCycle ? 0 : -1;
+        recoilAmt = 0;
+      } else {
+        const p = this.blowbackProgress;
+        recoilAmt = p < 0.28 ? Math.sin((p / 0.28) * (Math.PI / 2)) : Math.cos(((p - 0.28) / 0.72) * (Math.PI / 2));
+      }
+    }
+
+    if (this.autoRotate) {
+      activeAnim = true;
+    }
+
+    if (this.dampingFrames > 0) {
+      this.dampingFrames--;
+      activeAnim = true;
+    }
+
+    if (!activeAnim && !this.needsRender) {
+      return; // Idle: 0% GPU work!
+    }
+
+    if (activeAnim) {
+      this._applyPose(this.explodeCurrent, recoilAmt);
+    }
+
+    this.controls.update();
+    this.renderer.render(this.scene, this.camera);
+    this.needsRender = false;
+  }
+}

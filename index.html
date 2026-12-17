@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HK IPSC 3D Hi-Capa 2011 客製化改裝工坊 × J.K. ARMY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Static GPU-free Glassmorphism Aurora Backdrop -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand-area">
+      <div class="brand-logo">IPSC</div>
+      <div>
+        <h1>HK IPSC Hi-Capa 2011 <span>3D STUDIO</span></h1>
+        <p class="brand-sub">香港實用射擊氣槍客製化設計器 × J.K. ARMY 實物零件庫</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" role="tablist">
+      <button id="tabBtnStudio" class="nav-tab active" data-tab="studio">🔫 3D 手槍設計器</button>
+      <button id="tabBtnCatalog" class="nav-tab" data-tab="catalog">📦 HK IPSC 零件總表 <span id="catalogCountBadge" class="count-pill">--</span></button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="segmented" title="切換顯示幣別">
+        <button id="btnCurrHkd" class="seg-btn active">HKD</button>
+        <button id="btnCurrUsd" class="seg-btn">USD</button>
+      </div>
+      <button id="btnRandomize" class="btn btn-ghost btn-sm" title="隨機配色靈感">🎲 隨機配色</button>
+      <button id="btnShareUrl" class="btn btn-ghost btn-sm" title="複製設計分享連結">🔗 分享設計</button>
+      <button id="btnLoadJson" class="btn btn-ghost btn-sm" title="載入已存檔的 JSON 設計">📂 載入</button>
+      <input id="fileLoadJson" type="file" accept=".json" hidden />
+    </div>
+  </header>
+
+  <!-- VIEW 1: 3D CUSTOMIZER STUDIO -->
+  <main id="viewStudio" class="studio-layout">
+    <!-- LEFT PANEL: PART STYLES & MATERIAL STUDIO -->
+    <aside class="panel panel-left">
+      <div class="panel-section compact-row">
+        <div class="control-block">
+          <label class="field-label">HK IPSC 組別模式</label>
+          <div class="segmented full-width">
+            <button id="btnDivOpen" class="seg-btn active">🏁 Open 公開組</button>
+            <button id="btnDivStandard" class="seg-btn">🎯 Standard 標準組</button>
+          </div>
+        </div>
+        <div class="control-block small-block">
+          <label class="field-label">滑套長度</label>
+          <div class="segmented full-width">
+            <button id="btnLen51" class="seg-btn active">5.1"</button>
+            <button id="btnLen43" class="seg-btn">4.3"</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-tabs" id="partTabs"></div>
+
+      <div class="panel-scroll" id="partEditorContainer">
+        <!-- Dynamically rendered active part styles + PBR color/material studio -->
+      </div>
+    </aside>
+
+    <!-- CENTER VIEWPORT: THREE.JS 3D STAGE -->
+    <section class="viewport-stage">
+      <div id="canvasContainer" class="canvas-container"></div>
+
+      <!-- Top HUD Row: Compliance + Presets (never overlaps) -->
+      <div class="hud-top-row">
+        <div class="hud-compliance" id="complianceHud"></div>
+        <div class="hud-presets" id="presetButtons"></div>
+      </div>
+
+      <!-- Bottom 3D Interactive Dock -->
+      <div class="hud-dock">
+        <div class="dock-group">
+          <span class="dock-label">視角</span>
+          <button class="dock-btn" data-cam="hero">3/4</button>
+          <button class="dock-btn" data-cam="left">左</button>
+          <button class="dock-btn" data-cam="right">右</button>
+          <button class="dock-btn" data-cam="top">俯視</button>
+          <button class="dock-btn" data-cam="ads">瞄準</button>
+          <button class="dock-btn" data-cam="muzzle">槍口</button>
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-group">
+          <button id="btnBlowback" class="dock-btn dock-accent">🔥 試射</button>
+          <button id="btnAutoCycle" class="dock-btn" title="連續循環滑套動作">🔁 循環</button>
+          <button id="btnBoxToggle" class="dock-btn" title="顯示 225×150×45mm Standard 量盒">📦 盒規框</button>
+          <button id="btnAutoRotate" class="dock-btn" title="360° 自動旋轉展示">🔄 旋轉</button>
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <div class="dock-group explode-group">
+          <button id="btnExplodeToggle" class="dock-btn">💥 爆炸圖</button>
+          <input id="sliderExplode" type="range" min="0" max="100" value="0" title="調整零件爆炸拆解程度" />
+        </div>
+
+        <div class="dock-divider"></div>
+
+        <button id="btnScreenshot" class="dock-btn dock-gold" title="下載高清 3D 設計截圖">📸 截圖</button>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: LIVE BOM & INTERNAL UPGRADES -->
+    <aside class="panel panel-right">
+      <div class="bom-header">
+        <div>
+          <span class="field-label">實時配單總價 (JK ARMY)</span>
+          <div class="bom-total-row">
+            <strong id="bomTotalPrimary">HK$0</strong>
+            <small id="bomTotalSecondary">US$0.00</small>
+          </div>
+        </div>
+        <span id="bomCountTag" class="count-pill">0 件</span>
+      </div>
+
+      <div class="bom-scroll" id="bomListContainer"></div>
+
+      <div class="bom-footer">
+        <button id="btnCopyBom" class="btn btn-ghost btn-sm">📋 複製配單</button>
+        <button id="btnExportBomCsv" class="btn btn-ghost btn-sm">⬇ CSV</button>
+        <button id="btnSaveJson" class="btn btn-gold btn-sm">💾 儲存設計</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- VIEW 2: FULL CURATED HK IPSC PARTS CATALOG -->
+  <section id="viewCatalog" class="catalog-view hidden"></section>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast hidden"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

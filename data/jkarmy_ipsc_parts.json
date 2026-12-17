@@ -1,0 +1,2916 @@
+{
+  "source": "https://shop.jkarmy.com",
+  "currencyRateHkd": 7.8,
+  "generatedAt": "2026-12-18T00:49:56+08:00",
+  "totalParts": 112,
+  "categories": [
+    {
+      "key": "slides",
+      "labelZh": "滑套 Slides",
+      "labelEn": "Slides",
+      "slot": "slide"
+    },
+    {
+      "key": "frames",
+      "labelZh": "下身槍架 Frames",
+      "labelEn": "Frames",
+      "slot": "frame"
+    },
+    {
+      "key": "grips",
+      "labelZh": "握把 Grips",
+      "labelEn": "Grips",
+      "slot": "grip"
+    },
+    {
+      "key": "outer_barrels",
+      "labelZh": "外管 Outer Barrels",
+      "labelEn": "Outer Barrels",
+      "slot": "outerBarrel"
+    },
+    {
+      "key": "compensators",
+      "labelZh": "槍口制退器 Compensators",
+      "labelEn": "Compensators",
+      "slot": "compensator"
+    },
+    {
+      "key": "magwells",
+      "labelZh": "彈匣井 Magwells",
+      "labelEn": "Magwells",
+      "slot": "magwell"
+    },
+    {
+      "key": "triggers",
+      "labelZh": "扳機 Triggers",
+      "labelEn": "Triggers",
+      "slot": "trigger"
+    },
+    {
+      "key": "hammers_safeties",
+      "labelZh": "擊鎚與保險 Hammers & Safeties",
+      "labelEn": "Hammers & Safeties",
+      "slot": "hammer"
+    },
+    {
+      "key": "sights",
+      "labelZh": "光纖準星照門 Fiber Sights",
+      "labelEn": "Iron / Fiber Sights",
+      "slot": "ironSights"
+    },
+    {
+      "key": "optics_mounts",
+      "labelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "labelEn": "Optics & Mounts",
+      "slot": "optic"
+    },
+    {
+      "key": "controls",
+      "labelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "labelEn": "Rackers & Thumb Rests",
+      "slot": "controls"
+    },
+    {
+      "key": "magazines",
+      "labelZh": "彈匣與加長底板 Mags & Base Pads",
+      "labelEn": "Magazines & Base Pads",
+      "slot": "magBasePad"
+    },
+    {
+      "key": "internals",
+      "labelZh": "IPSC 必改內部件 Internal Upgrades",
+      "labelEn": "Internal Upgrades",
+      "slot": "internal"
+    }
+  ],
+  "parts": [
+    {
+      "name": "Gunsmith Bros Aluminum Kimber Style 2K11 Comp Optic Slide For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 240.38,
+      "priceHkd": 1875,
+      "finishes": [
+        "2 Tone",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "Open 比賽專用滑套（含開孔制退或分體結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-aluminum-kimber-style-2k11-comp-optic-slide-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-sli-001"
+    },
+    {
+      "name": "5KU Limcat Style Saber Cat Open Slide Set For Marui TM Hi-Capa GBBP Series",
+      "brand": "5KU",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "limcat_open",
+      "priceUsd": 219.23,
+      "priceHkd": 1710,
+      "finishes": [
+        "Silver \\/ Black",
+        "Grey \\/ Silver",
+        "Gold \\/ Red",
+        "Black \\/ Red"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "Open 比賽專用滑套（含開孔制退或分體結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/5ku-gb-656.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-sli-002"
+    },
+    {
+      "name": "CTM NAVIARA Split Slide For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "CTM TAC",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "split_naviara",
+      "priceUsd": 217.95,
+      "priceHkd": 1700,
+      "finishes": [
+        "Grey",
+        "Red",
+        "Purple",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "Open 比賽專用滑套（含開孔制退或分體結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/ctm-naviara-split-slide-for-marui-tm-hi-capa-5-1-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-sli-003"
+    },
+    {
+      "name": "LA Capa T6 Aluminum 5.1 Hyper Slide For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "LA Capa Customs",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "lacapa_hyper",
+      "priceUsd": 125.0,
+      "priceHkd": 975,
+      "finishes": [
+        "Green",
+        "Grey",
+        "Pink",
+        "Purple",
+        "Rainbow",
+        "Red",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold",
+        "Orange",
+        "Glossy Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械準星即可合規出戰 Standard。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/lcc-hy-51sl.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-sli-004"
+    },
+    {
+      "name": "EDGE MEGA Aluminum Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "EDGE",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "edge_mega",
+      "priceUsd": 101.28,
+      "priceHkd": 790,
+      "finishes": [
+        "Green",
+        "Grey",
+        "Pink",
+        "Purple",
+        "Red",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold",
+        "Orange"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械準星即可合規出戰 Standard。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/edge-sl013.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-sli-005"
+    },
+    {
+      "name": "FPR Steel IMM \"Modified\" Style Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "FPR",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "edge_mega",
+      "priceUsd": 1466.67,
+      "priceHkd": 11440,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械準星即可合規出戰 Standard。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-kit-inf-mod-st.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-006"
+    },
+    {
+      "name": "FPR Aluminum IMM \"Modified\" Style Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "FPR",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "edge_mega",
+      "priceUsd": 648.72,
+      "priceHkd": 5060,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械準星即可合規出戰 Standard。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-kit-inf-mod-alu.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-007"
+    },
+    {
+      "name": "Gunsmith Bros Limcat Style Saber Cat Open Slide Set For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "limcat_open",
+      "priceUsd": 441.41,
+      "priceHkd": 3443,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "Open 比賽專用滑套（含開孔制退或分體結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-osk-lcsc.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-008"
+    },
+    {
+      "name": "Gunsmith Bros INF Slope Style Optic Division Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 423.97,
+      "priceHkd": 3307,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械準星即可合規出戰 Standard。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-inf-slope-style-optic-division-slide-kit-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-009"
+    },
+    {
+      "name": "Gunsmith Bros SV US Flag Style Optic Division Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 423.97,
+      "priceHkd": 3307,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械準星即可合規出戰 Standard。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-sv-us-flag-style-optic-division-slide-kit-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-010"
+    },
+    {
+      "name": "Gunsmith Bros INF Traditional Style Optic Division Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 423.97,
+      "priceHkd": 3307,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械準星即可合規出戰 Standard。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-inf-traditional-style-optic-division-kit-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-011"
+    },
+    {
+      "name": "CTM NAVIARA Split Slide For Marui TM Hi-Capa 4.3 GBBP Series",
+      "brand": "CTM TAC",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "split_naviara",
+      "priceUsd": 217.95,
+      "priceHkd": 1700,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "Open 比賽專用滑套（含開孔制退或分體結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ctm-naviara-split-slide-for-marui-tm-hi-capa-4-3-gbbp-series.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-012"
+    },
+    {
+      "name": "EDGE Infinity Stainless Steel Frame for Marui TM Hi-Capa GBBP Series",
+      "brand": "EDGE",
+      "category": "frames",
+      "categoryLabelZh": "下身槍架 Frames",
+      "partSlot": "frame",
+      "styleKey": "full_51",
+      "priceUsd": 382.05,
+      "priceHkd": 2980,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/edge-sf002-39.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-fra-013"
+    },
+    {
+      "name": "CTM CNC X-Fire Frame For Hi-Capa GBBP Series",
+      "brand": "CTM TAC",
+      "category": "frames",
+      "categoryLabelZh": "下身槍架 Frames",
+      "partSlot": "frame",
+      "styleKey": "ctm_xfire",
+      "priceUsd": 282.05,
+      "priceHkd": 2200,
+      "finishes": [
+        "Red",
+        "Purple",
+        "Pink",
+        "Grey",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/ctm-cnc-x-fire-frame-for-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-fra-014"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum SV INF Style 3.9\" Tactical Frame For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "frames",
+      "categoryLabelZh": "下身槍架 Frames",
+      "partSlot": "frame",
+      "styleKey": "tactical_39",
+      "priceUsd": 202.56,
+      "priceHkd": 1580,
+      "finishes": [
+        "2 Tone",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-fm-svrif.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "jk-fra-015"
+    },
+    {
+      "name": "Gunsmith Bros INF Style IMM Spider 7\" Slide & Frame Set For Marui TM Hi-Capa GBBP Series ( Deluxe Version )",
+      "brand": "Gunsmith Bros",
+      "category": "frames",
+      "categoryLabelZh": "下身槍架 Frames",
+      "partSlot": "frame",
+      "styleKey": "full_51",
+      "priceUsd": 628.21,
+      "priceHkd": 4900,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-osk-immsp.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-fra-016"
+    },
+    {
+      "name": "SAVIA CNC Aluminum PT Stype 1 Slide & Frame Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "SAVIA",
+      "category": "frames",
+      "categoryLabelZh": "下身槍架 Frames",
+      "partSlot": "frame",
+      "styleKey": "full_51",
+      "priceUsd": 551.28,
+      "priceHkd": 4300,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/sa-hcp058.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-fra-017"
+    },
+    {
+      "name": "Gunsmith Bros Aluminum Limcat Style Multicuts 5\" Optic Ready Slide w/ Long Dust Cover Frame Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "frames",
+      "categoryLabelZh": "下身槍架 Frames",
+      "partSlot": "frame",
+      "styleKey": "full_51",
+      "priceUsd": 325.38,
+      "priceHkd": 2538,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-lcmc5olc.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-fra-018"
+    },
+    {
+      "name": "Tiger Soul INF Style Venom Slide & Frame Kit Set For TM Marui Hi-Capa GBBP Series",
+      "brand": "Tiger",
+      "category": "frames",
+      "categoryLabelZh": "下身槍架 Frames",
+      "partSlot": "frame",
+      "styleKey": "full_51",
+      "priceUsd": 253.85,
+      "priceHkd": 1980,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/trsext-ps-2.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-fra-019"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum 5 Inch Long Dust Cover Frame For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "frames",
+      "categoryLabelZh": "下身槍架 Frames",
+      "partSlot": "frame",
+      "styleKey": "full_51",
+      "priceUsd": 211.28,
+      "priceHkd": 1648,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-cnc-aluminum-5-inch-long-dust-cover-frame-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-fra-020"
+    },
+    {
+      "name": "SAVIA CNC Aluminum One-Piece Grip Set For Marui TM Hi-Capa GBBP Series ( HCP059 )",
+      "brand": "SAVIA",
+      "category": "grips",
+      "categoryLabelZh": "握把 Grips",
+      "partSlot": "grip",
+      "styleKey": "cnc_vulcan",
+      "priceUsd": 294.87,
+      "priceHkd": 2300,
+      "finishes": [
+        "Purple",
+        "Red",
+        "Black",
+        "Blue"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/sa-hcp059.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-gri-021"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum INF NEXUS Type Grip For TM Hi-Capa GBBP Airsoft Series",
+      "brand": "Gunsmith Bros",
+      "category": "grips",
+      "categoryLabelZh": "握把 Grips",
+      "partSlot": "grip",
+      "styleKey": "gsb_nexus",
+      "priceUsd": 288.46,
+      "priceHkd": 2250,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ag-svcbs.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-gri-022"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum VULCAN Style Grip For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "grips",
+      "categoryLabelZh": "握把 Grips",
+      "partSlot": "grip",
+      "styleKey": "cnc_vulcan",
+      "priceUsd": 282.05,
+      "priceHkd": 2200,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-ag-vm.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-gri-023"
+    },
+    {
+      "name": "Tree Bark Stippling STI Grip For Marui TM Hi-Capa GBBP Series ( Double Tap 2011 Style )",
+      "brand": "J.K. ARMY Custom",
+      "category": "grips",
+      "categoryLabelZh": "握把 Grips",
+      "partSlot": "grip",
+      "styleKey": "stippled_treebark",
+      "priceUsd": 101.28,
+      "priceHkd": 790,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/jka-jkac-0060.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-gri-024"
+    },
+    {
+      "name": "Guarder Enhanced Nylon Grip For Marui TM Hi-Capa GBBP Series ( Standard / FDE )",
+      "brand": "Guarder",
+      "category": "grips",
+      "categoryLabelZh": "握把 Grips",
+      "partSlot": "grip",
+      "styleKey": "polymer_classic",
+      "priceUsd": 23.59,
+      "priceHkd": 184,
+      "finishes": [
+        "FDE"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gd-g-capa-100.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-gri-025"
+    },
+    {
+      "name": "FPR Stainless Steel INF Style 187 Diamonds Billet Grip For FPR Hi-Capa GBBP Series ( Matte Silver )",
+      "brand": "FPR",
+      "category": "grips",
+      "categoryLabelZh": "握把 Grips",
+      "partSlot": "grip",
+      "styleKey": "polymer_classic",
+      "priceUsd": 1255.13,
+      "priceHkd": 9790,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-sg-inf-187.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-gri-026"
+    },
+    {
+      "name": "Bomber CNC Aluminium INF Style Grip ( Type C ) For Marui TM Hi-Capa GBBP Series",
+      "brand": "Bomber",
+      "category": "grips",
+      "categoryLabelZh": "握把 Grips",
+      "partSlot": "grip",
+      "styleKey": "cnc_vulcan",
+      "priceUsd": 294.87,
+      "priceHkd": 2300,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/bomber-cnc-aluminium-inf-style-grip-type-c-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-gri-027"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminium INF Mobius MacroPocket Type Grip For TM Hi-Capa GBBP Airsoft Series",
+      "brand": "Gunsmith Bros",
+      "category": "grips",
+      "categoryLabelZh": "握把 Grips",
+      "partSlot": "grip",
+      "styleKey": "cnc_vulcan",
+      "priceUsd": 282.05,
+      "priceHkd": 2200,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ag-svmpit.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-gri-028"
+    },
+    {
+      "name": "5KU CNC Aluminum Type 2 Grip For Marui TM Hi-Capa GBBP Series",
+      "brand": "5KU",
+      "category": "grips",
+      "categoryLabelZh": "握把 Grips",
+      "partSlot": "grip",
+      "styleKey": "cnc_vulcan",
+      "priceUsd": 115.77,
+      "priceHkd": 903,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/5ku-cnc-aluminum-type-2-grip-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-gri-029"
+    },
+    {
+      "name": "COW Stainless Steel .45 ACP Mark 5.1\" 11mm CW Threaded Outer Barrel For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "CowCow",
+      "category": "outer_barrels",
+      "categoryLabelZh": "外管 Outer Barrels",
+      "partSlot": "outerBarrel",
+      "styleKey": "threaded",
+      "priceUsd": 66.67,
+      "priceHkd": 520,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/cow-stainless-steel-45-acp-mark-5-1-11mm-cw-threaded-outer-barrel-for-marui-tm-hi-capa-5-1-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-out-030"
+    },
+    {
+      "name": "Dr. Black Hi-Capa 4.3 GBB Outer Barrel ( Type-Dinging, 6063 Aluminum, Red )",
+      "brand": "Dr. Black",
+      "category": "outer_barrels",
+      "categoryLabelZh": "外管 Outer Barrels",
+      "partSlot": "outerBarrel",
+      "styleKey": "fluted",
+      "priceUsd": 74.36,
+      "priceHkd": 580,
+      "finishes": [
+        "Black",
+        "Red"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/db-43-aob-td-rd.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "jk-out-031"
+    },
+    {
+      "name": "Gunsmith Bros Steel .40 S&W 5.1\" Outer Barrel For Marui TM Hi-Capa GBBP Series ( Gold )",
+      "brand": "Gunsmith Bros",
+      "category": "outer_barrels",
+      "categoryLabelZh": "外管 Outer Barrels",
+      "partSlot": "outerBarrel",
+      "styleKey": "bull",
+      "priceUsd": 103.46,
+      "priceHkd": 807,
+      "finishes": [
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ob-51acp-g40sw.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-out-032"
+    },
+    {
+      "name": "ProHandgun Steel Outer Barrel ( .45 Word ) for Marui TM Hi-Capa 4.3 GBBP Series ( Silver )",
+      "brand": "ProHandgun",
+      "category": "outer_barrels",
+      "categoryLabelZh": "外管 Outer Barrels",
+      "partSlot": "outerBarrel",
+      "styleKey": "bull",
+      "priceUsd": 87.18,
+      "priceHkd": 680,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/prohandgun-steel-outer-barrel-45-word-for-marui-tm-hi-capa-4-3-gbbp-series-silver.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": false,
+      "id": "jk-out-033"
+    },
+    {
+      "name": "Gunsmith Bros Stainless Steel .45 ACP Style Outer Barrel For Marui TM 1911 GBBP Series ( Black )",
+      "brand": "Gunsmith Bros",
+      "category": "outer_barrels",
+      "categoryLabelZh": "外管 Outer Barrels",
+      "partSlot": "outerBarrel",
+      "styleKey": "bull",
+      "priceUsd": 84.62,
+      "priceHkd": 660,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-stainless-steel-45-acp-style-outer-barrel-for-marui-tm-1911-gbbp-series-black.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-out-034"
+    },
+    {
+      "name": "Unicorn 14mm CCW Threaded Fixed Outer Barrel For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "Unicorn",
+      "category": "outer_barrels",
+      "categoryLabelZh": "外管 Outer Barrels",
+      "partSlot": "outerBarrel",
+      "styleKey": "threaded",
+      "priceUsd": 50.26,
+      "priceHkd": 392,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/unicorn-14mm-ccw-threaded-fixed-outer-barrel-for-marui-tm-hi-capa-5-1-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-out-035"
+    },
+    {
+      "name": "Unicorn Fixed Outer Barrel For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "Unicorn",
+      "category": "outer_barrels",
+      "categoryLabelZh": "外管 Outer Barrels",
+      "partSlot": "outerBarrel",
+      "styleKey": "bull",
+      "priceUsd": 50.26,
+      "priceHkd": 392,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/unicorn-fixed-outer-barrel-for-marui-tm-hi-capa-5-1-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-out-036"
+    },
+    {
+      "name": "5KU 4.3 Inch INF SVP Style Stainless Barrel .45ACP For Marui TM Hi-Capa 4.3 GBBP Series",
+      "brand": "5KU",
+      "category": "outer_barrels",
+      "categoryLabelZh": "外管 Outer Barrels",
+      "partSlot": "outerBarrel",
+      "styleKey": "bull",
+      "priceUsd": 36.54,
+      "priceHkd": 285,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/5ku-gb-606.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": false,
+      "id": "jk-out-037"
+    },
+    {
+      "name": "5KU 4.3 Inch INF SVP Style Stainless Barrel 9MM For Marui TM Hi-Capa 4.3 GBBP Series",
+      "brand": "5KU",
+      "category": "outer_barrels",
+      "categoryLabelZh": "外管 Outer Barrels",
+      "partSlot": "outerBarrel",
+      "styleKey": "bull",
+      "priceUsd": 36.54,
+      "priceHkd": 285,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/5ku-gb-607.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": false,
+      "id": "jk-out-038"
+    },
+    {
+      "name": "SAVIA CNC Aluminum Infinity Style Compansator For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "SAVIA",
+      "category": "compensators",
+      "categoryLabelZh": "槍口制退器 Compensators",
+      "partSlot": "compensator",
+      "styleKey": "inf_2port",
+      "priceUsd": 34.62,
+      "priceHkd": 270,
+      "finishes": [
+        "Steel Silver",
+        "Titanium Grey",
+        "Black",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別嚴禁外掛槍口制退器 (Compensator)。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/sa-hcp009.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-com-039"
+    },
+    {
+      "name": "Revanchist Aluminum Open Slide Compensator For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "compensators",
+      "categoryLabelZh": "槍口制退器 Compensators",
+      "partSlot": "compensator",
+      "styleKey": "revanchist_open",
+      "priceUsd": 38.46,
+      "priceHkd": 300,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別嚴禁外掛槍口制退器 (Compensator)。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/ra-10410-10411-10412.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-com-040"
+    },
+    {
+      "name": "Mechanics Guy Aluminium 2011 Type Magwell For Marui TM Hi-Capa GBBP Series ( For Aluminum Grip Only ) ( Black / Silver )",
+      "brand": "Mechanics Guy",
+      "category": "magwells",
+      "categoryLabelZh": "彈匣井 Magwells",
+      "partSlot": "magwell",
+      "styleKey": "comp_2011",
+      "priceUsd": 57.69,
+      "priceHkd": 450,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用（須符合 225×150×45mm 標準測試盒尺寸）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/mechanics-guy-aluminium-2011-type-magwell-for-marui-tm-hi-capa-gbbp-series-for-aluminum-grip-only.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-mag-041"
+    },
+    {
+      "name": "Airsoft Masterpiece AM Huge INF Style Magwell For Marui TM Hi-Capa GBBP Series",
+      "brand": "Airsoft Masterpiece",
+      "category": "magwells",
+      "categoryLabelZh": "彈匣井 Magwells",
+      "partSlot": "magwell",
+      "styleKey": "am_huge_inf",
+      "priceUsd": 55.13,
+      "priceHkd": 430,
+      "finishes": [
+        "Grey",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 必備；用於 Standard 時須確認總寬度不超過 45mm 測試盒。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/am-mw-hif.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-mag-042"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum INF Style Magwell For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "magwells",
+      "categoryLabelZh": "彈匣井 Magwells",
+      "partSlot": "magwell",
+      "styleKey": "inf_slim",
+      "priceUsd": 36.92,
+      "priceHkd": 288,
+      "finishes": [
+        "Purple",
+        "Red",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用（須符合 225×150×45mm 標準測試盒尺寸）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-mw-svn.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-mag-043"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum ST* 2011 Style Grip For Marui TM Hi-Capa GBBP Series ( Tactical Magwell Version )",
+      "brand": "Gunsmith Bros",
+      "category": "magwells",
+      "categoryLabelZh": "彈匣井 Magwells",
+      "partSlot": "magwell",
+      "styleKey": "comp_2011",
+      "priceUsd": 282.05,
+      "priceHkd": 2200,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用（須符合 225×150×45mm 標準測試盒尺寸）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-cnc-aluminum-st-2011-style-grip-for-marui-tm-hi-capa-gbbp-series-tactical-magwell-version.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-mag-044"
+    },
+    {
+      "name": "FPR Stainless Steel INF Style Competition Flat Magwell For Tokyo Marui TM & FPR 1911 / MEU GBBP",
+      "brand": "FPR",
+      "category": "magwells",
+      "categoryLabelZh": "彈匣井 Magwells",
+      "partSlot": "magwell",
+      "styleKey": "inf_slim",
+      "priceUsd": 85.26,
+      "priceHkd": 665,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用（須符合 225×150×45mm 標準測試盒尺寸）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-mw-inf1911-sv.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-mag-045"
+    },
+    {
+      "name": "Revanchist Stainless Steel XL Magwell For Marui TM Hi-Capa GBBP ( For Marui TM Original Polymer Grip )",
+      "brand": "Revanchist",
+      "category": "magwells",
+      "categoryLabelZh": "彈匣井 Magwells",
+      "partSlot": "magwell",
+      "styleKey": "inf_slim",
+      "priceUsd": 75.0,
+      "priceHkd": 585,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用（須符合 225×150×45mm 標準測試盒尺寸）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ra-10345.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-mag-046"
+    },
+    {
+      "name": "Revanchist Stainless Steel Lim Style XL Magwell For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "magwells",
+      "categoryLabelZh": "彈匣井 Magwells",
+      "partSlot": "magwell",
+      "styleKey": "inf_slim",
+      "priceUsd": 75.0,
+      "priceHkd": 585,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用（須符合 225×150×45mm 標準測試盒尺寸）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ra-10501.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-mag-047"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum LimCat Style Large Size Magwell Insert with Stainless Steel Base For Marui TM Hi-Capa GBBP Series ( For Aluminum Grip Only )",
+      "brand": "Gunsmith Bros",
+      "category": "magwells",
+      "categoryLabelZh": "彈匣井 Magwells",
+      "partSlot": "magwell",
+      "styleKey": "inf_slim",
+      "priceUsd": 62.82,
+      "priceHkd": 490,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用（須符合 225×150×45mm 標準測試盒尺寸）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-mw-lclsp.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-mag-048"
+    },
+    {
+      "name": "Revanchist CNC Aluminum Flat Trigger Type L For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "triggers",
+      "categoryLabelZh": "扳機 Triggers",
+      "partSlot": "trigger",
+      "styleKey": "flat_type_l",
+      "priceUsd": 21.15,
+      "priceHkd": 165,
+      "finishes": [
+        "Red",
+        "Purple",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold",
+        "Orange"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/revanchist-cnc-aluminum-flat-trigger-type-l-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-tri-049"
+    },
+    {
+      "name": "FPR Mold Steel INF Curved Puzzle Trigger For Marui TM Hi-Capa GBBP Series",
+      "brand": "FPR",
+      "category": "triggers",
+      "categoryLabelZh": "扳機 Triggers",
+      "partSlot": "trigger",
+      "styleKey": "skeleton_curved",
+      "priceUsd": 69.23,
+      "priceHkd": 540,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-mold-steel-inf-curved-puzzle-trigger-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-tri-050"
+    },
+    {
+      "name": "FPR Mold Steel INF Short Curved Trigger For Marui TM Hi-Capa GBBP Series",
+      "brand": "FPR",
+      "category": "triggers",
+      "categoryLabelZh": "扳機 Triggers",
+      "partSlot": "trigger",
+      "styleKey": "short_speed",
+      "priceUsd": 55.38,
+      "priceHkd": 432,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-mold-steel-inf-short-curved-trigger-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-tri-051"
+    },
+    {
+      "name": "FPR Mold Steel INF Medium Flat Trigger For Marui TM Hi-Capa GBBP Series",
+      "brand": "FPR",
+      "category": "triggers",
+      "categoryLabelZh": "扳機 Triggers",
+      "partSlot": "trigger",
+      "styleKey": "flat_type_l",
+      "priceUsd": 55.38,
+      "priceHkd": 432,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-tr-infmf.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-tri-052"
+    },
+    {
+      "name": "SAVIA CNC Aluminum Adjustable Trigger Type 5 For Marui TM Hi-Capa GBBP Series",
+      "brand": "SAVIA",
+      "category": "triggers",
+      "categoryLabelZh": "扳機 Triggers",
+      "partSlot": "trigger",
+      "styleKey": "skeleton_curved",
+      "priceUsd": 34.62,
+      "priceHkd": 270,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/sa-hcp055.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-tri-053"
+    },
+    {
+      "name": "SAVIA CNC Aluminum Adjustable Trigger Type 6 For Marui TM Hi-Capa GBBP Series",
+      "brand": "SAVIA",
+      "category": "triggers",
+      "categoryLabelZh": "扳機 Triggers",
+      "partSlot": "trigger",
+      "styleKey": "skeleton_curved",
+      "priceUsd": 34.62,
+      "priceHkd": 270,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/sa-hcp056.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-tri-054"
+    },
+    {
+      "name": "SAVIA CNC Aluminum Adjustable Trigger Type 4 For Marui TM Hi-Capa GBBP Series",
+      "brand": "SAVIA",
+      "category": "triggers",
+      "categoryLabelZh": "扳機 Triggers",
+      "partSlot": "trigger",
+      "styleKey": "skeleton_curved",
+      "priceUsd": 34.62,
+      "priceHkd": 270,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/sa-hcp054.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-tri-055"
+    },
+    {
+      "name": "SAVIA CNC Aluminum Adjustable Trigger Type 1 For Marui TM Hi-Capa GBBP Series",
+      "brand": "SAVIA",
+      "category": "triggers",
+      "categoryLabelZh": "扳機 Triggers",
+      "partSlot": "trigger",
+      "styleKey": "skeleton_curved",
+      "priceUsd": 34.62,
+      "priceHkd": 270,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/sa-hcp051.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-tri-056"
+    },
+    {
+      "name": "Airsoft Masterpiece AM Steel Thumb Safety Type 4 For Marui TM Hi-Capa / 1911 / MEU GBBP",
+      "brand": "Airsoft Masterpiece",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "thumbSafety",
+      "styleKey": "ambi_comp",
+      "priceUsd": 70.51,
+      "priceHkd": 550,
+      "finishes": [
+        "Matte Black",
+        "Matte Silver",
+        "Black",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/airsoft-masterpiece-am-steel-thumb-safety-type-4-for-tokyo-marui-tm-hi-capa-1911-meu-gbbp.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-ham-057"
+    },
+    {
+      "name": "COW CNC Steel Tiger SS Style Hammer Type A For Marui TM Hi-Capa GBBP Series",
+      "brand": "CowCow",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "hammer",
+      "styleKey": "tiger_skeleton",
+      "priceUsd": 57.69,
+      "priceHkd": 450,
+      "finishes": [
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/cct-tmhc-190-191.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-ham-058"
+    },
+    {
+      "name": "Airsoft Masterpiece AM Steel Grip Safety INFINITY Signature For Tokyo Marui TM Hi-Capa / 1911 / MEU GBBP",
+      "brand": "Airsoft Masterpiece",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "gripSafety",
+      "styleKey": "inf_beavertail",
+      "priceUsd": 70.51,
+      "priceHkd": 550,
+      "finishes": [
+        "Matte Silver",
+        "Matte Black",
+        "Black",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/airsoft-masterpiece-am-steel-grip-safety-infinity-signature-for-tokyo-marui-tm-hi-capa-1911-meu-gbbp.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-ham-059"
+    },
+    {
+      "name": "Airsoft Masterpiece AM CNC Steel Hammer & Sear Set ( Infinity SV ) For Tokyo Marui TM Hi-Capa / 1911 GBBP",
+      "brand": "Airsoft Masterpiece",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "hammer",
+      "styleKey": "inf_ring",
+      "priceUsd": 55.13,
+      "priceHkd": 430,
+      "finishes": [
+        "2 Tone",
+        "Black",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/am-hp-tmhc-s3.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-ham-060"
+    },
+    {
+      "name": "Airsoft Masterpiece AM Steel Grip Safety INF Bullky Signature Type For Tokyo Marui TM Hi-Capa / 1911 / MEU GBBP",
+      "brand": "Airsoft Masterpiece",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "gripSafety",
+      "styleKey": "inf_beavertail",
+      "priceUsd": 70.51,
+      "priceHkd": 550,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/airsoft-masterpiece-am-steel-grip-safety-bullky-signature-type-for-tokyo-marui-tm-hi-capa-1911-meu-gbbp.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-ham-061"
+    },
+    {
+      "name": "Gunsmith Bros CNC Steel INF Bulky SV Signature V2 Grip Safety For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "gripSafety",
+      "styleKey": "inf_beavertail",
+      "priceUsd": 68.59,
+      "priceHkd": 535,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-gs-svsv2.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-ham-062"
+    },
+    {
+      "name": "Gunsmith Bros SV Style Steel Grip Safety For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "gripSafety",
+      "styleKey": "inf_beavertail",
+      "priceUsd": 68.59,
+      "priceHkd": 535,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-gs-sv.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-ham-063"
+    },
+    {
+      "name": "FPR Mold Steel SV Style BT Hammer For Marui TM Hi-Capa GBBP Series",
+      "brand": "FPR",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "hammer",
+      "styleKey": "inf_ring",
+      "priceUsd": 60.51,
+      "priceHkd": 472,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-hp-svbt.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-ham-064"
+    },
+    {
+      "name": "FPR Mold Steel SV Style T-RAX Hammer For Marui TM Hi-Capa GBBP Series",
+      "brand": "FPR",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "hammer",
+      "styleKey": "inf_ring",
+      "priceUsd": 60.51,
+      "priceHkd": 472,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-hp-svtrax.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-ham-065"
+    },
+    {
+      "name": "Airsoft Masterpiece AM Steel STI Style Slide Stop For Marui TM Hi-Capa GBBP Series",
+      "brand": "Airsoft Masterpiece",
+      "category": "hammers_safeties",
+      "categoryLabelZh": "擊鎚與保險 Hammers & Safeties",
+      "partSlot": "thumbSafety",
+      "styleKey": "ambi_comp",
+      "priceUsd": 50.0,
+      "priceHkd": 390,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/am-ss-1.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-ham-066"
+    },
+    {
+      "name": "BBT Fiber Optic Sight Set For Marui TM Hi-Capa 5.1 GBBP",
+      "brand": "BBT",
+      "category": "sights",
+      "categoryLabelZh": "光纖準星照門 Fiber Sights",
+      "partSlot": "ironSights",
+      "styleKey": "fiber_optic",
+      "priceUsd": 27.95,
+      "priceHkd": 218,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "standard",
+        "open"
+      ],
+      "complianceNotes": "Standard 組別必備機械／光纖瞄具；Open 組別通常改用紅點鏡。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/bbt-tmhc-001.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-sig-067"
+    },
+    {
+      "name": "Gunsmith Bros Aluminium ST Style Fiber Rear Sight For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "sights",
+      "categoryLabelZh": "光纖準星照門 Fiber Sights",
+      "partSlot": "ironSights",
+      "styleKey": "fiber_optic",
+      "priceUsd": 56.28,
+      "priceHkd": 439,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "standard",
+        "open"
+      ],
+      "complianceNotes": "Standard 組別必備機械／光纖瞄具；Open 組別通常改用紅點鏡。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-ars-stif.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-sig-068"
+    },
+    {
+      "name": "Guarder Steer Rear Sight For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "Guarder",
+      "category": "sights",
+      "categoryLabelZh": "光纖準星照門 Fiber Sights",
+      "partSlot": "ironSights",
+      "styleKey": "fiber_optic",
+      "priceUsd": 63.97,
+      "priceHkd": 499,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "standard",
+        "open"
+      ],
+      "complianceNotes": "Standard 組別必備機械／光纖瞄具；Open 組別通常改用紅點鏡。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/guarder-steer-rear-sight-for-marui-hi-capa-5-1-gbb.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-sig-069"
+    },
+    {
+      "name": "ProHandgun Aluminum ST* Style Rear Sight For Tokyo Marui TM Hi-Capa GBBP ( Black )",
+      "brand": "ProHandgun",
+      "category": "sights",
+      "categoryLabelZh": "光纖準星照門 Fiber Sights",
+      "partSlot": "ironSights",
+      "styleKey": "fiber_optic",
+      "priceUsd": 49.36,
+      "priceHkd": 385,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "standard",
+        "open"
+      ],
+      "complianceNotes": "Standard 組別必備機械／光纖瞄具；Open 組別通常改用紅點鏡。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/phg-st-rs.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-sig-070"
+    },
+    {
+      "name": "ProHandgun Aluminum SV Style Rear Sight For Tokyo Marui TM Hi-Capa GBBP ( Black )",
+      "brand": "ProHandgun",
+      "category": "sights",
+      "categoryLabelZh": "光纖準星照門 Fiber Sights",
+      "partSlot": "ironSights",
+      "styleKey": "fiber_optic",
+      "priceUsd": 49.36,
+      "priceHkd": 385,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "standard",
+        "open"
+      ],
+      "complianceNotes": "Standard 組別必備機械／光纖瞄具；Open 組別通常改用紅點鏡。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/prohandgun-aluminum-sv-style-rear-sight-for-tokyo-marui-tm-hi-capa-gbbp-black.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-sig-071"
+    },
+    {
+      "name": "Gunsmith Bros Aluminium ST Style Rear Sight For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "sights",
+      "categoryLabelZh": "光纖準星照門 Fiber Sights",
+      "partSlot": "ironSights",
+      "styleKey": "fiber_optic",
+      "priceUsd": 45.77,
+      "priceHkd": 357,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "standard",
+        "open"
+      ],
+      "complianceNotes": "Standard 組別必備機械／光纖瞄具；Open 組別通常改用紅點鏡。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-rsa-sti.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-sig-072"
+    },
+    {
+      "name": "JLP Steel Ultra Lightweight Fiber Front Sight For Marui TM Hi-Capa GBBP Series",
+      "brand": "JLP",
+      "category": "sights",
+      "categoryLabelZh": "光纖準星照門 Fiber Sights",
+      "partSlot": "ironSights",
+      "styleKey": "fiber_optic",
+      "priceUsd": 27.56,
+      "priceHkd": 215,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "standard",
+        "open"
+      ],
+      "complianceNotes": "Standard 組別必備機械／光纖瞄具；Open 組別通常改用紅點鏡。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/jlp-lh.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-sig-073"
+    },
+    {
+      "name": "Revanchist CNC Aluminum INF Style Universal Optic Mount Version 2 For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "cmore_90",
+      "priceUsd": 57.44,
+      "priceHkd": 448,
+      "finishes": [
+        "Red",
+        "Purple",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold",
+        "Orange"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/revanchist-cnc-aluminum-inf-style-universal-optic-mount-version-2-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-opt-074"
+    },
+    {
+      "name": "Nutrek Optics ALPHA CORE 1x30x22 Large Window RMR Reflex Red Dot Sight ( 2MOA / 6MOA Dot )",
+      "brand": "NUTREK Optics",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "rmr_slide",
+      "priceUsd": 278.21,
+      "priceHkd": 2170,
+      "finishes": [
+        "Red"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/nutrek-optics-alpha-core-1x30x22-large-window-rmr-reflex-red-dot-sight-2moa-6moa-dot.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-opt-075"
+    },
+    {
+      "name": "5KU C-More 90 Degree Mount Base Type.4 For TM / WE Hi-Capa GBBP Series",
+      "brand": "5KU",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "cmore_90",
+      "priceUsd": 14.1,
+      "priceHkd": 110,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/5ku-c-more-90-degree-mount-base-type-4-for-tm-we-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-opt-076"
+    },
+    {
+      "name": "NUTREK SENTINEL EVO Solar Power 3+32MOA Red Dot Sight ( 23 x 17mm ) ( Footprint: RMS / RMSc w/ RMR & 1913 Picatinny Adapter Plate )",
+      "brand": "NUTREK Optics",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "rmr_slide",
+      "priceUsd": 276.79,
+      "priceHkd": 2159,
+      "finishes": [
+        "Red"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/no-dsl33rv.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-opt-077"
+    },
+    {
+      "name": "Vector Optics Frenzy F3 26x32 MRT Red Dot Sight ( GIN Footprint - Compatible with C-More RTS / STS )",
+      "brand": "Vector Optics",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "cmore_90",
+      "priceUsd": 269.87,
+      "priceHkd": 2105,
+      "finishes": [
+        "Red"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/vo-scrd-m79.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-opt-078"
+    },
+    {
+      "name": "NUTREK SENTINEL CORE 3+32MOA Red Dot Sight ( 20 x 17mm ) ( Footprint: RMS / RMSc w/ RMR & 1913 Picatinny Adapter Plate )",
+      "brand": "NUTREK Optics",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "rmr_slide",
+      "priceUsd": 266.54,
+      "priceHkd": 2079,
+      "finishes": [
+        "Red"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/no-dsl32rv.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-opt-079"
+    },
+    {
+      "name": "Nutrek Optics ALPHA 1x34x23 Extra-Large FOV Reflex Sight ( 6 MOA Dot / Hybrid Cirlce & Dot Reticle )",
+      "brand": "NUTREK Optics",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "rmr_slide",
+      "priceUsd": 250.38,
+      "priceHkd": 1953,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/no-dsl28.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-opt-080"
+    },
+    {
+      "name": "Vector Optics Frenzy FLEX 24x29 MRT Red Dot Sight ( MOJ Footprint - Compatible with RMR Pattern )",
+      "brand": "Vector Optics",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "rmr_slide",
+      "priceUsd": 248.97,
+      "priceHkd": 1942,
+      "finishes": [
+        "Red"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/vo-scrd-m76.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-opt-081"
+    },
+    {
+      "name": "Vector Optics Frenzy FA 18x22 Enclosed MRT Red Dot Sight ( VOD Footprint - Compatible with ACRO Footprint )",
+      "brand": "Vector Optics",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "rmr_slide",
+      "priceUsd": 248.97,
+      "priceHkd": 1942,
+      "finishes": [
+        "Red"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/vo-scrd-m75.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-opt-082"
+    },
+    {
+      "name": "Osight X Rechargeable Reflex Sight With Magnetic Charging Cover ( 3 MOA Dot w/ 32 MOA Circle ) )",
+      "brand": "Osight",
+      "category": "optics_mounts",
+      "categoryLabelZh": "紅點鏡與鏡橋 Red Dots & Mounts",
+      "partSlot": "optic",
+      "styleKey": "rmr_slide",
+      "priceUsd": 229.49,
+      "priceHkd": 1790,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：Standard 組別禁止光學紅點鏡及槍架鏡橋。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ol-osight-x.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-opt-083"
+    },
+    {
+      "name": "KEKE TAC PEAR Thumbrest For Marui TM Hi-Capa GBBP Series",
+      "brand": "KEKE TAC",
+      "category": "controls",
+      "categoryLabelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "partSlot": "thumbRest",
+      "styleKey": "keke_pear",
+      "priceUsd": 46.15,
+      "priceHkd": 360,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：外凸拇指托 (Thumb Rest / Gas Pedal) 不符合 Standard 組別規範及 45mm 盒寬。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/keke-0013.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-con-084"
+    },
+    {
+      "name": "Mechanics Guy Zig Racker Slide Cocking Handle For Marui TM Hi-Capa GBBP Series",
+      "brand": "Mechanics Guy",
+      "category": "controls",
+      "categoryLabelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "partSlot": "slideRacker",
+      "styleKey": "zig_racker",
+      "priceUsd": 35.26,
+      "priceHkd": 275,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：凸出式滑套拉柄會超出 Standard 45mm 盒規限制。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/mechanics-guy-zig-racker-slide-cocking-handle-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-con-085"
+    },
+    {
+      "name": "Revanchist INF Style Adjustable Thumbrest V2 For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "controls",
+      "categoryLabelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "partSlot": "thumbRest",
+      "styleKey": "rev_adjustable",
+      "priceUsd": 33.33,
+      "priceHkd": 260,
+      "finishes": [
+        "Red",
+        "Purple",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold",
+        "Orange"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：外凸拇指托 (Thumb Rest / Gas Pedal) 不符合 Standard 組別規範及 45mm 盒寬。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/ra-10374-375-376-377-378-379.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-con-086"
+    },
+    {
+      "name": "Sekio Tall Boy Slide Racker / Cocking Handle For Gunsmith Bros GSB / AM Hi-Capa Open Slide Series",
+      "brand": "Airsoft Masterpiece",
+      "category": "controls",
+      "categoryLabelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "partSlot": "slideRacker",
+      "styleKey": "tall_boy",
+      "priceUsd": 32.05,
+      "priceHkd": 250,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：凸出式滑套拉柄會超出 Standard 45mm 盒規限制。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/sek-inf-tbsr.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-con-087"
+    },
+    {
+      "name": "Revanchist 3DP INF Style Optic Ready Type B Sight Tracker Slide Kit w/ Stainless Steel Barrel Deluxe Ver.2 For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "controls",
+      "categoryLabelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "partSlot": "slideRacker",
+      "styleKey": "zig_racker",
+      "priceUsd": 323.85,
+      "priceHkd": 2526,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：凸出式滑套拉柄會超出 Standard 45mm 盒規限制。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ra-10614.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-con-088"
+    },
+    {
+      "name": "Revanchist 3DP INF Style Slide Set Sight Tracker Deluxe Version For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "controls",
+      "categoryLabelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "partSlot": "slideRacker",
+      "styleKey": "zig_racker",
+      "priceUsd": 307.69,
+      "priceHkd": 2400,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：凸出式滑套拉柄會超出 Standard 45mm 盒規限制。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/revanchist-3dp-inf-style-slide-set-sight-tracker-deluxe-version-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-con-089"
+    },
+    {
+      "name": "Revanchist 3DP 5\" INF Style Sight Tracker Slide Kit For Marui TM Hi-Capa 3.9\" Frame GBBP Series",
+      "brand": "Revanchist",
+      "category": "controls",
+      "categoryLabelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "partSlot": "slideRacker",
+      "styleKey": "zig_racker",
+      "priceUsd": 130.77,
+      "priceHkd": 1020,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：凸出式滑套拉柄會超出 Standard 45mm 盒規限制。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ra-10583.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-con-090"
+    },
+    {
+      "name": "Revanchist 3DP 5\" Slide Set Sight Tracker For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "controls",
+      "categoryLabelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "partSlot": "slideRacker",
+      "styleKey": "zig_racker",
+      "priceUsd": 130.77,
+      "priceHkd": 1020,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：凸出式滑套拉柄會超出 Standard 45mm 盒規限制。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/revanchist-3dp-5-slide-set-sight-tracker-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-con-091"
+    },
+    {
+      "name": "Revanchist 3DP 5\" SD 2011 Style Optic Ready Tracker Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "controls",
+      "categoryLabelZh": "拉柄與拇指托 Rackers & Thumb Rests",
+      "partSlot": "slideRacker",
+      "styleKey": "zig_racker",
+      "priceUsd": 115.38,
+      "priceHkd": 900,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：凸出式滑套拉柄會超出 Standard 45mm 盒規限制。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ra-10573.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-con-092"
+    },
+    {
+      "name": "JDG Hi-Capa CompMag 40 Rounds 170mm One-Piece Long Type Competition Magnetic Magazine Performance Version For Marui TM Hi-Capa GBBP Series ( CNC Aluminum )",
+      "brand": "JDG",
+      "category": "magazines",
+      "categoryLabelZh": "彈匣與加長底板 Mags & Base Pads",
+      "partSlot": "magBasePad",
+      "styleKey": "open_170mm",
+      "priceUsd": 93.33,
+      "priceHkd": 728,
+      "finishes": [
+        "Rainbow",
+        "Bronze",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "只限 Open 組別：170mm 加長彈匣（起射上限 28 發），會超出 Standard 150mm 盒高。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/jdg-hi-capa-compmag-40-rounds-170mm-one-piece.html",
+      "meta": {
+        "is170mm": true
+      },
+      "isFeatured": true,
+      "id": "jk-mag-093"
+    },
+    {
+      "name": "JDG Hi-Capa CompMag 31 Rounds Competition Magnetic Magazine Performance Version For Marui TM Hi-Capa GBBP Series ( CNC Aluminum )",
+      "brand": "JDG",
+      "category": "magazines",
+      "categoryLabelZh": "彈匣與加長底板 Mags & Base Pads",
+      "partSlot": "magBasePad",
+      "styleKey": "standard_pad",
+      "priceUsd": 73.08,
+      "priceHkd": 570,
+      "finishes": [
+        "Rainbow",
+        "Bronze",
+        "Black",
+        "Silver",
+        "Blue"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：標準比賽彈匣／底板，Standard 須符合 18 發裝彈上限及盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/jdg-hi-capa-compmag-31-rounds-performance-ver.html",
+      "meta": {
+        "is170mm": false
+      },
+      "isFeatured": true,
+      "id": "jk-mag-094"
+    },
+    {
+      "name": "CTM CNC Aluminum APEX Magazine Extension Plate For Marui TM Hi-Capa GBBP Series",
+      "brand": "CTM TAC",
+      "category": "magazines",
+      "categoryLabelZh": "彈匣與加長底板 Mags & Base Pads",
+      "partSlot": "magBasePad",
+      "styleKey": "extended_plus2",
+      "priceUsd": 36.92,
+      "priceHkd": 288,
+      "finishes": [
+        "Red",
+        "Purple",
+        "Grey",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 通用；用於 Standard 時彈匣連底板須放入 225×150×45mm 量盒且下凸不超 20mm（上限 18 發）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ctm-cnc-aluminum-apex-magazine-extension-plate-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "is170mm": false
+      },
+      "isFeatured": true,
+      "id": "jk-mag-095"
+    },
+    {
+      "name": "Mechanics Guy M Type MagBase Pad For Marui TM Hi-Capa GBBP Series ( Titanium )",
+      "brand": "Mechanics Guy",
+      "category": "magazines",
+      "categoryLabelZh": "彈匣與加長底板 Mags & Base Pads",
+      "partSlot": "magBasePad",
+      "styleKey": "standard_pad",
+      "priceUsd": 38.46,
+      "priceHkd": 300,
+      "finishes": [
+        "Grey"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：標準比賽彈匣／底板，Standard 須符合 18 發裝彈上限及盒規。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/mcgpn-mcg-bp-mbx-ti.html",
+      "meta": {
+        "is170mm": false
+      },
+      "isFeatured": true,
+      "id": "jk-mag-096"
+    },
+    {
+      "name": "TTI Airsoft Aluminum 50 Rounds Lightweight Magazine For Marui TM Hi-Capa GBBP Series",
+      "brand": "TTI",
+      "category": "magazines",
+      "categoryLabelZh": "彈匣與加長底板 Mags & Base Pads",
+      "partSlot": "magBasePad",
+      "styleKey": "standard_pad",
+      "priceUsd": 53.46,
+      "priceHkd": 417,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：標準比賽彈匣／底板，Standard 須符合 18 發裝彈上限及盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/tti-m0007.html",
+      "meta": {
+        "is170mm": false
+      },
+      "isFeatured": false,
+      "id": "jk-mag-097"
+    },
+    {
+      "name": "CTM CNC Aluminum Magazine Extension Plate For Marui TM Hi-Capa GBBP Series",
+      "brand": "CTM TAC",
+      "category": "magazines",
+      "categoryLabelZh": "彈匣與加長底板 Mags & Base Pads",
+      "partSlot": "magBasePad",
+      "styleKey": "extended_plus2",
+      "priceUsd": 36.54,
+      "priceHkd": 285,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 通用；用於 Standard 時彈匣連底板須放入 225×150×45mm 量盒且下凸不超 20mm（上限 18 發）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ctm-kit-0390-93-94-96-97-98-99-901-902-903.html",
+      "meta": {
+        "is170mm": false
+      },
+      "isFeatured": false,
+      "id": "jk-mag-098"
+    },
+    {
+      "name": "JDG Hi-Capa CompMag - Stainless Steel Enhanced Output Valve For Marui TM Hi-Capa ( Pack of 2 )",
+      "brand": "JDG",
+      "category": "magazines",
+      "categoryLabelZh": "彈匣與加長底板 Mags & Base Pads",
+      "partSlot": "magBasePad",
+      "styleKey": "standard_pad",
+      "priceUsd": 29.49,
+      "priceHkd": 230,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：標準比賽彈匣／底板，Standard 須符合 18 發裝彈上限及盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/jdg0079.html",
+      "meta": {
+        "is170mm": false
+      },
+      "isFeatured": false,
+      "id": "jk-mag-099"
+    },
+    {
+      "name": "Revanchist Stainless Steel Magazine Base Type C For Marui TM Hi-Capa GBBP Series",
+      "brand": "Revanchist",
+      "category": "magazines",
+      "categoryLabelZh": "彈匣與加長底板 Mags & Base Pads",
+      "partSlot": "magBasePad",
+      "styleKey": "standard_pad",
+      "priceUsd": 28.21,
+      "priceHkd": 220,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：標準比賽彈匣／底板，Standard 須符合 18 發裝彈上限及盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/revanchist-stainless-steel-magazine-base-type-c-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "is170mm": false
+      },
+      "isFeatured": false,
+      "id": "jk-mag-100"
+    },
+    {
+      "name": "4UANTUM Magnus Pro 2011 Precision TDC Hop Up Chamber For TM Hi-Capa / 1911 GBBP Series",
+      "brand": "4UANTUM",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 80.51,
+      "priceHkd": 628,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/4uad-tdc-003.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-int-101"
+    },
+    {
+      "name": "EDGE 15.9g Aluminum Blowback Housing BBU Ver.2 for Marui TM Hi-Capa 5.1 / 1911 GBBP Series",
+      "brand": "EDGE",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 37.18,
+      "priceHkd": 290,
+      "finishes": [
+        "Red",
+        "Purple",
+        "Pink",
+        "Grey",
+        "Green",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold",
+        "Orange"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/edge-bbh2.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-int-102"
+    },
+    {
+      "name": "Dr. Black 6.01mm Aluminum Inner Barrel For GBB ( L:97mm ) ( Hi-Capa 4.3 Size )",
+      "brand": "Dr. Black",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 32.05,
+      "priceHkd": 250,
+      "finishes": [
+        "Green",
+        "Red",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/dr-black-6-01mm-aluminum-inner-barrel-for-gbb-l-97mm-hi-capa-4-3-size.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-int-103"
+    },
+    {
+      "name": "Gunsmith Bros CNC Steel 5.1 Recoil Spring Guide Rod For TM Hi-Capa 5.1 GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 19.23,
+      "priceHkd": 150,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-rsg-51.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-int-104"
+    },
+    {
+      "name": "NexxSpeed CNC Aluminum Short Stroke Buffer For Marui TM Hi-Capa GBBP Series",
+      "brand": "NexxSpeed",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 15.38,
+      "priceHkd": 120,
+      "finishes": [
+        "Red",
+        "Green",
+        "Purple",
+        "Black",
+        "Silver",
+        "Blue",
+        "Gold",
+        "Titanium"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/ns-sbhi.html",
+      "meta": {},
+      "isFeatured": true,
+      "id": "jk-int-105"
+    },
+    {
+      "name": "Gunsmith Bros Aluminum Limcat Style Multicuts 5\" Optic Ready Slide For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 147.44,
+      "priceHkd": 1150,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssl-lcmcop.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-int-106"
+    },
+    {
+      "name": "Gunsmith Bros Aluminum Light Style 5\" Optic Ready Slide For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 147.44,
+      "priceHkd": 1150,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-aluminum-light-style-5-optic-ready-slide-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-int-107"
+    },
+    {
+      "name": "Gunsmith Bros Aluminum X-Light Style 5\" Standard Slide For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 114.1,
+      "priceHkd": 890,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssl-gbvl.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-int-108"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum Limcat Style Multi Cut Slide Version 2 For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 114.1,
+      "priceHkd": 890,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-sl-lcmcv2-51.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-int-109"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum INF Style Original Slide For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 114.1,
+      "priceHkd": 890,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssl-svo.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-int-110"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum Light Style Slide For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 114.1,
+      "priceHkd": 890,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssl-ls.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-int-111"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum 25 Style Slide For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "internals",
+      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
+      "partSlot": "internal",
+      "styleKey": "internal_upgrade",
+      "priceUsd": 114.1,
+      "priceHkd": 890,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssl-gb25.html",
+      "meta": {},
+      "isFeatured": false,
+      "id": "jk-int-112"
+    }
+  ]
+}
