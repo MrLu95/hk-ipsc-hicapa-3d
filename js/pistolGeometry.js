@@ -2,16 +2,21 @@ import * as THREE from 'three';
 import { createPartMaterial, resolveSpecColorHex } from './materials.js';
 
 /**
- * Photorealistic Procedural CNC Hi-Capa 2011 (5.1 / 4.3, Open & Standard) 3D Builder
+ * CAD-Precision Procedural CNC Hi-Capa 2011 (Limcat Open Race Gun & Standard) 3D Builder
  *
- * Key Realism Architecture (Zero-Lag Optimized):
- * - TRUE HOLLOW CNC SLIDE: Left wall, right wall & tri-topped roof with real punched
- *   Shape.holes for the ejection port and lightening windows — revealing the gleaming
- *   fluted/tornado outer barrel & guide rod INSIDE the slide!
- * - TRUE OPEN-PORT BAFFLED COMPENSATORS: Individual CNC baffles with see-through gas chambers.
- * - BEZIER-SCULPTED 2011 GRIP & DOUBLE-UNDERCUT TRIGGER GUARD + Memory-Bump Beavertail.
- * - SKELETONIZED C-MORE 90° CNC MOUNT with triangular weight-reduction cutouts, hex bolts,
- *   knurled click-dial & AR-coated lens, plus sculpted SRO/RMR slide optic.
+ * Reconstructed end-to-end with authentic real-world 2011 competition proportions & CNC details:
+ * - SLEEK LOW-BORE HOLLOW CNC SLIDE (tri-top crown, punched 4-port front vents, recessed two-tone
+ *   side pockets, rear arched 3+3 CNC cocking slots, open right-side ejection port & fluted barrel).
+ * - SEAMLESS LIMCAT RAZORCAT 3-PORT COMPENSATOR (matching tri-top contour, dual deep horizontal
+ *   side flutes, circular front bleed port, 3 real open top baffled exhaust chambers).
+ * - STEPPED COMPETITION FRAME & UNDER-RAIL SLOTS + Sculpted Serrated Slide Stop Lever.
+ * - LIMCAT BLAST-SHIELD CNC FRAME OPTIC MOUNT (5-hole mounting rail, geometric lattice engraving,
+ *   upturned forward gas deflector horn) + Swept Curved C-More RTS2 Reflex Red Dot Sight.
+ * - INTEGRATED CHECKERED CNC GAS PEDAL THUMB REST + UPRIGHT DOVETAIL CNC SLIDE RACKER.
+ * - PRECISION 2011 BILLET GRIP (Limcat Tri-Node Geodesic CNC, Limcat 25-LPI Checkered + Crest
+ *   Medallion, INF NEXUS, VULCAN, Tree Bark) + Double-Undercut Trigger Guard + Checkered MSH
+ *   + Teardrop Silver Mag Release + Seamless Lofted CNC Flared Magwell.
+ * - HIGH-CUT UPSWEPT BEAVERTAIL + SHIELDED WING AMBI THUMB SAFETY + OPEN TEARDROP HAMMER.
  *
  * Scale: 1 Three.js unit = 10 mm (1 cm). +X = muzzle, -X = rear, +Y = up, +Z = right, -Z = left.
  */
@@ -28,7 +33,7 @@ function addBox(parent, w, h, d, x, y, z, mat, rx = 0, ry = 0, rz = 0, castShado
 }
 
 function addCyl(parent, rt, rb, h, segs, x, y, z, mat, rx = 0, ry = 0, rz = 0, castShadow = false) {
-  const geo = new THREE.CylinderGeometry(rt, rb, h, Math.min(segs, 20));
+  const geo = new THREE.CylinderGeometry(rt, rb, h, Math.min(segs, 24));
   const mesh = new THREE.Mesh(geo, mat);
   mesh.position.set(x, y, z);
   mesh.rotation.set(rx, ry, rz);
@@ -86,6 +91,22 @@ function makeParallelogramHole(cx, cy, w, h, skew = 0.28) {
   return p;
 }
 
+function makeSlantedPillHole(cx, cy, w, h, skew = 0.24) {
+  const hw = w / 2, hh = h / 2;
+  const p = new THREE.Path();
+  const r = Math.min(hw * 0.6, hh * 0.45);
+  p.moveTo(cx - hw - skew + r, cy - hh);
+  p.lineTo(cx + hw - skew - r, cy - hh);
+  p.quadraticCurveTo(cx + hw - skew, cy - hh, cx + hw - skew + skew * 0.15, cy - hh + r);
+  p.lineTo(cx + hw + skew - skew * 0.15, cy + hh - r);
+  p.quadraticCurveTo(cx + hw + skew, cy + hh, cx + hw + skew - r, cy + hh);
+  p.lineTo(cx - hw + skew + r, cy + hh);
+  p.quadraticCurveTo(cx - hw + skew, cy + hh, cx - hw + skew - skew * 0.15, cy + hh - r);
+  p.lineTo(cx - hw - skew + skew * 0.15, cy - hh + r);
+  p.quadraticCurveTo(cx - hw - skew, cy - hh, cx - hw - skew + r, cy - hh);
+  return p;
+}
+
 function makeDiamondHole(cx, cy, rx, ry) {
   const p = new THREE.Path();
   p.moveTo(cx, cy - ry);
@@ -94,6 +115,43 @@ function makeDiamondHole(cx, cy, rx, ry) {
   p.lineTo(cx - rx, cy);
   p.closePath();
   return p;
+}
+
+function makeHexHole(cx, cy, r) {
+  const p = new THREE.Path();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    if (i === 0) p.moveTo(x, y);
+    else p.lineTo(x, y);
+  }
+  p.closePath();
+  return p;
+}
+
+function makePolyHole(pts) {
+  const p = new THREE.Path();
+  pts.forEach(([x, y], idx) => {
+    if (idx === 0) p.moveTo(x, y);
+    else p.lineTo(x, y);
+  });
+  p.closePath();
+  return p;
+}
+
+function makeStarShape(outerR, innerR, points = 5) {
+  const s = new THREE.Shape();
+  for (let i = 0; i < points * 2; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const a = (i * Math.PI) / points + Math.PI / 2;
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    if (i === 0) s.moveTo(x, y);
+    else s.lineTo(x, y);
+  }
+  s.closePath();
+  return s;
 }
 
 function makeRoundedRectShape(w, h, r = 0.35) {
@@ -113,21 +171,23 @@ function makeRoundedRectShape(w, h, r = 0.35) {
 }
 
 /**
- * Builds a TRUE HOLLOW CNC-Machined Slide Segment with punched side windows,
- * punched ejection port, tri-topped chamfered roof with top lightening windows,
- * and recessed serration grooves!
+ * Builds a TRUE HOLLOW Sleek 2011 CNC-Machined Slide Segment:
+ * - Authentic low-bore 2011 proportions (wallH = 1.66, tri-top crown at slideBaseY + 2.06)
+ * - Limcat Open style: 4 slanted upper-side front vent ports, stepped two-tone side recess outline,
+ *   and dual 3+3 rounded-bottom CNC rear cocking slot pockets framing the center racker!
+ * - True punched right-side ejection port & top barrel-revealing lightening windows!
  */
 function buildHollowCncSlideSegment(target, xStart, xEnd, slideBaseY, style, mMain, mAccent, mDark, opts = {}) {
   const segLen = xEnd - xStart;
-  const wallH = 1.92;
-  const wallThick = 0.30;
-  const halfW = 1.18;
-  const topY = slideBaseY + 2.36;
-  const ejectX = -2.25;
-  const { isRearSeg = true, isFrontSeg = true } = opts;
+  const wallH = 1.66;
+  const wallThick = 0.28;
+  const halfW = 1.15;
+  const topY = slideBaseY + 2.06;
+  const ejectX = -1.95;
+  const { isRearSeg = true, isFrontSeg = true, mBarrel = null } = opts;
 
-  const frontZoneStart = Math.max(xStart + 0.9, 0.35);
-  const frontZoneEnd = xEnd - 0.75;
+  const frontZoneStart = Math.max(xStart + 1.0, 2.25);
+  const frontZoneEnd = xEnd - 0.65;
   const frontSpan = frontZoneEnd - frontZoneStart;
 
   // Build Left (-Z) and Right (+Z) vertical CNC walls with real punched holes
@@ -141,93 +201,233 @@ function buildHollowCncSlideSegment(target, xStart, xEnd, slideBaseY, style, mMa
 
     // Right side (+1): TRUE punched ejection port cutout!
     if (side === 1 && ejectX > xStart + 1.1 && ejectX < xEnd - 1.1) {
-      wall.holes.push(makeRoundedRectPath(ejectX, slideBaseY + 1.46, 3.05, 0.86, 0.16));
+      wall.holes.push(makeRoundedRectPath(ejectX, slideBaseY + 1.24, 3.05, 0.78, 0.14));
     }
 
     // Style-specific TRUE through-cut CNC lightening windows on both sides
     if (frontSpan > 1.7) {
-      if (style === 'edge_mega') {
-        const w1 = frontZoneStart + frontSpan * 0.27;
-        const w2 = frontZoneStart + frontSpan * 0.71;
-        const winW = Math.min(2.1, frontSpan * 0.31);
-        wall.holes.push(makeParallelogramHole(w1, slideBaseY + 1.12, winW, 0.84, 0.24));
-        wall.holes.push(makeParallelogramHole(w2, slideBaseY + 1.12, winW, 0.84, 0.24));
-      } else if (style === 'limcat_open') {
-        const count = frontSpan > 5.0 ? 4 : 3;
-        for (let i = 0; i < count; i++) {
-          const wx = frontZoneStart + 0.55 + i * ((frontSpan - 0.7) / count);
-          wall.holes.push(makeParallelogramHole(wx, slideBaseY + 1.14, 0.78, 0.96, 0.26));
+      if (style === 'drblack_type_y') {
+        // Modeled directly from Bang Bang photo: Dr. Black Aluminum Slide Type Y!
+        // 3 aggressive forward-raked slanted gill windows up front
+        const gillCnt = frontSpan > 4.0 ? 3 : 2;
+        for (let i = 0; i < gillCnt; i++) {
+          const gx = frontZoneEnd - 0.85 - i * 1.18;
+          if (gx > frontZoneStart + 0.6) {
+            wall.holes.push(makeParallelogramHole(gx, slideBaseY + 0.94, 0.56, 0.86, 0.28));
+          }
         }
-      } else if (style === 'lacapa_hyper') {
-        const count = frontSpan > 4.6 ? 3 : 2;
+        // Long dramatic central open spine window exposing barrel & chamber transition
+        const midWinX0 = Math.max(xStart + 4.8, -0.2);
+        const midWinX1 = Math.min(frontZoneEnd - (gillCnt * 1.18) - 0.45, 3.6);
+        if (midWinX1 - midWinX0 > 1.4) {
+          wall.holes.push(makePolyHole([
+            [midWinX0, slideBaseY + 0.52],
+            [midWinX1, slideBaseY + 0.52],
+            [midWinX1 + 0.35, slideBaseY + 1.18],
+            [midWinX0 + 0.28, slideBaseY + 1.18],
+          ]));
+        }
+        // Rear skeleton truss cutouts behind ejection port (exact Type Y rear cuts!)
+        if (isRearSeg && xStart < -5.2) {
+          wall.holes.push(makePolyHole([
+            [xStart + 0.78, slideBaseY + 0.50],
+            [xStart + 2.38, slideBaseY + 0.50],
+            [xStart + 2.66, slideBaseY + 1.04],
+            [xStart + 1.08, slideBaseY + 1.04],
+          ]));
+          wall.holes.push(makePolyHole([
+            [xStart + 3.05, slideBaseY + 0.56],
+            [xStart + 4.35, slideBaseY + 0.56],
+            [xStart + 4.55, slideBaseY + 1.18],
+            [xStart + 3.28, slideBaseY + 1.18],
+          ]));
+        }
+      } else if (style === 'edge_shield_hex') {
+        // Modeled directly from Bang Bang photo: EDGE Custom Shield Honeycomb Hex Slide!
+        const hexR = 0.34;
+        const dx = 0.84;
+        const startX = frontZoneStart + 0.55;
+        const cols = Math.max(2, Math.min(5, Math.floor((frontSpan - 0.6) / dx)));
+        for (let c = 0; c < cols; c++) {
+          const hx = startX + c * dx;
+          wall.holes.push(makeHexHole(hx, slideBaseY + 1.24, hexR));
+          if (c < cols - 1) {
+            wall.holes.push(makeHexHole(hx + dx * 0.5, slideBaseY + 0.66, hexR * 0.94));
+          }
+        }
+      } else if (style === 'hypertek_sight_tracker') {
+        // Hypertek SV Style Sight Tracker: clean solid competition wall (recessed panel + fine serrations added below)
+      } else if (style === 'limcat_open') {
+        // 4 aggressive forward-raked upper-side oval/parallelogram ports
+        const count = frontSpan > 4.2 ? 4 : 3;
+        const portZoneStart = frontZoneStart + 0.55;
+        const portZoneSpan = Math.min(frontSpan - 1.1, 4.1);
         for (let i = 0; i < count; i++) {
-          const wx = frontZoneStart + 0.95 + i * ((frontSpan - 1.2) / Math.max(count - 1, 1));
-          wall.holes.push(makeDiamondHole(wx, slideBaseY + 1.14, 0.72, 0.56));
+          const wx = portZoneStart + i * (portZoneSpan / Math.max(count - 1, 1));
+          wall.holes.push(makeSlantedPillHole(wx, slideBaseY + 1.28, 0.56, 0.68, 0.22));
+        }
+      } else if (style === 'edge_mega') {
+        const w1 = frontZoneStart + frontSpan * 0.28;
+        const w2 = frontZoneStart + frontSpan * 0.72;
+        const winW = Math.min(2.0, frontSpan * 0.31);
+        wall.holes.push(makeParallelogramHole(w1, slideBaseY + 0.98, winW, 0.74, -0.22));
+        wall.holes.push(makeParallelogramHole(w2, slideBaseY + 0.98, winW, 0.74, -0.22));
+      } else if (style === 'lacapa_hyper') {
+        const count = frontSpan > 4.4 ? 3 : 2;
+        for (let i = 0; i < count; i++) {
+          const wx = frontZoneStart + 0.85 + i * ((frontSpan - 1.3) / Math.max(count - 1, 1));
+          wall.holes.push(makeDiamondHole(wx, slideBaseY + 1.00, 0.68, 0.48));
         }
       } else if (style === 'split_naviara') {
-        const count = frontSpan > 4.2 ? 3 : 2;
+        const count = frontSpan > 4.0 ? 3 : 2;
         for (let i = 0; i < count; i++) {
-          const wx = frontZoneStart + 0.55 + i * ((frontSpan - 0.6) / count);
-          wall.holes.push(makeParallelogramHole(wx, slideBaseY + 1.16, 0.82, 0.76, 0.18));
+          const wx = frontZoneStart + 0.65 + i * ((frontSpan - 0.9) / count);
+          wall.holes.push(makeParallelogramHole(wx, slideBaseY + 1.02, 0.78, 0.68, -0.18));
         }
       } else if (style === 'gsb_2k11') {
-        // Subtle race weight-cut slot on front upper side
-        if (frontSpan > 3.2) {
-          wall.holes.push(makeRoundedRectPath(frontZoneStart + frontSpan * 0.5, slideBaseY + 1.38, frontSpan * 0.44, 0.34, 0.12));
+        if (frontSpan > 3.0) {
+          wall.holes.push(makeRoundedRectPath(frontZoneStart + frontSpan * 0.5, slideBaseY + 1.18, frontSpan * 0.44, 0.30, 0.11));
         }
       }
     }
 
-    addExtrude(target, wall, wallThick, 0.035, mMain, 0, 0, side * (halfW - wallThick / 2), 0, 0, 0, true, 8);
+    addExtrude(target, wall, wallThick, 0.032, mMain, 0, 0, side * (halfW - wallThick / 2), 0, 0, 0, true, 10);
 
-    // Lower machined two-tone chamfer rail along side
-    addBox(target, segLen - 0.16, 0.20, 0.09, (xStart + xEnd) / 2, slideBaseY + 0.20, side * (halfW + 0.02), mAccent);
+    // Sleek machined lower two-tone chamfer rail & bevel trim
+    addBox(target, segLen - 0.14, 0.15, 0.07, (xStart + xEnd) / 2, slideBaseY + 0.14, side * (halfW + 0.015), mAccent);
 
-    // Rear angled CNC cocking serrations (raised milled ribs + dark flutes)
-    if (isRearSeg) {
+    // Style-specific sculpted CNC recessed side pockets & rear cocking serration slots
+    if (style === 'hypertek_sight_tracker') {
+      // Central elongated smooth recessed side panel (exact Hypertek SV Sight Tracker photo!)
+      const pMid = (xStart + xEnd) / 2 - 0.35;
+      const pLen = Math.max(2.5, segLen * 0.36);
+      const panelShape = makeRoundedRectShape(pLen, 0.82, 0.18);
+      addExtrude(target, panelShape, 0.04, 0.015, mAccent, pMid, slideBaseY + 0.78, side * (halfW + 0.016), 0, 0, 0, false, 10);
+      // Front & rear crisp checkered fishscale grip bands
+      if (frontSpan > 2.0) {
+        for (let i = 0; i < 6; i++) {
+          const sx = frontZoneStart + 0.35 + i * 0.56;
+          if (sx < xEnd - 0.45) {
+            addBox(target, 0.16, 1.24, 0.07, sx, slideBaseY + 0.86, side * (halfW + 0.02), mDark, 0, 0, 0.18);
+          }
+        }
+      }
+      if (isRearSeg) {
+        for (let i = 0; i < 6; i++) {
+          const sx = xStart + 0.65 + i * 0.48;
+          if (sx < ejectX - 1.9) {
+            addBox(target, 0.16, 1.24, 0.07, sx, slideBaseY + 0.86, side * (halfW + 0.02), mDark, 0, 0, 0.18);
+          }
+        }
+      }
+    } else if (style === 'edge_shield_hex') {
+      // Rear engraved hexagonal rear cocking cells + angled forward transition step (exact EDGE Shield photo!)
+      if (isRearSeg) {
+        const hexCell = new THREE.Shape();
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2;
+          const px = Math.cos(a) * 0.22;
+          const py = Math.sin(a) * 0.22;
+          if (k === 0) hexCell.moveTo(px, py);
+          else hexCell.lineTo(px, py);
+        }
+        hexCell.closePath();
+        for (let c = 0; c < 4; c++) {
+          const cx = xStart + 0.80 + c * 0.64;
+          if (cx < ejectX - 1.8) {
+            addExtrude(target, hexCell, 0.06, 0.01, mAccent, cx, slideBaseY + 1.12, side * (halfW + 0.018), 0, 0, 0, false, 6);
+            addExtrude(target, hexCell, 0.06, 0.01, mAccent, cx + 0.32, slideBaseY + 0.62, side * (halfW + 0.018), 0, 0, 0, false, 6);
+          }
+        }
+      }
+      addBox(target, 0.11, 1.25, 0.08, frontZoneStart - 0.15, slideBaseY + 0.88, side * (halfW + 0.02), mAccent, 0, 0, -0.45);
+    } else if (style === 'drblack_type_y') {
+      // Subtle angled CNC accent ribs framing Type-Y skeleton windows
+      addBox(target, segLen - 0.4, 0.12, 0.07, (xStart + xEnd) / 2, slideBaseY + 1.54, side * (halfW + 0.018), mAccent);
+    } else if (style === 'limcat_open') {
+      // Front stepped polygonal two-tone recess panel
+      if (frontSpan > 2.2) {
+        const pStart = Math.max(xStart + 0.4, 2.35);
+        const pEnd = xEnd - 0.38;
+        const pMid = (pStart + pEnd) / 2;
+        const pLen = pEnd - pStart;
+        addBox(target, pLen, 0.54, 0.05, pMid, slideBaseY + 0.54, side * (halfW + 0.018), mDark);
+        addBox(target, pLen + 0.14, 0.07, 0.08, pMid, slideBaseY + 0.84, side * (halfW + 0.02), mAccent);
+        addBox(target, pLen + 0.14, 0.07, 0.08, pMid, slideBaseY + 0.25, side * (halfW + 0.02), mAccent);
+        addBox(target, 0.09, 0.86, 0.08, pEnd - 0.10, slideBaseY + 0.66, side * (halfW + 0.02), mAccent, 0, 0, -0.35);
+      }
+
+      if (isRearSeg) {
+        const rearPocketStart = xStart + 0.35;
+        const rearPocketEnd = Math.min(xEnd - 0.5, -2.55);
+        if (rearPocketEnd - rearPocketStart > 3.2) {
+          const rMid = (rearPocketStart + rearPocketEnd) / 2;
+          const rLen = rearPocketEnd - rearPocketStart;
+          addBox(target, rLen, 1.08, 0.05, rMid, slideBaseY + 0.90, side * (halfW + 0.014), mDark);
+          addBox(target, rLen + 0.08, 0.08, 0.08, rMid, slideBaseY + 1.46, side * (halfW + 0.022), mAccent);
+          addBox(target, rLen + 0.08, 0.08, 0.08, rMid, slideBaseY + 0.34, side * (halfW + 0.022), mAccent);
+
+          const slotPositions = [
+            xStart + 0.92, xStart + 1.42, xStart + 1.92,
+            xStart + 3.72, xStart + 4.22, xStart + 4.72,
+          ];
+          const slotShape = makeRoundedRectShape(0.28, 0.72, 0.12);
+          for (const sx of slotPositions) {
+            if (sx < rearPocketEnd - 0.30) {
+              addExtrude(target, slotShape, 0.07, 0.015, mAccent, sx, slideBaseY + 0.96, side * (halfW + 0.026), 0, 0, 0, false, 8);
+            }
+          }
+          const badgeX = xStart + 2.82;
+          if (badgeX < rearPocketEnd - 0.8) {
+            const badgeShape = makeRoundedRectShape(0.86, 0.78, 0.14);
+            addExtrude(target, badgeShape, 0.05, 0.01, mAccent, badgeX, slideBaseY + 0.92, side * (halfW + 0.018), 0, 0, 0, false, 8);
+          }
+        }
+      }
+    } else if (isRearSeg) {
+      // Crisp angled CNC cocking serrations for EDGE / GSB / Naviara / LA Capa styles
       const serCount = style === 'gsb_2k11' ? 8 : 6;
-      const tilt = style === 'edge_mega' || style === 'lacapa_hyper' ? -0.26 : style === 'gsb_2k11' ? 0.12 : -0.14;
+      const tilt = style === 'edge_mega' || style === 'lacapa_hyper' ? -0.24 : style === 'gsb_2k11' ? 0.12 : -0.14;
       for (let i = 0; i < serCount; i++) {
-        const sx = xStart + 0.95 + i * 0.40;
-        if (sx < xEnd - 0.6 && sx < ejectX - 1.95) {
-          addBox(target, 0.13, 1.32, 0.09, sx, slideBaseY + 1.04, side * (halfW + 0.02), mAccent, 0, 0, tilt);
-          addBox(target, 0.08, 1.30, 0.05, sx + 0.15, slideBaseY + 1.04, side * (halfW + 0.01), mDark, 0, 0, tilt);
+        const sx = xStart + 0.85 + i * 0.39;
+        if (sx < xEnd - 0.55 && sx < ejectX - 1.85) {
+          addBox(target, 0.13, 1.16, 0.08, sx, slideBaseY + 0.92, side * (halfW + 0.02), mAccent, 0, 0, tilt);
+          addBox(target, 0.08, 1.14, 0.05, sx + 0.15, slideBaseY + 0.92, side * (halfW + 0.01), mDark, 0, 0, tilt);
         }
       }
     }
 
     // Front serrations on Kimber 2K11
-    if (style === 'gsb_2k11' && frontSpan > 2.4) {
+    if (style === 'gsb_2k11' && frontSpan > 2.2) {
       for (let i = 0; i < 5; i++) {
         const sx = frontZoneStart + 0.4 + i * 0.42;
         if (sx < frontZoneEnd - 0.3) {
-          addBox(target, 0.13, 1.02, 0.09, sx, slideBaseY + 0.72, side * (halfW + 0.02), mAccent, 0, 0, 0.16);
+          addBox(target, 0.13, 0.92, 0.08, sx, slideBaseY + 0.66, side * (halfW + 0.02), mAccent, 0, 0, 0.16);
         }
       }
     }
   });
 
   // Angled Tri-Top 45° Shoulder Chamfers (Left & Right)
-  const shoulderLen = segLen - 0.08;
+  const shoulderLen = segLen - 0.06;
   const midX = (xStart + xEnd) / 2;
   [-1, 1].forEach((side) => {
-    // Split around ejection port on right side so chamber top stays open!
     if (side === 1 && ejectX > xStart + 1.1 && ejectX < xEnd - 1.1) {
       const rearLen = (ejectX - 1.52) - xStart;
       const frontLen = xEnd - (ejectX + 1.52);
       if (rearLen > 0.3) {
-        addBox(target, rearLen, 0.56, 0.24, xStart + rearLen / 2, slideBaseY + 2.08, side * 0.90, mAccent, side * 0.72, 0, 0);
+        addBox(target, rearLen, 0.50, 0.22, xStart + rearLen / 2, slideBaseY + 1.80, side * 0.89, mAccent, side * 0.74, 0, 0);
       }
       if (frontLen > 0.3) {
-        addBox(target, frontLen, 0.56, 0.24, xEnd - frontLen / 2, slideBaseY + 2.08, side * 0.90, mAccent, side * 0.72, 0, 0);
+        addBox(target, frontLen, 0.50, 0.22, xEnd - frontLen / 2, slideBaseY + 1.80, side * 0.89, mAccent, side * 0.74, 0, 0);
       }
     } else {
-      addBox(target, shoulderLen, 0.56, 0.24, midX, slideBaseY + 2.08, side * 0.90, mAccent, side * 0.72, 0, 0);
+      addBox(target, shoulderLen, 0.50, 0.22, midX, slideBaseY + 1.80, side * 0.89, mAccent, side * 0.74, 0, 0);
     }
   });
 
-  // Top Flat Crown Deck with REAL punched ejection port & top lightening windows!
-  const roofW = 1.48;
+  // Top Flat Crown Deck with REAL punched ejection port & top barrel-cooling windows!
+  const roofW = 1.44;
   const roofShape = new THREE.Shape();
   roofShape.moveTo(xStart, -roofW / 2);
   roofShape.lineTo(xEnd, -roofW / 2);
@@ -235,32 +435,53 @@ function buildHollowCncSlideSegment(target, xStart, xEnd, slideBaseY, style, mMa
   roofShape.lineTo(xStart, roofW / 2);
   roofShape.closePath();
 
-  // Top ejection port opening (shifted slightly toward right +Z)
   if (ejectX > xStart + 1.1 && ejectX < xEnd - 1.1) {
-    roofShape.holes.push(makeRoundedRectPath(ejectX, 0.12, 3.05, 1.08, 0.14));
+    roofShape.holes.push(makeRoundedRectPath(ejectX, 0.12, 3.05, 1.04, 0.14));
   }
 
-  // Top CNC lightening windows showing the gleaming fluted barrel directly from above!
-  if (frontSpan > 1.8 && style !== 'gsb_2k11') {
-    if (style === 'edge_mega' || style === 'lacapa_hyper') {
-      roofShape.holes.push(makeRoundedRectPath(frontZoneStart + frontSpan * 0.5, 0, frontSpan * 0.58, 0.82, 0.18));
-    } else if (style === 'limcat_open') {
-      const cnt = frontSpan > 4.5 ? 3 : 2;
-      for (let i = 0; i < cnt; i++) {
-        const wx = frontZoneStart + 0.7 + i * ((frontSpan - 1.0) / cnt);
-        roofShape.holes.push(makeRoundedRectPath(wx, 0, 0.92, 0.86, 0.15));
+  if (frontSpan > 1.7 && style !== 'gsb_2k11' && style !== 'hypertek_sight_tracker') {
+    if (style === 'drblack_type_y') {
+      // Front open barrel top window + 3 dramatic open rib slots (exact Dr. Black Type Y photo!)
+      const frontWinEnd = xEnd - 0.95;
+      const frontWinStart = Math.max(frontZoneStart + 1.55, frontWinEnd - 3.6);
+      if (frontWinEnd - frontWinStart > 1.2) {
+        roofShape.holes.push(makeRoundedRectPath((frontWinStart + frontWinEnd) / 2, 0, frontWinEnd - frontWinStart, 0.92, 0.16));
       }
+      // 3 crisp transverse top bridge vent slots ahead of ejection port
+      for (let i = 0; i < 3; i++) {
+        const rx = frontZoneStart + 0.10 + i * 0.48;
+        if (rx < frontWinStart - 0.25) {
+          roofShape.holes.push(makeRoundedRectPath(rx, 0, 0.24, 0.94, 0.08));
+        }
+      }
+    } else if (style === 'edge_shield_hex') {
+      // Honeycomb hexagonal top vents matching EDGE Shield photo!
+      const dx = 0.92;
+      const cnt = Math.max(2, Math.min(5, Math.floor((frontSpan - 0.5) / dx)));
+      for (let i = 0; i < cnt; i++) {
+        const hx = frontZoneStart + 0.55 + i * dx;
+        roofShape.holes.push(makeHexHole(hx, 0, 0.38));
+      }
+    } else if (style === 'limcat_open') {
+      const cnt = frontSpan > 4.2 ? 4 : 3;
+      const pStart = frontZoneStart + 0.55;
+      const pSpan = Math.min(frontSpan - 1.1, 4.1);
+      for (let i = 0; i < cnt; i++) {
+        const wx = pStart + i * (pSpan / Math.max(cnt - 1, 1));
+        roofShape.holes.push(makeRoundedRectPath(wx, 0, 0.64, 0.82, 0.16));
+      }
+    } else if (style === 'edge_mega' || style === 'lacapa_hyper') {
+      roofShape.holes.push(makeRoundedRectPath(frontZoneStart + frontSpan * 0.5, 0, frontSpan * 0.56, 0.78, 0.18));
     } else if (style === 'split_naviara') {
-      roofShape.holes.push(makeRoundedRectPath(frontZoneStart + frontSpan * 0.5, 0, frontSpan * 0.52, 0.76, 0.16));
+      roofShape.holes.push(makeRoundedRectPath(frontZoneStart + frontSpan * 0.5, 0, frontSpan * 0.50, 0.72, 0.16));
     }
   }
 
-  // Extrude roof horizontally (rotate X by +PI/2 so shape Y becomes world Z)
   const roofGeo = new THREE.ExtrudeGeometry(roofShape, {
-    depth: 0.24,
+    depth: 0.22,
     bevelEnabled: true,
-    bevelThickness: 0.03,
-    bevelSize: 0.03,
+    bevelThickness: 0.025,
+    bevelSize: 0.025,
     bevelSegments: 1,
   });
   roofGeo.rotateX(Math.PI / 2);
@@ -269,99 +490,147 @@ function buildHollowCncSlideSegment(target, xStart, xEnd, slideBaseY, style, mMa
   roofMesh.castShadow = true;
   target.add(roofMesh);
 
-  // Subtle ribbed anti-glare top sight track on non-windowed rear
-  if (isRearSeg) {
-    addBox(target, 2.6, 0.05, 0.52, xStart + 2.2, topY + 0.03, 0, mAccent);
+  // Dr. Black Type-Y raised 3-rib sculpted CNC bridge crown ahead of ejection port!
+  if (style === 'drblack_type_y' && frontSpan > 2.2) {
+    for (let i = 0; i < 3; i++) {
+      const bx = frontZoneStart - 0.14 + i * 0.48;
+      addBox(target, 0.22, 0.16, 1.56, bx, topY + 0.05, 0, mAccent);
+    }
   }
 
-  // Front muzzle bulkhead faceplate (with circular barrel & guide-rod holes!)
+  // Hypertek SV Sight Tracker flush-inlaid top barrel island rib (exact Bang Bang Sight Tracker photo!)
+  if (style === 'hypertek_sight_tracker' && isFrontSeg && frontSpan > 2.0) {
+    const islandStart = Math.max(ejectX + 1.65, frontZoneStart - 0.35);
+    const islandEnd = xEnd - 0.06;
+    const islandLen = islandEnd - islandStart;
+    const islandMid = (islandStart + islandEnd) / 2;
+    addBox(target, islandLen + 0.08, 0.08, 0.96, islandMid, topY + 0.01, 0, mDark);
+    addBox(target, islandLen, 0.12, 0.84, islandMid, topY + 0.04, 0, mBarrel || mAccent);
+  }
+
+  // Subtle flat anti-glare top rib on rear deck
+  if (isRearSeg) {
+    addBox(target, 2.8, 0.04, 0.54, xStart + 2.3, topY + 0.025, 0, mAccent);
+  }
+
+  // Front muzzle bulkhead faceplate + authentic 2011 lower recoil-plug tunnel chin!
   if (isFrontSeg) {
     const face = new THREE.Shape();
-    face.moveTo(-1.12, slideBaseY + 0.06);
-    face.lineTo(1.12, slideBaseY + 0.06);
-    face.lineTo(1.12, slideBaseY + 1.88);
-    face.lineTo(0.72, topY - 0.04);
-    face.lineTo(-0.72, topY - 0.04);
-    face.lineTo(-1.12, slideBaseY + 1.88);
+    face.moveTo(-1.10, slideBaseY + 0.05);
+    face.lineTo(1.10, slideBaseY + 0.05);
+    face.lineTo(1.10, slideBaseY + 1.62);
+    face.lineTo(0.70, topY - 0.04);
+    face.lineTo(-0.70, topY - 0.04);
+    face.lineTo(-1.10, slideBaseY + 1.62);
     face.closePath();
 
-    // Barrel bushing circular opening
     const barrelHole = new THREE.Path();
-    barrelHole.absarc(0, 2.82, 0.70, 0, Math.PI * 2, true);
+    barrelHole.absarc(0, 2.58, 0.66, 0, Math.PI * 2, true);
     face.holes.push(barrelHole);
 
-    // Recoil plug opening below barrel
     const plugHole = new THREE.Path();
-    plugHole.absarc(0, slideBaseY + 0.56, 0.45, 0, Math.PI * 2, true);
+    plugHole.absarc(0, slideBaseY + 0.46, 0.40, 0, Math.PI * 2, true);
     face.holes.push(plugHole);
 
-    addExtrude(target, face, 0.34, 0.03, mMain, xEnd - 0.18, 0, 0, 0, Math.PI / 2, 0, true, 16);
+    addExtrude(target, face, 0.30, 0.025, mMain, xEnd - 0.16, 0, 0, 0, Math.PI / 2, 0, true, 16);
+
+    // Authentic 1911/2011 stepped lower recoil-plug chin tunnel under the forward nose of the slide
+    // (seen clearly in Bang Bang Dr. Black Type Y, EDGE Shield, and Revanchist Keep Pace photos!)
+    const chinLen = Math.min(3.4, Math.max(1.8, segLen * 0.22));
+    const chinMidX = xEnd - chinLen / 2 - 0.06;
+    addCyl(target, 0.62, 0.62, chinLen, 18, chinMidX, slideBaseY - 0.12, 0, mMain, 0, 0, Math.PI / 2, false);
+    addCyl(target, 0.40, 0.40, 0.32, 14, xEnd - 0.08, slideBaseY - 0.12, 0, mDark, 0, 0, Math.PI / 2);
   }
 
   // Rear slide breech & extractor / firing pin stop plate
   if (isRearSeg) {
-    addBox(target, 0.32, 1.98, 2.08, xStart + 0.18, slideBaseY + 1.05, 0, mMain);
-    addBox(target, 0.16, 1.48, 1.34, xStart - 0.02, slideBaseY + 1.05, 0, mDark);
-    addCyl(target, 0.16, 0.16, 0.24, 12, xStart - 0.08, slideBaseY + 1.18, 0, mAccent, 0, 0, Math.PI / 2);
-    // Extractor pin dot on right side
-    addCyl(target, 0.11, 0.11, 0.22, 10, xStart - 0.06, slideBaseY + 1.38, 0.52, mAccent, 0, 0, Math.PI / 2);
+    addBox(target, 0.30, 1.72, 2.02, xStart + 0.16, slideBaseY + 0.90, 0, mMain);
+    addBox(target, 0.16, 1.32, 1.28, xStart - 0.02, slideBaseY + 0.90, 0, mDark);
+    addCyl(target, 0.14, 0.14, 0.22, 12, xStart - 0.07, slideBaseY + 1.02, 0, mAccent, 0, 0, Math.PI / 2);
+    addCyl(target, 0.10, 0.10, 0.20, 10, xStart - 0.05, slideBaseY + 1.20, 0.50, mAccent, 0, 0, Math.PI / 2);
   }
 }
 
 /**
- * Build an authentic Ergonomic Lofted 2011 Pistol Grip BufferGeometry
- * modeled directly after JK Army official photos (Gunsmith Bros INF NEXUS, VULCAN, Tree Bark STI):
- * - Smoothly rounded C-curve frontstrap (NO boxy front corners!)
- * - Sculpted upper thumb & middle-finger relief pinch right below the trigger guard
- * - Ergonomic mid-to-lower palm swell with organic rounded-stadium cross-section
- * - Integrated chamfered base flange lip at bottom + smooth wrap UVs for NEXUS/VULCAN/TreeBark textures!
+ * Shared 2011 CNC grip cross-section helper so textured hull, smooth bottom collar,
+ * checkered mainspring housing, and top cheek rim share sub-millimeter CAD alignment.
  */
-function createErgonomic2011GripGeometry(gripH = 8.95) {
-  const rings = 24;
-  const segs = 36;
+function sample2011GripCrossSection(theta, frontX, rearX, halfW) {
+  const cosT = Math.cos(theta);
+  const sinT = Math.sin(theta);
+  const isFront = cosT >= 0;
+  const exp = isFront ? 2.55 : 4.25;
+  const sx = Math.sign(cosT) * Math.pow(Math.abs(cosT), 2 / exp);
+  const sz = Math.sign(sinT) * Math.pow(Math.abs(sinT), 2 / exp);
+  const x = isFront ? sx * frontX : (-sx) * rearX;
+  const z = sz * halfW;
+  return { x, z, cosT, sinT };
+}
+
+/**
+ * Top contour height yTop(theta) of the 2011 CNC grip in gripPivot local space:
+ * - Sweeps continuously up into rounded semicircular Left & Right cheek ears
+ * - Steps cleanly down at the rear backstrap into the grip-safety saddle notch
+ * - Meets the trigger-guard upper bridge cleanly at the frontstrap
+ */
+function sample2011GripTopY(theta) {
+  const cosT = Math.cos(theta);
+  const sinT = Math.sin(theta);
+  const sideMask = Math.pow(Math.abs(sinT), 2.4);
+
+  const earArch = Math.max(0, 1 - Math.pow((cosT + 0.12) / 0.88, 2));
+  const earRise = Math.pow(earArch, 0.72) * 1.32 * sideMask;
+
+  const rearDip = cosT < -0.55 ? Math.pow((-cosT - 0.55) / 0.45, 1.5) * 0.92 : 0;
+  const frontDip = cosT > 0.62 ? Math.pow((cosT - 0.62) / 0.38, 1.4) * 0.30 : 0;
+
+  return -0.62 + earRise - rearDip - frontDip;
+}
+
+function createPrecision2011GripGeometry(yBot = -8.06) {
+  const rings = 32;
+  const segs = 64;
   const positions = [];
   const uvs = [];
   const indices = [];
 
+  const midPts = [];
+  const arcCum = [0];
+  for (let j = 0; j <= segs; j++) {
+    const theta = (j / segs) * Math.PI * 2;
+    const p = sample2011GripCrossSection(theta, 2.04, -2.08, 1.38);
+    midPts.push(p);
+    if (j > 0) {
+      const prev = midPts[j - 1];
+      arcCum.push(arcCum[j - 1] + Math.hypot(p.x - prev.x, p.z - prev.z));
+    }
+  }
+  const totalPerim = arcCum[segs];
+  const uRepeats = 3;
+  const tileWorldSize = totalPerim / uRepeats;
+
   for (let i = 0; i <= rings; i++) {
-    const t = i / rings; // 0 = top (frame junction), 1 = bottom (magwell base)
-    const y = -t * gripH;
-
-    // Ergonomic profile shaping curves along grip height (t: 0 -> 1):
-    // 1) Upper thumb/middle-finger undercut waist pinch around t = 0.14..0.28
-    const waistPinch = Math.exp(-Math.pow((t - 0.18) / 0.13, 2));
-    // 2) Mid-lower ergonomic palm swell around t = 0.56
-    const palmSwell = Math.exp(-Math.pow((t - 0.58) / 0.28, 2));
-    // 3) Subtle rounded bottom flange lip (just like GSB Vulcan & Tree Bark official photos!)
-    const baseFlange = t > 0.91 ? Math.sin(((t - 0.91) / 0.09) * Math.PI) * 0.16 : 0;
-
-    // Front (+X) & Rear (-X) reach and Side (Z) half-width at this slice
-    const frontX = 2.22 - waistPinch * 0.34 + palmSwell * 0.08 + baseFlange * 0.65;
-    const rearX  = -2.18 - palmSwell * 0.34 - t * 0.20 - baseFlange * 0.55;
-    const halfW  = 1.44 - waistPinch * 0.12 + palmSwell * 0.09 + baseFlange * 0.75;
-
-    // Cross-section superellipse exponent: front is softer/rounder (p=2.25), rear slightly broader stadium (p=2.75)
+    const t = i / rings;
     for (let j = 0; j <= segs; j++) {
-      const u = j / segs;
-      const theta = u * Math.PI * 2; // 0 = +X (frontstrap), PI/2 = +Z (right side), PI = -X (backstrap), 3PI/2 = -Z (left side)
-      const cosT = Math.cos(theta);
-      const sinT = Math.sin(theta);
+      const theta = (j / segs) * Math.PI * 2;
+      const yTop = sample2011GripTopY(theta) - 0.08;
+      const y = yTop + t * (yBot - yTop);
+      const hFrac = THREE.MathUtils.clamp((0.8 - y) / (0.8 - yBot), 0, 1);
 
-      const isFront = cosT >= 0;
-      const exp = isFront ? 2.15 : 2.65; // Semicircular ergonomic frontstrap, sculpted stadium palm rear
-      const sx = Math.sign(cosT) * Math.pow(Math.abs(cosT), 2 / exp);
-      const sz = Math.sign(sinT) * Math.pow(Math.abs(sinT), 2 / exp);
+      const upperThroatPinch = Math.exp(-Math.pow((hFrac - 0.24) / 0.11, 2));
+      const frontX = 1.98 + hFrac * 0.14 - upperThroatPinch * 0.12;
+      const rearX  = -2.02 - hFrac * 0.15;
+      const halfW  = 1.35 + hFrac * 0.075;
 
-      // Subtle thumb relief scallop carved specifically on the upper front-sides (around mag release)
-      const sideFrontFactor = Math.max(0, cosT) * Math.abs(sinT);
-      const thumbScoop = waistPinch * sideFrontFactor * 0.16;
+      const pt = sample2011GripCrossSection(theta, frontX, rearX, halfW);
+      const frontSideMask = Math.max(0, pt.cosT) * Math.abs(pt.sinT);
+      const relief = upperThroatPinch * frontSideMask * 0.08;
 
-      const x = isFront ? sx * (frontX - thumbScoop) : (-sx) * rearX;
-      const z = sz * (halfW - thumbScoop * 0.85);
+      const vx = pt.x - Math.sign(pt.x) * relief * 0.5;
+      const vz = pt.z - Math.sign(pt.z) * relief * 0.65;
 
-      positions.push(x, y, z);
-      // Seamless cylindrical UV wrap: u around perimeter, v from top to bottom
-      uvs.push(u, 1 - t);
+      positions.push(vx, y, vz);
+      uvs.push(arcCum[j] / tileWorldSize, (y - yBot) / tileWorldSize);
     }
   }
 
@@ -383,7 +652,6 @@ function createErgonomic2011GripGeometry(gripH = 8.95) {
   geo.setIndex(indices);
   geo.computeVertexNormals();
 
-  // Weld seam vertex normals along j=0 and j=segs so frontstrap has ZERO vertical shading seam!
   const norm = geo.attributes.normal;
   for (let i = 0; i <= rings; i++) {
     const a = i * stride;
@@ -399,27 +667,260 @@ function createErgonomic2011GripGeometry(gripH = 8.95) {
   return geo;
 }
 
+function create2011GripTopRimAndCavityGeometry(yBot = -8.06) {
+  const segs = 64;
+  const profile = [
+    [-0.10, 0.00],
+    [-0.02, 0.02],
+    [ 0.02, 0.08],
+    [ 0.01, 0.18],
+    [-0.04, 0.24],
+    [-2.05, 0.26],
+  ];
+  const pCount = profile.length;
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let k = 0; k < pCount; k++) {
+    const [dyOff, inset] = profile[k];
+    for (let j = 0; j <= segs; j++) {
+      const theta = (j / segs) * Math.PI * 2;
+      const yTop = sample2011GripTopY(theta);
+      const y = yTop + dyOff;
+      const hFrac = THREE.MathUtils.clamp((0.8 - (yTop - 0.08)) / (0.8 - yBot), 0, 1);
+
+      const frontX = Math.max(0.6, (1.98 + hFrac * 0.14) - inset);
+      const rearX  = Math.min(-0.6, (-2.02 - hFrac * 0.15) + inset);
+      const halfW  = Math.max(0.5, (1.35 + hFrac * 0.075) - inset);
+
+      const pt = sample2011GripCrossSection(theta, frontX, rearX, halfW);
+      positions.push(pt.x, y, pt.z);
+      uvs.push(j / segs, k / (pCount - 1));
+    }
+  }
+
+  const stride = segs + 1;
+  for (let k = 0; k < pCount - 1; k++) {
+    for (let j = 0; j < segs; j++) {
+      const a = k * stride + j;
+      const b = (k + 1) * stride + j;
+      const c = (k + 1) * stride + (j + 1);
+      const d = k * stride + (j + 1);
+      indices.push(a, b, d);
+      indices.push(b, c, d);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function create2011GripBottomCollarGeometry(yTop = -8.04, yEnd = -8.92) {
+  const segs = 64;
+  const rings = [
+    [yTop,        0.000],
+    [yTop - 0.05, 0.012],
+    [yTop - 0.23, 0.012],
+    [yTop - 0.27, -0.054],
+    [yTop - 0.36, -0.054],
+    [yTop - 0.40, 0.016],
+    [yTop - 0.60, 0.022],
+    [yTop - 0.67, -0.020],
+    [yEnd,        -0.020],
+  ];
+
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let i = 0; i < rings.length; i++) {
+    const [y, dr] = rings[i];
+    for (let j = 0; j <= segs; j++) {
+      const theta = (j / segs) * Math.PI * 2;
+      const sideBridge = Math.max(0, (Math.abs(Math.sin(theta)) - 0.94) / 0.06);
+      const localDr = dr < -0.03 ? dr * (1 - sideBridge * 0.72) : dr;
+      const pt = sample2011GripCrossSection(theta, 2.12 + localDr, -2.17 - localDr, 1.425 + localDr);
+      positions.push(pt.x, y, pt.z);
+      uvs.push(j / segs, i / (rings.length - 1));
+    }
+  }
+
+  const stride = segs + 1;
+  for (let i = 0; i < rings.length - 1; i++) {
+    for (let j = 0; j < segs; j++) {
+      const a = i * stride + j;
+      const b = (i + 1) * stride + j;
+      const c = (i + 1) * stride + (j + 1);
+      const d = i * stride + (j + 1);
+      indices.push(a, d, b);
+      indices.push(b, d, c);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createCheckeredMainspringHousingGeometry(yTop = -2.78, yBot = -8.70) {
+  const rings = 18;
+  const arcSegs = 20;
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let i = 0; i <= rings; i++) {
+    const t = i / rings;
+    const y = yTop + t * (yBot - yTop);
+    const topBevel = t < 0.05 ? Math.sin((t / 0.05) * (Math.PI / 2)) : 1.0;
+    const protrude = (0.23 + Math.sin(t * Math.PI) * 0.045) * topBevel;
+    const baseRearX = -2.04 - t * 0.14;
+    const halfW = 0.86 * (0.94 + t * 0.06);
+
+    for (let j = 0; j <= arcSegs; j++) {
+      const u = j / arcSegs;
+      const phi = (u - 0.5) * Math.PI;
+      const cosP = Math.cos(phi);
+      const sinP = Math.sin(phi);
+      const x = baseRearX - Math.pow(Math.max(0, cosP), 0.72) * protrude;
+      const z = -sinP * halfW;
+      positions.push(x, y, z);
+      uvs.push(u, 1 - t);
+    }
+  }
+
+  const stride = arcSegs + 1;
+  for (let i = 0; i < rings; i++) {
+    for (let j = 0; j < arcSegs; j++) {
+      const a = i * stride + j;
+      const b = (i + 1) * stride + j;
+      const c = (i + 1) * stride + (j + 1);
+      const d = i * stride + (j + 1);
+      indices.push(a, d, b);
+      indices.push(b, d, c);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
 /**
- * Build an authentic Sculpted 3D Airsoft Masterpiece Infinity Signature Beavertail Grip Safety
- * modeled directly after am_grip_safety_2.jpg:
- * - Upswept rounded ducktail tang with semicircular radiused rear tip & central concave hammer channel
- * - Graceful concave sweeping arch cradling the web of the hand
- * - Rounded 3D convex spine tapering down into a sculpted Palm Memory Bump (ZERO boxy corners!)
+ * Seamless Lofted CNC Flared Limcat 2011 Competition Magwell:
+ * - Sloped 45° beveled upper transition widening out cleanly from grip base
+ * - Crisp stepped horizontal shoulder facet catching bright specular highlights
+ * - Sleek flared lower rim lip + deep hollow beveled internal reload funnel!
+ */
+function createMachined2011MagwellGeometry(mwL, mwW, mwH) {
+  const segs = 56;
+  const baseL = 2.26;
+  const baseW = 1.50;
+  const targetL = mwL / 2;
+  const targetW = mwW / 2;
+  const innerTopL = 1.92;
+  const innerTopW = 1.14;
+  const innerBotL = targetL - 0.34;
+  const innerBotW = targetW - 0.34;
+
+  const profile = [
+    [baseL + 0.04,                                   baseW + 0.04,                                   0.04],
+    [baseL + 0.16,                                   baseW + 0.16,                                  -0.06],
+    [baseL + (targetL - baseL) * 0.45,               baseW + (targetW - baseW) * 0.45,              -mwH * 0.28],
+    [baseL + (targetL - baseL) * 0.72,               baseW + (targetW - baseW) * 0.72,              -mwH * 0.56],
+    [targetL - 0.06,                                 targetW - 0.06,                                -mwH * 0.76],
+    [targetL,                                        targetW,                                       -mwH * 0.88],
+    [targetL - 0.04,                                 targetW - 0.04,                                -mwH * 0.96],
+    [targetL - 0.14,                                 targetW - 0.14,                                -mwH],
+    [innerBotL,                                      innerBotW,                                     -mwH],
+    [innerBotL - 0.10,                               innerBotW - 0.10,                              -mwH * 0.86],
+    [innerTopL,                                      innerTopW,                                     -mwH * 0.12],
+    [innerTopL + 0.06,                               innerTopW + 0.06,                               0.04],
+    [baseL + 0.04,                                   baseW + 0.04,                                   0.04],
+  ];
+
+  const pCount = profile.length;
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let k = 0; k < pCount; k++) {
+    const [rx, rz, py] = profile[k];
+    for (let j = 0; j <= segs; j++) {
+      const theta = (j / segs) * Math.PI * 2;
+      const cosT = Math.cos(theta);
+      const sinT = Math.sin(theta);
+      const exp = cosT >= 0 ? 2.45 : 2.95;
+      const sx = Math.sign(cosT) * Math.pow(Math.abs(cosT), 2 / exp);
+      const sz = Math.sign(sinT) * Math.pow(Math.abs(sinT), 2 / exp);
+      positions.push(sx * rx - 0.04, py, sz * rz);
+      uvs.push(j / segs, k / (pCount - 1));
+    }
+  }
+
+  const stride = segs + 1;
+  for (let k = 0; k < pCount - 1; k++) {
+    for (let j = 0; j < segs; j++) {
+      const a = k * stride + j;
+      const b = (k + 1) * stride + j;
+      const c = (k + 1) * stride + (j + 1);
+      const d = k * stride + (j + 1);
+      indices.push(a, d, b);
+      indices.push(b, d, c);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+
+  const norm = geo.attributes.normal;
+  for (let k = 0; k < pCount; k++) {
+    const a = k * stride;
+    const b = k * stride + segs;
+    const nx = norm.getX(a) + norm.getX(b);
+    const ny = norm.getY(a) + norm.getY(b);
+    const nz = norm.getZ(a) + norm.getZ(b);
+    const len = Math.hypot(nx, ny, nz) || 1;
+    norm.setXYZ(a, nx / len, ny / len, nz / len);
+    norm.setXYZ(b, nx / len, ny / len, nz / len);
+  }
+  norm.needsUpdate = true;
+  return geo;
+}
+
+/**
+ * High-Cut Upswept Limcat / Infinity Competition Beavertail Grip Safety:
+ * - Graceful thin upswept rear ducktail tip curving smoothly upward
+ * - Deep high-cut concave web-of-hand arch
+ * - Sculpted concave top hammer cradle channel + rounded lower Palm Memory Bump!
  */
 function createErgonomicInfinityGripSafetyGeometry() {
-  // Smooth S-curve spine from upper ducktail rear tip -> web-of-hand arch -> memory bump -> lower tail
   const spineCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-10.48, 1.06, 0), // Rounded upswept ducktail tip
-    new THREE.Vector3(-9.75,  1.10, 0), // Beavertail tang mid
-    new THREE.Vector3(-8.82,  0.94, 0), // Tang throat under hammer
-    new THREE.Vector3(-8.32,  0.42, 0), // Sweeping concave web-of-hand curve
-    new THREE.Vector3(-8.12, -0.35, 0), // Upper backstrap blend
-    new THREE.Vector3(-8.18, -1.25, 0), // Mid palm backstrap
-    new THREE.Vector3(-8.52, -2.02, 0), // Iconic raised Palm Memory Bump peak!
-    new THREE.Vector3(-8.22, -2.68, 0), // Smooth taper into mainspring housing
+    new THREE.Vector3(-10.55, 1.38, 0), // Gracefully upswept sleek ducktail tip
+    new THREE.Vector3(-9.78,  1.12, 0), // Thin concave tang waist
+    new THREE.Vector3(-8.80,  0.96, 0), // Tang throat under hammer
+    new THREE.Vector3(-8.22,  0.44, 0), // Deep high-cut concave web-of-hand arch
+    new THREE.Vector3(-7.96, -0.32, 0), // Upper backstrap blend
+    new THREE.Vector3(-8.04, -1.24, 0), // Mid palm backstrap
+    new THREE.Vector3(-8.36, -1.98, 0), // Sculpted Palm Memory Bump peak
+    new THREE.Vector3(-8.08, -2.62, 0), // Seamless taper into checkered MSH top
   ]);
 
-  const uSteps = 26;
+  const uSteps = 28;
   const vSteps = 20;
   const positions = [];
   const uvs = [];
@@ -429,35 +930,29 @@ function createErgonomicInfinityGripSafetyGeometry() {
     const u = i / uSteps;
     const pt = spineCurve.getPoint(u);
     const tangent = spineCurve.getTangent(u).normalize();
-    // Normal in XY plane pointing outward (toward palm/upward on tang)
     const normalXY = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
-    // Ensure normal points generally outward (-X / +Y)
     if (u < 0.35 && normalXY.y < 0) normalXY.negate();
     if (u >= 0.35 && normalXY.x > 0) normalXY.negate();
 
-    // Organic width (Z half-width) & radial thickness along the grip safety:
-    // Semicircular ducktail tip tapers cleanly at u=0; swells gently at memory bump u~0.82
     const tipRound = u < 0.14 ? Math.sin((u / 0.14) * (Math.PI / 2)) : 1.0;
     const tailRound = u > 0.90 ? Math.cos(((u - 0.90) / 0.10) * (Math.PI / 2)) * 0.72 + 0.28 : 1.0;
     const memBump = Math.exp(-Math.pow((u - 0.80) / 0.14, 2));
 
-    const halfW = (0.76 + (u < 0.3 ? 0.14 : 0) + memBump * 0.10) * tipRound * tailRound;
-    const thickOut = (0.28 + memBump * 0.24) * tipRound * tailRound;
-    const thickIn = (0.58 - (u < 0.22 ? 0.22 : 0)) * tipRound * tailRound;
+    const halfW = (0.74 + (u < 0.3 ? 0.14 : 0) + memBump * 0.08) * tipRound * tailRound;
+    const thickOut = (0.20 + memBump * 0.22) * tipRound * tailRound;
+    const thickIn = (0.48 - (u < 0.24 ? 0.24 : 0)) * tipRound * tailRound;
 
-    // Central hammer pocket scoop on top surface of the ducktail (u in 0.08..0.38)!
     const hammerChannel = (u > 0.06 && u < 0.42)
-      ? Math.sin(((u - 0.06) / 0.36) * Math.PI) * 0.26
+      ? Math.sin(((u - 0.06) / 0.36) * Math.PI) * 0.22
       : 0;
 
     for (let j = 0; j <= vSteps; j++) {
       const v = j / vSteps;
-      const ang = v * Math.PI * 2; // 0 = outer palm/top crest, PI/2 = +Z side, PI = inner frame side
+      const ang = v * Math.PI * 2;
       const cosA = Math.cos(ang);
       const sinA = Math.sin(ang);
 
       let radial = cosA >= 0 ? cosA * thickOut : cosA * thickIn;
-      // Carve concave U-shaped hammer cradle channel along the top center of the beavertail!
       if (cosA > 0 && hammerChannel > 0) {
         const centerFactor = Math.exp(-Math.pow(sinA / 0.55, 2));
         radial -= hammerChannel * centerFactor;
@@ -489,7 +984,6 @@ function createErgonomicInfinityGripSafetyGeometry() {
   geo.setIndex(indices);
   geo.computeVertexNormals();
 
-  // Weld seam normals across v=0 and v=vSteps for silky-smooth CNC steel reflection
   const norm = geo.attributes.normal;
   for (let i = 0; i <= uSteps; i++) {
     const a = i * stride;
@@ -510,16 +1004,20 @@ export function buildHiCapa3D(config) {
   root.name = 'HiCapaRoot';
 
   const is43 = config.slideLength === '4.3';
-  const slideRearX = -8.5;
-  const slideFrontX = is43 ? 7.6 : 9.7;
+  const slideRearX = -8.40;
+  const slideFrontX = is43 ? 7.15 : 9.20;
   const slideLen = slideFrontX - slideRearX;
-  const slideBaseY = 1.62;
-  const boreY = 2.82;
+  const slideBaseY = 1.48;
+  const slideTopY = slideBaseY + 2.06; // 3.54 — authentic sleek 2011 slide height!
+  const boreY = 2.58;
 
   const gripSurfaceOverride =
-    config.gripStyle === 'gsb_nexus' ? 'nexus_wave'
+    config.gripStyle === 'limcat_cnc' ? 'limcat_tri'
+    : config.gripStyle === 'limcat_checkered' ? 'limcat_checkered'
+    : config.gripStyle === 'gsb_nexus' ? 'nexus_wave'
     : config.gripStyle === 'cnc_vulcan' ? 'vulcan_dimple'
     : config.gripStyle === 'stippled_treebark' ? 'treebark'
+    : config.gripStyle === 'drblack_skeleton' ? 'brushed'
     : 'stipple';
 
   // Materials
@@ -532,11 +1030,11 @@ export function buildHiCapa3D(config) {
     gripSurfaceOverride,
     { insertHex: resolveSpecColorHex(config.finishes.gripInsert) }
   );
-  // Smooth untextured alloy/polymer for trigger guard & upper grip tang ears (just like JK Army official photos!)
   const mGripSmooth  = createPartMaterial(
     config.finishes.grip,
     config.gripStyle === 'stippled_treebark' || config.gripStyle === 'polymer_classic' ? null : 'brushed'
   );
+  const mGripMsh     = createPartMaterial(config.finishes.grip, 'msh_checkering');
   const mGripInsert  = createPartMaterial(config.finishes.gripInsert, 'sandpaper');
   const mBarrel      = createPartMaterial(config.finishes.outerBarrel);
   const mComp        = createPartMaterial(config.finishes.compensator);
@@ -545,17 +1043,24 @@ export function buildHiCapa3D(config) {
   const mHammer      = createPartMaterial(config.finishes.hammer);
   const mSafeties    = createPartMaterial(config.finishes.safeties);
   const mOpticMount  = createPartMaterial(config.finishes.opticMount);
+  const mOpticLattice = createPartMaterial(config.finishes.opticMount, 'optic_lattice', {
+    accentHex: resolveSpecColorHex(config.finishes.trigger),
+  });
   const mRedDotBody  = createPartMaterial(config.finishes.redDot);
   const mRacker      = createPartMaterial(config.finishes.slideRacker);
   const mThumbRest   = createPartMaterial(config.finishes.thumbRest);
+  const mThumbRestPad = createPartMaterial(config.finishes.thumbRest, 'msh_checkering');
   const mMagPad      = createPartMaterial(config.finishes.magBasePad);
 
   const mDarkRecess = new THREE.MeshStandardMaterial({ color: 0x0a0c10, metalness: 0.45, roughness: 0.78 });
-  const mSteelPin   = new THREE.MeshStandardMaterial({ color: 0xc8d0da, metalness: 0.94, roughness: 0.22 });
+  const mSteelPin   = new THREE.MeshStandardMaterial({ color: 0xd0d6de, metalness: 0.94, roughness: 0.20 });
   const mBrassInner = new THREE.MeshStandardMaterial({ color: 0xd8a842, metalness: 0.92, roughness: 0.24 });
   const mMagBody    = new THREE.MeshStandardMaterial({ color: 0x2a2f38, metalness: 0.88, roughness: 0.30 });
   const mLensGlass  = new THREE.MeshStandardMaterial({
-    color: 0x2692b8, metalness: 0.30, roughness: 0.06, transparent: true, opacity: 0.32, depthWrite: false,
+    color: 0x2692b8, metalness: 0.28, roughness: 0.06, transparent: true, opacity: 0.30, depthWrite: false,
+  });
+  const mGreenLens  = new THREE.MeshStandardMaterial({
+    color: 0x34d399, emissive: 0x064e3b, emissiveIntensity: 0.45, metalness: 0.32, roughness: 0.06, transparent: true, opacity: 0.36, depthWrite: false,
   });
   const mRedDotGlow = new THREE.MeshBasicMaterial({ color: 0xff1e2d });
   const mFiberGlow  = new THREE.MeshStandardMaterial({
@@ -577,7 +1082,7 @@ export function buildHiCapa3D(config) {
   }
 
   // =========================================================================
-  // 1. TRUE HOLLOW CNC SLIDE (Single-Piece OR Split Naviara)
+  // 1. TRUE HOLLOW SLEEK 2011 CNC SLIDE (Single-Piece OR Split Naviara)
   // =========================================================================
   const isSplit = config.slideStyle === 'split_naviara';
   const slideGroup = registerPart('slide', [0, 4.6, 0]);
@@ -585,355 +1090,651 @@ export function buildHiCapa3D(config) {
   const splitX = slideRearX + slideLen * 0.60;
 
   if (isSplit) {
-    buildHollowCncSlideSegment(slideGroup, slideRearX, splitX - 0.07, slideBaseY, 'split_naviara', mSlideMain, mSlideAccent, mDarkRecess, {
-      isRearSeg: true, isFrontSeg: false,
+    buildHollowCncSlideSegment(slideGroup, slideRearX, splitX - 0.06, slideBaseY, 'split_naviara', mSlideMain, mSlideAccent, mDarkRecess, {
+      isRearSeg: true, isFrontSeg: false, mBarrel,
     });
-    buildHollowCncSlideSegment(slideFrontFixedGroup, splitX + 0.07, slideFrontX, slideBaseY, 'split_naviara', mSlideMain, mSlideAccent, mDarkRecess, {
-      isRearSeg: false, isFrontSeg: true,
+    buildHollowCncSlideSegment(slideFrontFixedGroup, splitX + 0.06, slideFrontX, slideBaseY, 'split_naviara', mSlideMain, mSlideAccent, mDarkRecess, {
+      isRearSeg: false, isFrontSeg: true, mBarrel,
     });
-    // CNC Split seam collar ring
-    addBox(slideFrontFixedGroup, 0.14, 1.92, 2.40, splitX + 0.12, slideBaseY + 0.96, 0, mSlideAccent);
+    addBox(slideFrontFixedGroup, 0.14, 1.66, 2.34, splitX + 0.11, slideBaseY + 0.83, 0, mSlideAccent);
   } else {
     buildHollowCncSlideSegment(slideGroup, slideRearX, slideFrontX, slideBaseY, config.slideStyle, mSlideMain, mSlideAccent, mDarkRecess, {
-      isRearSeg: true, isFrontSeg: true,
+      isRearSeg: true, isFrontSeg: true, mBarrel,
     });
   }
 
   // =========================================================================
-  // 2. PRECISION OUTER BARREL, CHAMBER BLOCK & STAINLESS GUIDE ROD
+  // 2. PRECISION OUTER BARREL, CYLINDRICAL CHAMBER w/ LOCKING LUGS & GUIDE ROD
+  //    (Modeled from Bang Bang Dr. Black Spiral Storm, LA Capa Hexcut & Revanchist .38 Super!)
   // =========================================================================
   const barrelGroup = registerPart('outerBarrel', [5.6, 2.2, 0]);
-  const ejectX = -2.25;
-  const barrelExtra = config.outerBarrel === 'threaded' ? 0.88 : 0.24;
+  const ejectX = -1.95;
+  const barrelExtra = config.outerBarrel === 'threaded' ? 0.85 : 0.22;
   const barrelStartX = ejectX - 1.38;
   const barrelEndX = slideFrontX + barrelExtra;
   const barrelLen = barrelEndX - barrelStartX;
   const barrelMidX = (barrelStartX + barrelEndX) / 2;
 
-  // Main outer bull barrel cylinder
-  addCyl(barrelGroup, 0.67, 0.67, barrelLen, 20, barrelMidX, boreY, 0, mBarrel, 0, 0, Math.PI / 2, true);
-  // Machined barrel crown recess + inner 6.01 precision barrel glint
-  addCyl(barrelGroup, 0.44, 0.44, 0.40, 16, barrelEndX - 0.12, boreY, 0, mDarkRecess, 0, 0, Math.PI / 2);
-  addCyl(barrelGroup, 0.29, 0.29, 0.85, 14, barrelEndX - 0.42, boreY, 0, mBrassInner, 0, 0, Math.PI / 2);
+  // Stepped/tapered bull barrel body OR 6-sided LA Capa Hexcut prism!
+  const shaftStartX = ejectX + 1.55;
+  const shaftLen = Math.max(2.0, barrelEndX - shaftStartX);
+  const shaftMidX = (shaftStartX + barrelEndX) / 2;
 
-  // Realistic chamfered .45 ACP / .38 Super chamber block visible inside the REAL open ejection port!
-  const chShape = makeRoundedRectShape(3.05, 1.18, 0.16);
-  addExtrude(barrelGroup, chShape, 1.48, 0.04, mBarrel, ejectX, boreY + 0.18, 0, 0, 0, 0, true, 8);
-  // Laser-engraved caliber groove + extractor hood step
-  addBox(barrelGroup, 1.5, 0.10, 1.54, ejectX + 0.1, boreY + 0.35, 0, mDarkRecess);
-  addBox(barrelGroup, 0.45, 0.24, 1.38, ejectX - 1.35, boreY + 0.62, 0, mBarrel);
+  if (config.outerBarrel === 'hexcut') {
+    // Authentic 6-sided hexagonal prism barrel (exact LA Capa Customs 5.1 Hexcut photo!)
+    const hexGeo = new THREE.CylinderGeometry(0.65, 0.63, shaftLen, 6);
+    hexGeo.rotateZ(Math.PI / 2);
+    hexGeo.rotateX(Math.PI / 6);
+    const hexMesh = new THREE.Mesh(hexGeo, mBarrel);
+    hexMesh.position.set(shaftMidX, boreY, 0);
+    hexMesh.castShadow = true;
+    barrelGroup.add(hexMesh);
+    // 6 longitudinal CNC stadium flute channels centered along each hex flat
+    for (let f = 0; f < 6; f++) {
+      const ang = (f / 6) * Math.PI * 2;
+      const fy = boreY + Math.cos(ang) * 0.565;
+      const fz = Math.sin(ang) * 0.565;
+      addBox(barrelGroup, shaftLen * 0.84, 0.14, 0.08, shaftMidX, fy, fz, mDarkRecess, ang, 0, 0);
+    }
+  } else {
+    // Stepped bull barrel: slimmer waist near chamber -> flared bull muzzle cone (exact Revanchist .38 Super photo!)
+    const waistLen = shaftLen * 0.36;
+    const coneLen = shaftLen * 0.64;
+    addCyl(barrelGroup, 0.58, 0.58, waistLen + 0.2, 20, shaftStartX + waistLen / 2, boreY, 0, mBarrel, 0, 0, Math.PI / 2, true);
+    addCyl(barrelGroup, 0.64, 0.61, coneLen, 22, barrelEndX - coneLen / 2, boreY, 0, mBarrel, 0, 0, Math.PI / 2, true);
+  }
+
+  // Muzzle bore crown & brass inner barrel core
+  addCyl(barrelGroup, 0.42, 0.42, 0.44, 16, barrelEndX - 0.14, boreY, 0, mDarkRecess, 0, 0, Math.PI / 2);
+  addCyl(barrelGroup, 0.27, 0.27, 0.85, 14, barrelEndX - 0.44, boreY, 0, mBrassInner, 0, 0, Math.PI / 2);
+
+  // Authentic 2011 Cylindrical Chamber Hood + Flat Machined Right-Side Port Face + 2 Locking Lug Ribs!
+  addCyl(barrelGroup, 0.72, 0.72, 3.04, 20, ejectX + 0.04, boreY + 0.04, 0, mBarrel, 0, 0, Math.PI / 2, true);
+  // Crisp flat machined ejection port side face & beveled top lock hood
+  addBox(barrelGroup, 2.75, 0.78, 0.18, ejectX + 0.02, boreY + 0.12, 0.68, mBarrel);
+  addBox(barrelGroup, 1.54, 0.08, 0.06, ejectX + 0.06, boreY + 0.22, 0.78, mDarkRecess);
+  addBox(barrelGroup, 0.42, 0.20, 1.24, ejectX - 1.36, boreY + 0.62, 0, mBarrel);
+  // 2 Crisp CNC Barrel Locking Lug Ribs ahead of chamber (exact Revanchist & Dr. Black Spiral Storm detail!)
+  addCyl(barrelGroup, 0.73, 0.73, 0.12, 20, ejectX + 1.18, boreY + 0.04, 0, mDarkRecess, 0, 0, Math.PI / 2);
+  addCyl(barrelGroup, 0.73, 0.73, 0.12, 20, ejectX + 1.48, boreY + 0.04, 0, mDarkRecess, 0, 0, Math.PI / 2);
 
   if (config.outerBarrel === 'fluted') {
     for (let a = 0; a < 8; a++) {
       const ang = (a / 8) * Math.PI * 2;
-      const fy = boreY + Math.cos(ang) * 0.64;
-      const fz = Math.sin(ang) * 0.64;
-      addBox(barrelGroup, barrelLen * 0.68, 0.13, 0.13, barrelMidX + 1.15, fy, fz, mDarkRecess, ang, 0, 0);
+      const fy = boreY + Math.cos(ang) * 0.60;
+      const fz = Math.sin(ang) * 0.60;
+      addBox(barrelGroup, shaftLen * 0.82, 0.12, 0.12, shaftMidX + 0.15, fy, fz, mDarkRecess, ang, 0, 0);
     }
   } else if (config.outerBarrel === 'tornado') {
-    const steps = 18;
+    // Smooth deep swept multi-start helical flutes (exact Dr. Black Spiral Storm photo!)
+    const steps = 26;
+    const spiralStart = shaftStartX + 0.35;
+    const spiralLen = Math.max(2.0, barrelEndX - spiralStart - 0.35);
     for (let i = 0; i < steps; i++) {
       const t = i / steps;
-      const bx = barrelStartX + 2.8 + t * (barrelLen - 3.3);
-      for (let s = 0; s < 4; s++) {
-        const ang = t * Math.PI * 3.6 + (s * Math.PI) / 2;
-        const fy = boreY + Math.cos(ang) * 0.64;
-        const fz = Math.sin(ang) * 0.64;
-        addBox(barrelGroup, 0.48, 0.11, 0.11, bx, fy, fz, mDarkRecess, ang, 0.36, 0);
+      const bx = spiralStart + t * spiralLen;
+      for (let s = 0; s < 6; s++) {
+        const ang = t * Math.PI * 2.8 + (s * Math.PI) / 3;
+        const fy = boreY + Math.cos(ang) * 0.605;
+        const fz = Math.sin(ang) * 0.605;
+        addBox(barrelGroup, (spiralLen / steps) * 1.45, 0.11, 0.09, bx, fy, fz, mDarkRecess, ang, 0.44, 0);
       }
     }
   } else if (config.outerBarrel === 'threaded') {
     for (let i = 0; i < 6; i++) {
-      addCyl(barrelGroup, 0.73, 0.73, 0.08, 18, barrelEndX - 0.14 - i * 0.13, boreY, 0, mBarrel, 0, 0, Math.PI / 2);
+      addCyl(barrelGroup, 0.68, 0.68, 0.08, 18, barrelEndX - 0.14 - i * 0.13, boreY, 0, mBarrel, 0, 0, Math.PI / 2);
     }
-    // Knurled thread protector collar ring
-    addCyl(barrelGroup, 0.75, 0.75, 0.18, 18, barrelEndX - 0.92, boreY, 0, mSteelPin, 0, 0, Math.PI / 2);
+    addCyl(barrelGroup, 0.70, 0.70, 0.18, 18, barrelEndX - 0.90, boreY, 0, mSteelPin, 0, 0, Math.PI / 2);
   }
 
-  // Stainless Steel Guide Rod + Recoil Spring Coils + Plug (visible through bottom front cuts & exploded view!)
-  const guideLen = slideLen - 5.4;
+  // Stainless Guide Rod + Recoil Spring Coils + Reverse Plug
+  const guideLen = slideLen - 5.2;
   const guideMidX = slideFrontX - guideLen / 2 - 0.25;
-  addCyl(barrelGroup, 0.28, 0.28, guideLen, 14, guideMidX, slideBaseY + 0.56, 0, mSteelPin, 0, 0, Math.PI / 2);
-  // Coiled recoil spring rings
+  addCyl(barrelGroup, 0.25, 0.25, guideLen, 14, guideMidX, slideBaseY + 0.46, 0, mSteelPin, 0, 0, Math.PI / 2);
   for (let i = 0; i < 12; i++) {
-    addCyl(barrelGroup, 0.40, 0.40, 0.09, 12, guideMidX - guideLen * 0.38 + i * (guideLen * 0.068), slideBaseY + 0.56, 0, mDarkRecess, 0, 0, Math.PI / 2);
+    addCyl(barrelGroup, 0.36, 0.36, 0.08, 12, guideMidX - guideLen * 0.38 + i * (guideLen * 0.068), slideBaseY + 0.46, 0, mDarkRecess, 0, 0, Math.PI / 2);
   }
-  // Reverse recoil plug face
-  addCyl(barrelGroup, 0.44, 0.44, 0.72, 16, slideFrontX - 0.35, slideBaseY + 0.56, 0, mSlideAccent, 0, 0, Math.PI / 2);
+  addCyl(barrelGroup, 0.40, 0.40, 0.68, 16, slideFrontX - 0.34, slideBaseY + 0.46, 0, mSlideAccent, 0, 0, Math.PI / 2);
 
   // =========================================================================
-  // 3. TRUE OPEN-CHAMBER BAFFLED COMPENSATOR (See-Through Gas Ports!)
+  // 3. PRECISION CNC COMPENSATORS (Limcat 3-Port, Revanchist INF 2-Port w/ Side Bleed,
+  //    Revanchist Stac Compact 1-Port w/ Guide-Rod Ring, Revanchist Open)
   // =========================================================================
   const compGroup = registerPart('compensator', [9.2, 2.2, 0]);
   if (config.compensator !== 'none') {
-    const compLen =
-      config.compensator === 'limcat_3port' ? 3.75
-      : config.compensator === 'revanchist_open' ? 2.95
-      : 2.65;
-    const portCount = config.compensator === 'limcat_3port' ? 3 : 2;
-    const compStartX = slideFrontX + 0.12;
+    const isLimcatComp = config.compensator === 'limcat_3port';
+    const isInfComp = config.compensator === 'inf_2port';
+    const isStacComp = config.compensator === 'rev_stac';
+    const compLen = isLimcatComp ? 4.55 : isStacComp ? 2.18 : isInfComp ? 2.92 : 3.10;
+    const compStartX = slideFrontX + 0.06;
+    const compEndX = compStartX + compLen;
+    const compMidX = (compStartX + compEndX) / 2;
 
-    // Cross-section profile matching tri-topped slide
+    // Cross-section profile matching the sleek tri-topped slide seamlessly
     const baffleShape = new THREE.Shape();
-    baffleShape.moveTo(-1.16, slideBaseY);
-    baffleShape.lineTo(1.16, slideBaseY);
-    baffleShape.lineTo(1.16, slideBaseY + 1.90);
-    baffleShape.lineTo(0.74, slideBaseY + 2.34);
-    baffleShape.lineTo(-0.74, slideBaseY + 2.34);
-    baffleShape.lineTo(-1.16, slideBaseY + 1.90);
+    baffleShape.moveTo(-1.14, slideBaseY);
+    baffleShape.lineTo(1.14, slideBaseY);
+    baffleShape.lineTo(1.14, slideBaseY + 1.66);
+    baffleShape.lineTo(0.72, slideTopY);
+    baffleShape.lineTo(-0.72, slideTopY);
+    baffleShape.lineTo(-1.14, slideBaseY + 1.66);
     baffleShape.closePath();
 
-    // Real bore pass-through hole in every compensator baffle!
     const boreHole = new THREE.Path();
-    boreHole.absarc(0, boreY, 0.48, 0, Math.PI * 2, true);
+    boreHole.absarc(0, boreY, 0.46, 0, Math.PI * 2, true);
     baffleShape.holes.push(boreHole);
 
-    // Solid bottom floor spine tying all baffles together
-    addBox(compGroup, compLen, 0.62, 2.24, compStartX + compLen / 2, slideBaseY + 0.31, 0, mComp, 0, 0, 0, true);
-    // Side lower bevel trim
-    addBox(compGroup, compLen - 0.12, 0.18, 2.34, compStartX + compLen / 2, slideBaseY + 0.22, 0, mSlideAccent);
-
-    // Machined vertical CNC baffles creating REAL empty see-through gas chambers between them!
-    const baffleCount = portCount + 1;
-    const baffleThick = 0.36;
-    const usableSpan = compLen - baffleThick;
-    for (let i = 0; i < baffleCount; i++) {
-      const bx = compStartX + baffleThick / 2 + (i / (baffleCount - 1)) * usableSpan;
-      addExtrude(compGroup, baffleShape, baffleThick, 0.03, mComp, bx, 0, 0, 0, Math.PI / 2, 0, true, 12);
-    }
-
-    // Sleek side bridge rails on Infinity / Revanchist styles (leaving top & side vent slots open)
-    if (config.compensator !== 'limcat_3port') {
+    if (isLimcatComp) {
       [-1, 1].forEach((side) => {
-        addBox(compGroup, compLen - 0.16, 0.36, 0.24, compStartX + compLen / 2, slideBaseY + 1.72, side * 1.04, mComp);
+        const cWall = new THREE.Shape();
+        cWall.moveTo(compStartX, slideBaseY);
+        cWall.lineTo(compEndX - 0.14, slideBaseY);
+        cWall.lineTo(compEndX, slideBaseY + 0.14);
+        cWall.lineTo(compEndX, slideBaseY + 1.56);
+        cWall.lineTo(compEndX - 0.14, slideBaseY + 1.66);
+        cWall.lineTo(compStartX, slideBaseY + 1.66);
+        cWall.closePath();
+
+        const bleedHole = new THREE.Path();
+        bleedHole.absarc(compEndX - 0.44, boreY - 0.06, 0.22, 0, Math.PI * 2, true);
+        cWall.holes.push(bleedHole);
+
+        addExtrude(compGroup, cWall, 0.28, 0.025, mComp, 0, 0, side * 1.00, 0, 0, 0, true, 10);
+
+        const fluteLen = compLen - 1.12;
+        const fluteMidX = compStartX + 0.18 + fluteLen / 2;
+        addBox(compGroup, fluteLen, 0.22, 0.07, fluteMidX, slideBaseY + 1.06, side * 1.13, mDarkRecess);
+        addBox(compGroup, fluteLen, 0.22, 0.07, fluteMidX, slideBaseY + 0.62, side * 1.13, mDarkRecess);
+        addBox(compGroup, fluteLen + 0.06, 0.10, 0.06, fluteMidX, slideBaseY + 0.84, side * 1.14, mComp);
+        addBox(compGroup, compLen - 0.14, 0.50, 0.22, compMidX - 0.04, slideBaseY + 1.80, side * 0.88, mComp, side * 0.74, 0, 0);
       });
+
+      addBox(compGroup, compLen - 0.12, 0.44, 2.08, compMidX - 0.04, slideBaseY + 0.22, 0, mComp, 0, 0, 0, true);
+
+      const cRoof = new THREE.Shape();
+      cRoof.moveTo(compStartX, -0.72);
+      cRoof.lineTo(compEndX - 0.12, -0.72);
+      cRoof.lineTo(compEndX - 0.12, 0.72);
+      cRoof.lineTo(compStartX, 0.72);
+      cRoof.closePath();
+      for (let p = 0; p < 3; p++) {
+        const px = compStartX + 0.92 + p * 1.06;
+        cRoof.holes.push(makeRoundedRectPath(px, 0, 0.66, 0.92, 0.16));
+      }
+      const cRoofGeo = new THREE.ExtrudeGeometry(cRoof, {
+        depth: 0.22, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 1,
+      });
+      cRoofGeo.rotateX(Math.PI / 2);
+      const cRoofMesh = new THREE.Mesh(cRoofGeo, mComp);
+      cRoofMesh.position.set(0, slideTopY, 0);
+      cRoofMesh.castShadow = true;
+      compGroup.add(cRoofMesh);
+
+      for (let i = 0; i < 4; i++) {
+        const bx = compStartX + 0.26 + i * ((compLen - 0.48) / 3);
+        addExtrude(compGroup, baffleShape, 0.26, 0.02, mComp, bx, 0, 0, 0, Math.PI / 2, 0, true, 12);
+      }
+      addCyl(compGroup, 0.42, 0.42, compLen - 0.2, 16, compMidX, boreY, 0, mDarkRecess, 0, 0, Math.PI / 2);
+    } else if (isStacComp) {
+      // Modeled directly from Bang Bang photo: Revanchist 14mm CCW Stac Style Compact 1-Port Comp!
+      [-1, 1].forEach((side) => {
+        const sWall = new THREE.Shape();
+        sWall.moveTo(compStartX, slideBaseY + 0.18);
+        sWall.lineTo(compEndX - 0.18, slideBaseY + 0.18);
+        sWall.lineTo(compEndX, slideBaseY + 0.36);
+        sWall.lineTo(compEndX, slideBaseY + 1.54);
+        sWall.lineTo(compEndX - 0.18, slideBaseY + 1.66);
+        sWall.lineTo(compStartX, slideBaseY + 1.66);
+        sWall.closePath();
+        addExtrude(compGroup, sWall, 0.30, 0.03, mComp, 0, 0, side * 0.99, 0, 0, 0, true, 10);
+        addBox(compGroup, compLen - 0.18, 0.50, 0.22, compMidX - 0.04, slideBaseY + 1.80, side * 0.88, mComp, side * 0.74, 0, 0);
+        // Crisp stepped rear flank shoulder facet (exact Stac photo!)
+        addBox(compGroup, 0.82, 1.38, 0.08, compStartX + 0.42, slideBaseY + 0.94, side * 1.14, mComp);
+      });
+      // Wide single top chamber roof with scooped exhaust slot
+      const sRoof = new THREE.Shape();
+      sRoof.moveTo(compStartX, -0.72);
+      sRoof.lineTo(compEndX - 0.16, -0.72);
+      sRoof.lineTo(compEndX - 0.16, 0.72);
+      sRoof.lineTo(compStartX, 0.72);
+      sRoof.closePath();
+      sRoof.holes.push(makeRoundedRectPath(compMidX + 0.18, 0, 0.96, 1.06, 0.18));
+      const sRoofGeo = new THREE.ExtrudeGeometry(sRoof, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 1 });
+      sRoofGeo.rotateX(Math.PI / 2);
+      const sRoofMesh = new THREE.Mesh(sRoofGeo, mComp);
+      sRoofMesh.position.set(0, slideTopY, 0);
+      compGroup.add(sRoofMesh);
+      // Front & rear baffles
+      addExtrude(compGroup, baffleShape, 0.36, 0.025, mComp, compStartX + 0.20, 0, 0, 0, Math.PI / 2, 0, true, 12);
+      addExtrude(compGroup, baffleShape, 0.34, 0.025, mComp, compEndX - 0.20, 0, 0, 0, Math.PI / 2, 0, true, 12);
+      // Signature circular under-barrel guide-rod surround ring (exact Stac photo!)
+      const ringShape = new THREE.Shape();
+      ringShape.absarc(0, slideBaseY - 0.04, 0.56, 0, Math.PI * 2, false);
+      const ringHole = new THREE.Path();
+      ringHole.absarc(0, slideBaseY - 0.04, 0.38, 0, Math.PI * 2, true);
+      ringShape.holes.push(ringHole);
+      addExtrude(compGroup, ringShape, 0.95, 0.02, mComp, compStartX + 0.58, 0, 0, 0, Math.PI / 2, 0, true, 16);
+      addCyl(compGroup, 0.42, 0.42, compLen - 0.2, 16, compMidX, boreY, 0, mDarkRecess, 0, 0, Math.PI / 2);
+    } else if (isInfComp) {
+      // Modeled directly from Bang Bang photo: Revanchist INF 2-Port Comp w/ Vertical Side Bleed Ports!
+      [-1, 1].forEach((side) => {
+        const iWall = new THREE.Shape();
+        iWall.moveTo(compStartX, slideBaseY + 0.04);
+        iWall.lineTo(compEndX, slideBaseY + 0.04);
+        iWall.lineTo(compEndX, slideBaseY + 1.66);
+        iWall.lineTo(compStartX, slideBaseY + 1.66);
+        iWall.closePath();
+        // Iconic vertical rounded-rect side gas port in lower flank (exact Revanchist INF photo!)
+        iWall.holes.push(makeRoundedRectPath(compMidX + 0.26, slideBaseY + 0.72, 0.54, 0.76, 0.14));
+        addExtrude(compGroup, iWall, 0.30, 0.025, mComp, 0, 0, side * 0.99, 0, 0, 0, true, 10);
+        addBox(compGroup, compLen - 0.06, 0.50, 0.22, compMidX, slideBaseY + 1.80, side * 0.88, mComp, side * 0.74, 0, 0);
+      });
+      // Top deck with 2 wide scooped exhaust chambers separated by slender center rib
+      const iRoof = new THREE.Shape();
+      iRoof.moveTo(compStartX, -0.72);
+      iRoof.lineTo(compEndX, -0.72);
+      iRoof.lineTo(compEndX, 0.72);
+      iRoof.lineTo(compStartX, 0.72);
+      iRoof.closePath();
+      iRoof.holes.push(makeRoundedRectPath(compStartX + 1.02, 0, 0.86, 1.06, 0.16));
+      iRoof.holes.push(makeRoundedRectPath(compStartX + 2.08, 0, 0.86, 1.06, 0.16));
+      const iRoofGeo = new THREE.ExtrudeGeometry(iRoof, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 1 });
+      iRoofGeo.rotateX(Math.PI / 2);
+      const iRoofMesh = new THREE.Mesh(iRoofGeo, mComp);
+      iRoofMesh.position.set(0, slideTopY, 0);
+      compGroup.add(iRoofMesh);
+      // 3 crisp vertical baffles (rear, mid, muzzle)
+      [compStartX + 0.24, compStartX + 1.54, compEndX - 0.20].forEach((bx) => {
+        addExtrude(compGroup, baffleShape, 0.26, 0.02, mComp, bx, 0, 0, 0, Math.PI / 2, 0, true, 12);
+      });
+      addBox(compGroup, compLen - 0.08, 0.34, 1.98, compMidX, slideBaseY + 0.17, 0, mComp, 0, 0, 0, true);
+      addCyl(compGroup, 0.42, 0.42, compLen - 0.2, 16, compMidX, boreY, 0, mDarkRecess, 0, 0, Math.PI / 2);
     } else {
-      // Limcat sculpted front angled nose bevel
-      addBox(compGroup, 0.34, 0.28, 1.48, compStartX + compLen - 0.12, slideBaseY + 2.22, 0, mSlideAccent, 0, 0, -0.35);
+      // Revanchist Open baffled comp style
+      addBox(compGroup, compLen, 0.54, 2.20, compMidX, slideBaseY + 0.27, 0, mComp, 0, 0, 0, true);
+      addBox(compGroup, compLen - 0.12, 0.16, 2.28, compMidX, slideBaseY + 0.18, 0, mSlideAccent);
+      const baffleCount = 3;
+      const baffleThick = 0.34;
+      const usableSpan = compLen - baffleThick;
+      for (let i = 0; i < baffleCount; i++) {
+        const bx = compStartX + baffleThick / 2 + (i / (baffleCount - 1)) * usableSpan;
+        addExtrude(compGroup, baffleShape, baffleThick, 0.025, mComp, bx, 0, 0, 0, Math.PI / 2, 0, true, 12);
+      }
+      [-1, 1].forEach((side) => {
+        addBox(compGroup, compLen - 0.16, 0.32, 0.22, compMidX, slideBaseY + 1.50, side * 1.02, mComp);
+      });
     }
   }
 
   // =========================================================================
-  // 4. LOWER FRAME / CHASSIS (Chamfered CNC Rails, Slide Stop & Lightening Cuts)
+  // 4. SLEEK STEPPED COMPETITION LOWER FRAME + DR. BLACK SKELETON FRAME + SLIDE STOP
+  //    (Modeled from Bang Bang Dr. Black 3.9"/5.1" CNC Frame & Dr. Black Slide Stop Type A!)
   // =========================================================================
   const frameGroup = registerPart('frame', [0, 0, 0]);
   const dustFrontX =
-    config.frameStyle === 'tactical_39' ? 5.6
-    : Math.min(slideFrontX - 0.04, 9.58);
-  const frameRearX = -8.45;
+    config.frameStyle === 'tactical_39' ? 5.8
+    : config.frameStyle === 'drblack_skeleton' ? (is43 ? 6.5 : 8.85)
+    : Math.min(slideFrontX - 0.04, 9.16);
+  const frameRearX = -8.35;
+  const stepX = 2.65;
 
-  // Sculpted side profile of the 2011 Mid-Frame (with slanted front nose & beveled underside)
   const frameProfile = new THREE.Shape();
-  frameProfile.moveTo(frameRearX, 0.18);
-  frameProfile.lineTo(dustFrontX - 0.55, 0.18);
-  frameProfile.lineTo(dustFrontX, 0.62);
-  frameProfile.lineTo(dustFrontX, 1.60);
-  frameProfile.lineTo(frameRearX, 1.60);
+  frameProfile.moveTo(frameRearX, 0.28);
+  frameProfile.lineTo(stepX, 0.28);
+  if (config.frameStyle === 'full_51' || config.frameStyle === 'ctm_xfire' || config.frameStyle === 'drblack_skeleton') {
+    frameProfile.lineTo(stepX + 0.22, 0.68);
+    frameProfile.lineTo(dustFrontX - 0.36, 0.68);
+    frameProfile.lineTo(dustFrontX, 0.96);
+  } else {
+    frameProfile.lineTo(dustFrontX - 0.42, 0.28);
+    frameProfile.lineTo(dustFrontX, 0.68);
+  }
+  frameProfile.lineTo(dustFrontX, 1.48);
+  frameProfile.lineTo(frameRearX, 1.48);
   frameProfile.closePath();
 
-  // CTM X-Fire REAL punched skeleton slots right through the frame dust cover!
   if (config.frameStyle === 'ctm_xfire') {
     for (let i = 0; i < 3; i++) {
-      const fx = 2.0 + i * 2.15;
-      if (fx < dustFrontX - 1.1) {
-        frameProfile.holes.push(makeParallelogramHole(fx, 0.88, 1.35, 0.54, 0.18));
+      const fx = 3.6 + i * 1.85;
+      if (fx < dustFrontX - 0.95) {
+        frameProfile.holes.push(makeParallelogramHole(fx, 1.08, 1.15, 0.42, -0.16));
       }
     }
-  }
-
-  addExtrude(frameGroup, frameProfile, 2.34, 0.045, mFrameMain, 0, 0, 0, 0, 0, 0, true, 8);
-
-  // Stepped upper rail flange & two-tone horizontal CNC accent strip
-  addBox(frameGroup, (dustFrontX - frameRearX) - 0.4, 0.18, 2.44, (dustFrontX + frameRearX) / 2, 1.50, 0, mFrameAccent);
-
-  if (config.frameStyle === 'tactical_39') {
-    // Realistic 1913 Picatinny tactical under-rail with lug teeth
-    addBox(frameGroup, 4.4, 0.36, 2.08, 3.1, 0.04, 0, mFrameMain);
-    for (let i = 0; i < 4; i++) {
-      addBox(frameGroup, 0.38, 0.22, 2.14, 1.55 + i * 0.94, -0.08, 0, mDarkRecess);
+  } else if (config.frameStyle === 'drblack_skeleton') {
+    // Exact Bang Bang photo: Dr. Black CNC Aluminum Frame-04 4-window asymmetric skeleton cutouts!
+    // 1 long rear parallelogram + 2 compact mid parallelograms + 1 long front parallelogram
+    const fSpan = dustFrontX - (stepX + 0.45);
+    if (fSpan > 3.0) {
+      const x0 = stepX + 0.55;
+      frameProfile.holes.push(makeParallelogramHole(x0 + fSpan * 0.16, 1.09, fSpan * 0.22, 0.42, 0.16));
+      frameProfile.holes.push(makeParallelogramHole(x0 + fSpan * 0.40, 1.09, fSpan * 0.13, 0.42, 0.16));
+      frameProfile.holes.push(makeParallelogramHole(x0 + fSpan * 0.57, 1.09, fSpan * 0.13, 0.42, 0.16));
+      frameProfile.holes.push(makeParallelogramHole(x0 + fSpan * 0.80, 1.09, fSpan * 0.24, 0.42, 0.16));
     }
-    addBox(frameGroup, 4.3, 0.10, 2.16, 3.1, 0.16, 0, mFrameAccent);
-  } else if (config.frameStyle === 'full_51') {
-    // Sleek full-length competition race flute along dust cover
-    addBox(frameGroup, dustFrontX - 1.6, 0.20, 2.45, (dustFrontX + 1.6) / 2, 0.78, 0, mFrameAccent);
   }
 
-  // Realistic sculpted Slide Stop Lever (Left Side -Z) + Cross Pin
-  addCyl(frameGroup, 0.21, 0.21, 2.54, 14, -2.55, 1.05, 0, mSteelPin, Math.PI / 2, 0, 0);
-  const ssShape = new THREE.Shape();
-  ssShape.moveTo(-2.35, 0.86);
-  ssShape.lineTo(-2.35, 1.24);
-  ssShape.lineTo(-4.75, 1.34);
-  ssShape.quadraticCurveTo(-5.30, 1.36, -5.30, 1.06);
-  ssShape.lineTo(-4.85, 0.88);
-  ssShape.closePath();
-  addExtrude(frameGroup, ssShape, 0.24, 0.03, mSafeties, 0, 0, -1.28, 0, 0, 0, false, 8);
-  // Serrated thumb shelf on slide stop
-  addBox(frameGroup, 0.76, 0.22, 0.38, -4.92, 1.32, -1.42, mSafeties);
+  addExtrude(frameGroup, frameProfile, 2.26, 0.04, mFrameMain, 0, 0, 0, 0, 0, 0, true, 10);
 
-  // Frame cross-pins & drilled C-More optic mount tapped holes
-  addCyl(frameGroup, 0.14, 0.14, 2.52, 10, -7.25, 1.28, 0, mSteelPin, Math.PI / 2, 0, 0); // Safety pin
-  addCyl(frameGroup, 0.12, 0.12, 2.52, 10, -6.55, 1.18, 0, mSteelPin, Math.PI / 2, 0, 0); // Sear pin
+  // Subtle horizontal CNC rail accent line along the frame-to-slide junction
+  addBox(frameGroup, (dustFrontX - frameRearX) - 0.3, 0.12, 2.34, (dustFrontX + frameRearX) / 2, 1.40, 0, mFrameAccent);
+
+  if (config.frameStyle === 'full_51') {
+    const railStart = stepX + 1.05;
+    const railEnd = Math.min(dustFrontX - 0.65, 7.65);
+    if (railEnd > railStart + 1.8) {
+      addBox(frameGroup, railEnd - railStart, 0.14, 1.65, (railStart + railEnd) / 2, 0.64, 0, mFrameAccent);
+      for (let i = 0; i < 4; i++) {
+        const rx = railStart + 0.36 + i * ((railEnd - railStart - 0.72) / 3);
+        addBox(frameGroup, 0.38, 0.20, 2.28, rx, 0.65, 0, mFrameMain);
+      }
+    }
+  } else if (config.frameStyle === 'drblack_skeleton') {
+    // Crisp chamfered bottom accent rib along Dr. Black skeletonized dust cover
+    addBox(frameGroup, (dustFrontX - stepX) - 0.7, 0.10, 2.32, (dustFrontX + stepX) / 2, 0.73, 0, mFrameAccent);
+  } else if (config.frameStyle === 'tactical_39') {
+    addBox(frameGroup, 4.2, 0.34, 2.02, 3.2, 0.12, 0, mFrameMain);
+    for (let i = 0; i < 4; i++) {
+      addBox(frameGroup, 0.36, 0.20, 2.08, 1.65 + i * 0.92, 0.02, 0, mDarkRecess);
+    }
+    addBox(frameGroup, 4.1, 0.09, 2.10, 3.2, 0.24, 0, mFrameAccent);
+  }
+
+  // Sculpted Dr. Black Type-A 3-Window Skeletonized Competition Slide Stop Lever (exact Bang Bang photo!)
+  addCyl(frameGroup, 0.19, 0.19, 2.48, 14, -2.30, 0.96, 0, mSteelPin, Math.PI / 2, 0, 0);
+  const ssPlate = makeRoundedRectShape(2.74, 0.58, 0.26);
+  // 3 crisp slanted parallelogram lightening cutouts punched through the lever arm!
+  ssPlate.holes.push(makeParallelogramHole( 0.44, 0.0, 0.28, 0.30, 0.08));
+  ssPlate.holes.push(makeParallelogramHole( 0.02, 0.0, 0.28, 0.30, 0.08));
+  ssPlate.holes.push(makeParallelogramHole(-0.40, 0.0, 0.28, 0.30, 0.08));
+  addExtrude(frameGroup, ssPlate, 0.22, 0.03, mSafeties, -3.45, 0.98, -1.24, 0, 0, 0, false, 12);
+  // Horizontally-serrated stepped rear thumb shelf on slide stop
+  addBox(frameGroup, 1.08, 0.42, 0.34, -4.34, 1.02, -1.38, mSafeties);
+  for (let i = 0; i < 4; i++) {
+    addBox(frameGroup, 1.04, 0.04, 0.05, -4.34, 0.88 + i * 0.09, -1.56, mDarkRecess);
+  }
+
+  // Frame cross-pins (safety, sear, hammer) & drilled optic mount holes
+  addCyl(frameGroup, 0.13, 0.13, 2.44, 10, -7.20, 1.18, 0, mSteelPin, Math.PI / 2, 0, 0);
+  addCyl(frameGroup, 0.11, 0.11, 2.44, 10, -6.45, 1.08, 0, mSteelPin, Math.PI / 2, 0, 0);
   for (let i = 0; i < 3; i++) {
-    addCyl(frameGroup, 0.11, 0.11, 2.48, 10, -0.8 + i * 1.15, 0.92, 0, mDarkRecess, Math.PI / 2, 0, 0);
+    addCyl(frameGroup, 0.11, 0.11, 2.38, 10, -0.6 + i * 1.15, 0.86, 0, mDarkRecess, Math.PI / 2, 0, 0);
   }
 
   // =========================================================================
-  // 5. ERGONOMIC LOFTED 2011 MODULAR GRIP + DOUBLE-UNDERCUT TRIGGER GUARD
-  //    (Remodeled directly from JK Army official GSB NEXUS / VULCAN / Tree Bark photos!)
+  // 5. PRECISION CNC 2011 MODULAR GRIP + DOUBLE-UNDERCUT TRIGGER GUARD
+  //    + CHECKERED MSH + CREST MEDALLION + TEARDROP/ROUND MAG RELEASE
   // =========================================================================
   const gripGroup = registerPart('grip', [-1.8, -3.6, 0]);
-  const gripAngle = -0.305;
+  const gripAngle = -0.295;
 
-  // Slim Competition Double-Undercut Trigger Guard (matching gsb_vulcan_2.jpg & gsb_nexus_2.jpg)
+  // --- 5A. Sleek Compact Competition Double-Undercut Trigger Guard ---
+  // Matches BOTH Photo 1 (Limcat Blue) & Photo 2 (Limcat RazorCat):
+  // Flat dust-cover top rail, recessed upper-front hex bolt, crisp front face, double-undercut bottom!
   const tgShape = new THREE.Shape();
-  tgShape.moveTo(-4.65, 0.44);
-  tgShape.lineTo(2.15, 0.44); // Forward dust-cover mounting flange tip
-  tgShape.quadraticCurveTo(1.72, 0.25, 1.56, -0.05);
-  // Subtle concave front face for support-hand index finger hook!
-  tgShape.quadraticCurveTo(1.36, -0.88, 1.62, -1.78);
-  tgShape.quadraticCurveTo(1.66, -2.18, 1.18, -2.18);
-  // Signature 2011 Double Undercut waves along bottom strap!
-  tgShape.lineTo(0.42, -2.18);
-  tgShape.quadraticCurveTo(-0.08, -2.42, -0.55, -2.12);
-  tgShape.quadraticCurveTo(-1.18, -1.86, -1.78, -2.08);
-  tgShape.quadraticCurveTo(-2.55, -1.52, -3.48, -1.96);
-  tgShape.lineTo(-4.65, -1.75);
+  tgShape.moveTo(-4.55, 0.34);
+  tgShape.lineTo(2.15, 0.34);
+  tgShape.lineTo(2.38, 0.24); // Crisp angled forward beak nose
+  tgShape.quadraticCurveTo(1.75, 0.08, 1.56, -0.18);
+  // Subtle concave vertical front face down to crisp lower corner
+  tgShape.quadraticCurveTo(1.36, -0.96, 1.52, -1.86);
+  tgShape.quadraticCurveTo(1.54, -2.14, 1.18, -2.12);
+  // Sculpted Double-Undercut bottom rail
+  tgShape.quadraticCurveTo(0.56, -1.96, 0.02, -2.10);
+  tgShape.quadraticCurveTo(-0.34, -2.24, -0.74, -2.06);
+  tgShape.quadraticCurveTo(-1.42, -1.78, -2.24, -1.84);
+  tgShape.quadraticCurveTo(-2.92, -1.88, -3.55, -2.06);
+  tgShape.lineTo(-4.55, -1.78);
   tgShape.closePath();
 
   const tgHole = new THREE.Path();
-  tgHole.moveTo(-3.22, 0.04);
-  tgHole.lineTo(0.92, 0.04);
-  tgHole.quadraticCurveTo(1.18, 0.02, 1.16, -0.28);
-  tgHole.quadraticCurveTo(1.04, -0.95, 1.14, -1.56);
-  tgHole.quadraticCurveTo(1.12, -1.80, 0.80, -1.80);
-  tgHole.lineTo(-2.85, -1.72);
-  tgHole.quadraticCurveTo(-3.46, -1.70, -3.48, -1.16);
-  tgHole.quadraticCurveTo(-3.48, 0.04, -3.22, 0.04);
+  tgHole.moveTo(-3.12, 0.02);
+  tgHole.lineTo(0.84, 0.02);
+  tgHole.quadraticCurveTo(1.18, 0.00, 1.16, -0.42);
+  tgHole.quadraticCurveTo(1.06, -1.00, 1.14, -1.48);
+  tgHole.quadraticCurveTo(1.12, -1.78, 0.72, -1.78);
+  tgHole.lineTo(-2.66, -1.68);
+  tgHole.quadraticCurveTo(-3.36, -1.64, -3.38, -1.04);
+  tgHole.quadraticCurveTo(-3.38, 0.02, -3.12, 0.02);
   tgShape.holes.push(tgHole);
 
-  addExtrude(gripGroup, tgShape, 1.48, 0.06, mGripSmooth, 0, 0, 0, 0, 0, 0, true, 12);
-  // Forward upper hex trigger-guard mounting screw (visible in all 3 JK Army photos!)
-  addCyl(gripGroup, 0.18, 0.18, 1.66, 12, 1.28, 0.14, 0, mSteelPin, Math.PI / 2, 0, 0);
-  addCyl(gripGroup, 0.09, 0.09, 1.70, 6, 1.28, 0.14, 0, mDarkRecess, Math.PI / 2, 0, 0);
+  addExtrude(gripGroup, tgShape, 1.48, 0.055, mGripSmooth, 0, 0, 0, 0, 0, 0, true, 16);
 
-  // Angled 2011 Ergonomic Grip Pivot
+  // Wider flat upper dust-cover mounting flange deck + locating screw holes
+  addBox(gripGroup, 5.95, 0.22, 1.80, -1.25, 0.24, 0, mGripSmooth);
+  addCyl(gripGroup, 0.10, 0.10, 0.28, 10, -2.85, 0.25, -0.34, mDarkRecess);
+  addCyl(gripGroup, 0.10, 0.10, 0.28, 10, -2.85, 0.25,  0.34, mDarkRecess);
+
+  // Recessed upper-front circular socket + gleaming silver countersunk hex mounting bolt
+  addCyl(gripGroup, 0.25, 0.25, 1.60, 16, 1.24, 0.00, 0, mDarkRecess, Math.PI / 2, 0, 0);
+  addCyl(gripGroup, 0.19, 0.19, 1.64, 14, 1.24, 0.00, 0, mSteelPin, Math.PI / 2, 0, 0);
+  addCyl(gripGroup, 0.10, 0.10, 1.68, 6,  1.24, 0.00, 0, mDarkRecess, Math.PI / 2, 0, 0);
+
+  // Dr. Black Type-A lower front trigger-guard hex bolt detail (exact Bang Bang Dr. Black Grip photo!)
+  if (config.gripStyle === 'drblack_skeleton') {
+    addCyl(gripGroup, 0.22, 0.22, 1.60, 14, 1.18, -1.78, 0, mDarkRecess, Math.PI / 2, 0, 0);
+    addCyl(gripGroup, 0.16, 0.16, 1.64, 12, 1.18, -1.78, 0, mSteelPin, Math.PI / 2, 0, 0);
+  }
+  // EMG Staccato Master textured stipple patch along vertical front face of trigger guard!
+  if (config.gripStyle === 'staccato_master') {
+    addBox(gripGroup, 0.14, 1.48, 1.44, 1.48, -1.04, 0, mGripMain, 0, 0, 0.06);
+  }
+
+  // --- 5B. Angled 2011 Precision CNC Grip Assembly ---
   const gripPivot = new THREE.Group();
-  gripPivot.position.set(-5.7, 0.35, 0);
+  gripPivot.position.set(-5.55, 0.30, 0);
   gripPivot.rotation.z = gripAngle;
   gripGroup.add(gripPivot);
 
-  const gripH = 8.95;
+  const gripH = 8.90;
+  const gripTexBotY = -8.06;
 
-  // Main Smoothly Lofted Ergonomic 2011 Grip Shell (ONE organic rounded mesh — ZERO boxy edges!)
-  const loftedGripGeo = createErgonomic2011GripGeometry(gripH);
-  const loftedGripMesh = new THREE.Mesh(loftedGripGeo, mGripMain);
-  loftedGripMesh.castShadow = true;
-  gripPivot.add(loftedGripMesh);
+  if (config.gripStyle === 'drblack_skeleton') {
+    // Modeled directly from Bang Bang photo: Dr. Black Type-A Voronoi / Triangular Truss-Cut CNC Aluminum Grip!
+    // Left & Right TRUE through-punched geometric skeleton truss side panels revealing inner mag body!
+    const trussSide = new THREE.Shape();
+    trussSide.moveTo(-1.98, -8.08);
+    trussSide.lineTo(1.98, -8.08);
+    trussSide.lineTo(1.88, -0.78);
+    trussSide.quadraticCurveTo(0.85, 0.65, -0.35, 0.56);
+    trussSide.quadraticCurveTo(-1.45, 0.45, -1.96, -1.20);
+    trussSide.closePath();
 
-  // Upper Dual Rounded Frame-Hugging Tang Cheek Ears (Left & Right, matching gsb_nexus_2.jpg!)
-  const earShape = new THREE.Shape();
-  earShape.moveTo(-2.22, -1.65);
-  earShape.lineTo(1.65, -1.65);
-  earShape.quadraticCurveTo(1.92, -0.65, 1.55, 0.45);
-  earShape.quadraticCurveTo(1.15, 1.05, 0.15, 1.08);
-  earShape.quadraticCurveTo(-1.35, 1.05, -2.05, 0.25);
-  earShape.closePath();
+    // 9 authentic triangular / trapezoidal Voronoi truss through-cutouts!
+    const trussHoles = [
+      [[-0.85, -1.25], [0.92, -0.95], [0.22, -2.20]],
+      [[-1.35, -1.65], [-0.25, -2.55], [-1.30, -3.25]],
+      [[0.55, -1.65], [1.45, -1.45], [1.38, -2.95]],
+      [[-0.08, -2.72], [1.18, -3.15], [0.25, -4.15]],
+      [[-1.25, -3.55], [-0.20, -4.35], [-1.25, -5.10]],
+      [[0.48, -4.35], [1.48, -3.55], [1.45, -5.20]],
+      [[-0.18, -4.75], [1.15, -5.45], [0.15, -6.30]],
+      [[-1.22, -5.50], [-0.12, -6.42], [-1.22, -7.20]],
+      [[0.42, -6.55], [1.48, -5.75], [1.42, -7.52]],
+      [[-0.95, -7.58], [0.85, -7.58], [0.05, -6.68]],
+    ];
+    for (const pts of trussHoles) {
+      trussSide.holes.push(makePolyHole(pts));
+    }
 
+    [-1, 1].forEach((side) => {
+      addExtrude(gripPivot, trussSide, 0.24, 0.03, mGripSmooth, 0, 0, side * 1.28, 0, 0, 0, true, 10);
+      // Solid engraved rear pillar spine strip ("DR.BLACK" rib in photo!)
+      addBox(gripPivot, 0.88, 6.20, 0.26, -1.62, -4.95, side * 1.28, mGripSmooth);
+    });
+    // Checkered frontstrap column + rear backstrap connector
+    addBox(gripPivot, 0.44, 7.15, 2.38, 1.84, -4.55, 0, mGripMsh);
+    addBox(gripPivot, 0.44, 5.95, 2.32, -1.96, -5.20, 0, mGripSmooth);
+    // Dark inner shadow liner behind truss cutouts for crisp contrast even when magwell exploded
+    addBox(gripPivot, 3.10, 6.60, 1.98, 0.0, -4.60, 0, mDarkRecess);
+  } else {
+    // Main Continuous CNC Billet Grip Hull (flat sides, rounded frontstrap, continuous textured cheek ears!)
+    const precisionGripGeo = createPrecision2011GripGeometry(gripTexBotY);
+    const precisionGripMesh = new THREE.Mesh(precisionGripGeo, mGripMain);
+    precisionGripMesh.castShadow = true;
+    gripPivot.add(precisionGripMesh);
+  }
+
+  // Smooth Chamfered CNC Upper Arch Rim + Hollow Milled Inner Frame Cavity
+  const topRimGeo = create2011GripTopRimAndCavityGeometry(gripTexBotY);
+  const topRimMesh = new THREE.Mesh(topRimGeo, mGripSmooth);
+  gripPivot.add(topRimMesh);
+  addBox(gripPivot, 3.15, 0.35, 2.12, -0.05, -2.02, 0, mDarkRecess);
+
+  // Smooth CNC Machined Bottom Collar Band + 360° Recessed Horizontal Accent Groove
+  const bottomCollarGeo = create2011GripBottomCollarGeometry(gripTexBotY + 0.02, -gripH - 0.02);
+  const bottomCollarMesh = new THREE.Mesh(bottomCollarGeo, mGripSmooth);
+  bottomCollarMesh.castShadow = true;
+  gripPivot.add(bottomCollarMesh);
   [-1, 1].forEach((side) => {
-    addExtrude(gripPivot, earShape, 0.34, 0.06, mGripSmooth, 0, 0, side * 1.22, 0, 0, 0, false, 12);
+    addBox(gripPivot, 1.22, 0.055, 0.04, -0.08, gripTexBotY - 0.31, side * 1.415, mDarkRecess);
   });
 
-  // Recessed Chamfered 2011 CNC Grip Bushings & Hex Screws (nested inside the rounded cheek ears)
-  addCyl(gripPivot, 0.42, 0.42, 2.94, 16, 0.15, -0.35, 0, mSteelPin, Math.PI / 2, 0, 0);
-  addCyl(gripPivot, 0.20, 0.20, 2.98, 6, 0.15, -0.35, 0, mDarkRecess, Math.PI / 2, 0, 0);
+  // --- 5C. Sculpted CNC Grip Bushing Bosses + Countersunk Silver Grip Screws ---
+  const bossX = -0.06;
+  const bossY = -0.34;
+  addCyl(gripPivot, 0.48, 0.52, 2.80, 20, bossX, bossY, 0, mGripSmooth, Math.PI / 2, 0, 0);
+  addCyl(gripPivot, 0.36, 0.36, 2.85, 18, bossX, bossY, 0, mSteelPin, Math.PI / 2, 0, 0);
+  addCyl(gripPivot, 0.16, 0.16, 2.90, 6,  bossX, bossY, 0, mDarkRecess, Math.PI / 2, 0, 0);
 
-  // Extended CNC Competition Magazine Release Button (Left -Z) with sculpted teardrop paddle (matching gsb_nexus_2.jpg!)
-  addCyl(gripPivot, 0.36, 0.36, 0.48, 16, 1.48, -1.52, -1.42, mSteelPin, Math.PI / 2, 0, 0);
-  const magRelPad = makeRoundedRectShape(0.84, 0.62, 0.22);
-  addExtrude(gripPivot, magRelPad, 0.22, 0.04, mSafeties, 1.52, -1.52, -1.68, 0, 0, 0, false, 10);
-  addCyl(gripPivot, 0.13, 0.13, 0.30, 6, 1.48, -1.52, -1.72, mDarkRecess, Math.PI / 2, 0, 0);
+  // --- 5D. Style-Specific Medallions & Relief Panels (Limcat Crest / EMG Staccato 5-Point Star!) ---
+  if (config.gripStyle === 'limcat_checkered') {
+    [-1, 1].forEach((side) => {
+      addCyl(gripPivot, 0.84, 0.86, 0.08, 24, -0.05, -4.15, side * 1.385, mDarkRecess, Math.PI / 2, 0, 0);
+      addCyl(gripPivot, 0.76, 0.78, 0.10, 24, -0.05, -4.15, side * 1.395, mGripSmooth, Math.PI / 2, 0, 0);
+      addCyl(gripPivot, 0.54, 0.54, 0.11, 20, -0.05, -4.15, side * 1.40, mDarkRecess, Math.PI / 2, 0, 0);
+      addCyl(gripPivot, 0.44, 0.44, 0.12, 18, -0.05, -4.15, side * 1.405, mGripSmooth, Math.PI / 2, 0, 0);
+    });
+  } else if (config.gripStyle === 'staccato_master') {
+    // Modeled directly from Bang Bang EMG Staccato 2011 Master photo:
+    // Smooth scalloped upper mag-release thumb-relief surround + iconic raised 5-point Staccato Star!
+    const starOuter = makeStarShape(0.92, 0.36, 5);
+    const starInner = makeStarShape(0.58, 0.22, 5);
+    [-1, 1].forEach((side) => {
+      // Smooth sculpted upper-front mag-release relief scallop wrapping around upper grip throat
+      const reliefPanel = makeRoundedRectShape(1.55, 2.45, 0.58);
+      addExtrude(gripPivot, reliefPanel, 0.07, 0.02, mGripSmooth, 1.15, -2.15, side * 1.375, 0, 0, 0, false, 10);
+      // Iconic Staccato 5-point star emblem centered in stippled lower grip field
+      addExtrude(gripPivot, starOuter, 0.09, 0.02, mGripSmooth, -0.25, -5.25, side * 1.39, 0, 0, 0, false, 6);
+      addExtrude(gripPivot, starInner, 0.11, 0.015, mDarkRecess, -0.25, -5.25, side * 1.405, 0, 0, 0, false, 6);
+    });
+  }
 
-  // Tree Bark STI smooth diamond screw frames (matching treebark_sti_2.jpg!)
+  // --- 5E. Separate 25-LPI Pyramid Checkered Mainspring Housing (MSH) on Backstrap ---
+  const mshGeo = createCheckeredMainspringHousingGeometry(-2.74, -8.68);
+  const mshMesh = new THREE.Mesh(mshGeo, mGripMsh);
+  mshMesh.castShadow = true;
+  gripPivot.add(mshMesh);
+  addBox(gripPivot, 0.50, 0.22, 1.52, -2.02, -2.80, 0, mGripSmooth);
+  [-1, 1].forEach((side) => {
+    addBox(gripPivot, 0.11, 5.72, 0.055, -2.10, -5.72, side * 0.88, mDarkRecess);
+  });
+
+  // --- 5F. Sculpted Polished Silver Magazine Release (Left Checkered Round + Right Teardrop!) ---
+  const magRelX = 1.44;
+  const magRelY = -1.42;
+  const magRelRotZ = -gripAngle; // Level horizontally with trigger guard & frame (exact Photo 1 angle!)
+  const magRelSurround = new THREE.Shape();
+  magRelSurround.absarc(0, 0, 0.42, -Math.PI / 2, Math.PI / 2, false);
+  magRelSurround.quadraticCurveTo(-0.46, 0.32, -0.88, 0.21);
+  magRelSurround.absarc(-0.88, 0, 0.21, Math.PI / 2, (3 * Math.PI) / 2, false);
+  magRelSurround.quadraticCurveTo(-0.46, -0.32, 0, -0.42);
+  addExtrude(gripPivot, magRelSurround, 2.78, 0.03, mGripSmooth, magRelX, magRelY, 0, 0, 0, magRelRotZ, false, 12);
+
+  // Right Side (+Z): Polished stainless teardrop escutcheon + slotted lock screw (exact Photo 1 match!)
+  const magRelTeardrop = new THREE.Shape();
+  magRelTeardrop.absarc(0, 0, 0.32, -Math.PI / 2, Math.PI / 2, false);
+  magRelTeardrop.quadraticCurveTo(-0.40, 0.25, -0.80, 0.16);
+  magRelTeardrop.absarc(-0.80, 0, 0.16, Math.PI / 2, (3 * Math.PI) / 2, false);
+  magRelTeardrop.quadraticCurveTo(-0.40, -0.25, 0, -0.32);
+  addExtrude(gripPivot, magRelTeardrop, 0.14, 0.025, mSteelPin, magRelX, magRelY, 1.40, 0, 0, magRelRotZ, false, 14);
+  addCyl(gripPivot, 0.20, 0.20, 0.18, 14, magRelX, magRelY, 1.42, mSteelPin, Math.PI / 2, 0, 0);
+  addBox(gripPivot, 0.055, 0.32, 0.08, magRelX, magRelY, 1.50, mDarkRecess, 0, 0, magRelRotZ + 0.12);
+
+  // Left Side (-Z): Crisp Competition Extended Circular Knurled Silver Mag Release Button (exact Photo 2 match!)
+  addCyl(gripPivot, 0.36, 0.36, 0.42, 18, magRelX, magRelY, -1.42, mSteelPin, Math.PI / 2, 0, 0);
+  addCyl(gripPivot, 0.46, 0.48, 0.22, 22, magRelX, magRelY, -1.62, mSteelPin, Math.PI / 2, 0, 0);
+  addCyl(gripPivot, 0.10, 0.10, 0.26, 6,  magRelX, magRelY, -1.64, mDarkRecess, Math.PI / 2, 0, 0);
+
   if (config.gripStyle === 'stippled_treebark') {
     const dia = new THREE.Shape();
-    dia.moveTo(0, 0.95);
-    dia.lineTo(0.68, 0);
-    dia.lineTo(0, -0.95);
-    dia.lineTo(-0.68, 0);
+    dia.moveTo(0, 0.92);
+    dia.lineTo(0.66, 0);
+    dia.lineTo(0, -0.92);
+    dia.lineTo(-0.66, 0);
     dia.closePath();
-    addExtrude(gripPivot, dia, 2.96, 0.03, mGripSmooth, -0.65, -7.25, 0, 0, 0, 0, false, 6);
-    addCyl(gripPivot, 0.22, 0.22, 3.04, 12, -0.65, -7.25, 0, mSteelPin, Math.PI / 2, 0, 0);
+    addExtrude(gripPivot, dia, 2.88, 0.03, mGripSmooth, -0.62, -7.05, 0, 0, 0, 0, false, 6);
+    addCyl(gripPivot, 0.22, 0.22, 2.96, 12, -0.62, -7.05, 0, mSteelPin, Math.PI / 2, 0, 0);
   }
 
   // Lower Mainspring Housing Retaining Pin
-  addCyl(gripPivot, 0.15, 0.15, 2.94, 12, -1.95, -8.35, 0, mSteelPin, Math.PI / 2, 0, 0);
+  addCyl(gripPivot, 0.15, 0.15, 2.90, 12, -1.82, -8.40, 0, mSteelPin, Math.PI / 2, 0, 0);
 
   // =========================================================================
-  // 6. SMOOTH ROUNDED CNC FLARED 2011 MAGWELL
+  // 6. SEAMLESS MACHINED CNC FLARED MAGWELL (Lim XL / Dr. Black Type-C / 2011 / Std)
   // =========================================================================
   const magwellGroup = registerPart('magwell', [-3.4, -6.2, 0]);
   if (config.magwell !== 'none') {
     const mwPivot = new THREE.Group();
-    mwPivot.position.set(-5.7, 0.35, 0);
+    mwPivot.position.set(-5.55, 0.30, 0);
     mwPivot.rotation.z = gripAngle;
     magwellGroup.add(mwPivot);
 
     const mwW =
-      config.magwell === 'am_huge_inf' ? 4.35
-      : config.magwell === 'comp_2011' ? 3.92
-      : 3.52;
+      config.magwell === 'am_huge_inf' ? 4.30
+      : config.magwell === 'comp_2011' ? 3.88
+      : config.magwell === 'drblack_type_c' ? 3.74
+      : 3.48;
     const mwL =
       config.magwell === 'am_huge_inf' ? 6.45
-      : config.magwell === 'comp_2011' ? 6.02
-      : 5.62;
-    const mwH = config.magwell === 'am_huge_inf' ? 1.45 : 1.18;
+      : config.magwell === 'comp_2011' ? 5.98
+      : config.magwell === 'drblack_type_c' ? 5.82
+      : 5.56;
+    const mwH =
+      config.magwell === 'am_huge_inf' ? 1.50
+      : config.magwell === 'drblack_type_c' ? 1.08
+      : 1.24;
 
-    // Multi-tier smooth CNC flared funnel (rounded rectangles stacked with bevels)
-    const tiers = 4;
-    for (let i = 0; i < tiers; i++) {
-      const t = i / (tiers - 1);
-      const curL = 5.15 + t * (mwL - 5.15);
-      const curW = 3.02 + t * (mwW - 3.02);
-      const tierShape = makeRoundedRectShape(curL, curW, 0.55 + t * 0.22);
-      const hole = makeRoundedRectPath(0, 0, 4.15 + t * 0.65, 2.25 + t * 0.45, 0.28);
-      tierShape.holes.push(hole);
-      const tierH = mwH / tiers + 0.06;
-      const g = new THREE.ExtrudeGeometry(tierShape, {
-        depth: tierH,
-        bevelEnabled: true,
-        bevelThickness: 0.04,
-        bevelSize: 0.04,
-        bevelSegments: 2,
-        curveSegments: 10,
+    const mwGeo = createMachined2011MagwellGeometry(mwL, mwW, mwH);
+    const mwMesh = new THREE.Mesh(mwGeo, mMagwell);
+    mwMesh.position.set(0, -gripH + 0.36, 0);
+    mwMesh.castShadow = true;
+    mwPivot.add(mwMesh);
+
+    // Revanchist Lim XL dark bottom protective bumper rim (exact Bang Bang Lim XL photo!)
+    if (config.magwell === 'am_huge_inf') {
+      const bumperGeo = createMachined2011MagwellGeometry(mwL - 0.04, mwW - 0.04, 0.18);
+      const bumperMesh = new THREE.Mesh(bumperGeo, mDarkRecess);
+      bumperMesh.position.set(0, -gripH + 0.36 - mwH + 0.08, 0);
+      mwPivot.add(bumperMesh);
+    }
+    // Dr. Black Type-C crisp longitudinal recessed side accent flutes (exact Bang Bang Type-C photo!)
+    if (config.magwell === 'drblack_type_c') {
+      [-1, 1].forEach((side) => {
+        addBox(mwPivot, 2.65, 0.14, 0.06, -0.25, -gripH - 0.18, side * (mwW / 2 - 0.05), mDarkRecess);
+        addBox(mwPivot, 2.45, 0.08, 0.06, -0.25, -gripH - 0.42, side * (mwW / 2 - 0.03), mDarkRecess);
       });
-      g.rotateX(Math.PI / 2);
-      const m = new THREE.Mesh(g, mMagwell);
-      m.position.set(-0.05, -gripH + 0.22 - i * (mwH / tiers), 0);
-      m.castShadow = i === tiers - 1;
-      mwPivot.add(m);
     }
 
-    // Retaining cross pin
-    addCyl(mwPivot, 0.14, 0.14, mwW * 0.78, 10, -2.05, -gripH + 0.05, 0, mSteelPin, Math.PI / 2, 0, 0);
+    // Countersunk circular side retaining pin bore + recessed steel pin
+    addCyl(mwPivot, 0.23, 0.23, mwW * 0.86, 14, -1.84, -gripH - mwH * 0.24, 0, mDarkRecess, Math.PI / 2, 0, 0);
+    addCyl(mwPivot, 0.14, 0.14, mwW * 0.82, 12, -1.84, -gripH - mwH * 0.24, 0, mSteelPin, Math.PI / 2, 0, 0);
   }
 
   // =========================================================================
-  // 7. MAGAZINE & CONTOURED CNC BASE PAD
+  // 7. MAGAZINE & LOW-PROFILE / EXTENDED CONTOURED CNC BASE PAD
   // =========================================================================
   const magGroup = registerPart('magazine', [-4.6, -9.2, 0]);
   const magPivot = new THREE.Group();
-  magPivot.position.set(-5.7, 0.35, 0);
+  magPivot.position.set(-5.55, 0.30, 0);
   magPivot.rotation.z = gripAngle;
   magGroup.add(magPivot);
 
   const is170 = config.magBasePad === 'open_170mm';
   const isPlus2 = config.magBasePad === 'extended_plus2';
-  const magBodyLen = is170 ? 11.7 : 9.05;
-  const padH = is170 ? 1.55 : isPlus2 ? 1.32 : 0.78;
+  const magBodyLen = is170 ? 11.45 : isPlus2 ? 9.55 : 9.45;
+  const padH = is170 ? 1.48 : isPlus2 ? 1.08 : 0.42;
 
-  // Polished steel double-stack magazine body (sized cleanly inside ergonomic pinched grip waist)
-  const magBodyShape = makeRoundedRectShape(3.22, 1.92, 0.25);
+  const magBodyShape = makeRoundedRectShape(3.12, 1.88, 0.24);
   const magBodyGeo = new THREE.ExtrudeGeometry(magBodyShape, { depth: magBodyLen, bevelEnabled: false, curveSegments: 8 });
   magBodyGeo.rotateX(Math.PI / 2);
   const magBodyMesh = new THREE.Mesh(magBodyGeo, mMagBody);
@@ -942,131 +1743,214 @@ export function buildHiCapa3D(config) {
 
   if (is170) {
     for (let i = 0; i < 4; i++) {
-      addCyl(magPivot, 0.13, 0.13, 2.22, 10, 0.55, -9.2 - i * 0.65, 0, mBrassInner, Math.PI / 2, 0, 0);
+      addCyl(magPivot, 0.12, 0.12, 2.16, 10, 0.55, -9.2 - i * 0.62, 0, mBrassInner, Math.PI / 2, 0, 0);
     }
   }
 
-  // Contoured CNC Aluminum Magazine Base Pad with bevelled front lip
-  const padY = -magBodyLen - 0.32;
-  const padShape = makeRoundedRectShape(4.62, 2.66, 0.36);
+  // Contoured Machined Magazine Base Pad (flush sleek brass/gold lip on Standard Pad just like Photo 2!)
+  const padY = -magBodyLen - 0.30;
+  const padL = is170 ? 4.62 : isPlus2 ? 4.78 : 5.42;
+  const padW = is170 ? 2.66 : isPlus2 ? 2.74 : 3.18;
+  const padShape = makeRoundedRectShape(padL, padW, 0.44);
   const padGeo = new THREE.ExtrudeGeometry(padShape, {
     depth: padH,
     bevelEnabled: true,
-    bevelThickness: 0.06,
-    bevelSize: 0.06,
+    bevelThickness: 0.05,
+    bevelSize: 0.05,
     bevelSegments: 2,
-    curveSegments: 10,
+    curveSegments: 12,
   });
   padGeo.rotateX(Math.PI / 2);
   const padMesh = new THREE.Mesh(padGeo, mMagPad);
-  padMesh.position.set(0.12, padY, 0);
+  padMesh.position.set(-0.04, padY, 0);
   padMesh.castShadow = true;
   magPivot.add(padMesh);
 
-  for (let i = 0; i < 3; i++) {
-    addBox(magPivot, 0.14, padH * 0.62, 2.78, -0.85 + i * 0.78, padY - padH / 2, 0, mDarkRecess);
+  if (is170 || isPlus2) {
+    for (let i = 0; i < 3; i++) {
+      addBox(magPivot, 0.13, padH * 0.58, padW + 0.10, -0.85 + i * 0.78, padY - padH / 2, 0, mDarkRecess);
+    }
+  } else {
+    // Double Alpha Academy (DAA) Standard Base Pad underside traction grooves & corner stainless lock screw!
+    for (let i = 0; i < 3; i++) {
+      addBox(magPivot, 0.10, 0.05, padW * 0.66, 0.95 + i * 0.34, padY - padH - 0.03, 0, mDarkRecess);
+    }
+    addCyl(magPivot, 0.20, 0.20, 0.08, 12, -1.78, padY - padH - 0.03, -0.86, mSteelPin);
   }
 
   // =========================================================================
-  // 8. COMPETITION MATCH TRIGGER (Flat Type-L / Skeleton Curved / Short Speed)
+  // 8. COMPETITION CNC MATCH TRIGGER (Revanchist Type-H Box / Type-L / Curved / Short)
   // =========================================================================
   const triggerGroup = registerPart('trigger', [2.2, -2.5, 0]);
-  addBox(triggerGroup, 1.85, 0.52, 0.72, -2.45, -0.78, 0, mTrigger);
+  addBox(triggerGroup, 1.80, 0.44, 0.66, -2.45, -0.78, 0, mTrigger);
 
-  if (config.triggerStyle === 'flat_type_l') {
-    const tShape = makeRoundedRectShape(0.46, 1.56, 0.08);
-    addExtrude(triggerGroup, tShape, 0.82, 0.03, mTrigger, -1.38, -0.92, 0, 0, 0, 0, false, 8);
+  if (config.triggerStyle === 'rev_type_h') {
+    // Modeled directly from Bang Bang photo: Revanchist Aluminum Flat Trigger Type-H!
+    // Full-depth rectangular CNC box shoe with parallel diagonal milled cutouts & front groove!
+    const hShoe = new THREE.Shape();
+    hShoe.moveTo(-0.56, -0.76);
+    hShoe.lineTo(0.42, -0.76);
+    hShoe.lineTo(0.42, 0.76);
+    hShoe.lineTo(-0.34, 0.76);
+    hShoe.lineTo(-0.56, 0.54);
+    hShoe.closePath();
+    // Parallel diagonal CNC lightening cutouts across trigger side profile!
+    hShoe.holes.push(makeParallelogramHole(-0.08, 0.22, 0.24, 0.52, 0.22));
+    hShoe.holes.push(makeParallelogramHole(-0.02, -0.28, 0.24, 0.52, 0.22));
+    addExtrude(triggerGroup, hShoe, 0.78, 0.03, mTrigger, -1.68, -0.88, 0, 0, 0, 0, true, 10);
+    // Vertical recessed front finger-pad groove & bottom overtravel set screw
+    addBox(triggerGroup, 0.06, 1.32, 0.40, -1.24, -0.88, 0, mDarkRecess);
+    addCyl(triggerGroup, 0.09, 0.09, 0.16, 10, -1.25, -1.42, 0, mSteelPin, 0, 0, Math.PI / 2);
+  } else if (config.triggerStyle === 'flat_type_l') {
+    const tShape = makeRoundedRectShape(0.42, 1.52, 0.08);
     for (let i = 0; i < 3; i++) {
-      addCyl(triggerGroup, 0.11, 0.11, 0.92, 10, -1.38, -0.48 - i * 0.42, 0, mDarkRecess, Math.PI / 2, 0, 0);
+      const h = new THREE.Path();
+      h.absarc(0, 0.42 - i * 0.42, 0.11, 0, Math.PI * 2, true);
+      tShape.holes.push(h);
     }
-    // Overtravel adjustment hex screw in trigger face
-    addCyl(triggerGroup, 0.08, 0.08, 0.18, 8, -1.16, -0.92, 0, mSteelPin, 0, 0, Math.PI / 2);
+    addExtrude(triggerGroup, tShape, 0.78, 0.025, mTrigger, -1.42, -0.88, 0, 0, 0, 0, false, 10);
+    addCyl(triggerGroup, 0.07, 0.07, 0.16, 8, -1.20, -0.88, 0, mSteelPin, 0, 0, Math.PI / 2);
   } else if (config.triggerStyle === 'short_speed') {
-    const tShape = makeRoundedRectShape(0.42, 1.38, 0.08);
-    addExtrude(triggerGroup, tShape, 0.84, 0.03, mTrigger, -1.92, -0.90, 0, 0, 0, 0.08, false, 8);
-    addBox(triggerGroup, 0.18, 0.86, 0.90, -1.78, -0.90, 0, mDarkRecess, 0, 0, 0.08);
+    const tShape = makeRoundedRectShape(0.40, 1.36, 0.08);
+    tShape.holes.push(makeRoundedRectPath(0, 0, 0.16, 0.74, 0.06));
+    addExtrude(triggerGroup, tShape, 0.80, 0.025, mTrigger, -1.94, -0.88, 0, 0, 0, 0.08, false, 10);
   } else {
     const trigCurve = new THREE.Shape();
-    trigCurve.moveTo(-1.78, -0.18);
-    trigCurve.lineTo(-1.28, -0.18);
-    trigCurve.quadraticCurveTo(-1.68, -0.95, -1.20, -1.66);
-    trigCurve.lineTo(-1.70, -1.66);
-    trigCurve.quadraticCurveTo(-2.12, -0.95, -1.78, -0.18);
-    addExtrude(triggerGroup, trigCurve, 0.78, 0.04, mTrigger, 0, 0, 0, 0, 0, 0, false, 12);
-    for (let i = 0; i < 3; i++) {
-      addCyl(triggerGroup, 0.13, 0.13, 0.88, 12, -1.66, -0.52 - i * 0.42, 0, mDarkRecess, Math.PI / 2, 0, 0);
+    trigCurve.moveTo(-1.86, -0.10);
+    trigCurve.lineTo(-1.46, -0.10);
+    trigCurve.quadraticCurveTo(-2.12, -0.88, -1.36, -1.66);
+    trigCurve.lineTo(-1.74, -1.66);
+    trigCurve.quadraticCurveTo(-2.46, -0.88, -1.86, -0.10);
+    trigCurve.closePath();
+
+    const holeCenters = [
+      [-1.78, -0.44, 0.10],
+      [-1.94, -0.88, 0.12],
+      [-1.76, -1.32, 0.10],
+    ];
+    for (const [hx, hy, hr] of holeCenters) {
+      const ch = new THREE.Path();
+      ch.absarc(hx, hy, hr, 0, Math.PI * 2, true);
+      trigCurve.holes.push(ch);
     }
+    addExtrude(triggerGroup, trigCurve, 0.74, 0.03, mTrigger, 0.35, 0, 0, 0, 0, 0, false, 14);
   }
 
   // =========================================================================
-  // 9. CNC SKELETON HAMMER (Pivots cleanly during Blowback!)
+  // 9. COMPETITION CNC HAMMER (Dr. Black Anvil T-Head / Tiger Delta / Infinity Loop)
   // =========================================================================
   const hammerGroup = registerPart('hammer', [-4.0, 2.2, 0]);
   const hammerPivot = new THREE.Group();
-  hammerPivot.position.set(-7.75, 1.56, 0);
+  hammerPivot.position.set(-7.68, 1.48, 0);
   hammerGroup.add(hammerPivot);
   assemblies.hammerPivot = hammerPivot;
 
-  if (config.hammerStyle === 'tiger_skeleton') {
+  if (config.hammerStyle === 'drblack_anvil') {
+    // Modeled directly from Bang Bang photo: Dr. Black "Hammer-Type" T-Head Anvil Competition Hammer!
+    const anvil = new THREE.Shape();
+    anvil.moveTo(0.10, -0.18);
+    anvil.lineTo(-0.62, 0.56);
+    anvil.lineTo(-0.46, 0.72);
+    anvil.lineTo(-1.12, 1.18);
+    anvil.lineTo(-1.58, 0.94); // Rear claw beak of carpenter hammer head
+    anvil.lineTo(-1.66, 1.14);
+    anvil.lineTo(-1.02, 1.62); // Flat top anvil crown
+    anvil.lineTo(-0.50, 1.38); // Forward striking face of hammer head
+    anvil.lineTo(-0.64, 1.14);
+    anvil.lineTo(-0.18, 0.80);
+    anvil.lineTo(0.24, 0.44);
+    anvil.closePath();
+    addExtrude(hammerPivot, anvil, 0.54, 0.035, mHammer, 0, 0, 0, 0, 0, 0, true, 10);
+    // Countersunk side detail screw matching Dr. Black Hammer photo!
+    addCyl(hammerPivot, 0.11, 0.11, 0.62, 10, -0.22, 0.42, 0, mSteelPin, Math.PI / 2, 0, 0);
+  } else if (config.hammerStyle === 'tiger_skeleton') {
     const hShape = new THREE.Shape();
-    hShape.moveTo(0.05, -0.22);
-    hShape.lineTo(-1.48, 0.92);
-    hShape.quadraticCurveTo(-1.58, 1.25, -1.02, 1.70);
-    hShape.lineTo(0.24, 0.86);
+    hShape.moveTo(0.05, -0.18);
+    hShape.lineTo(-1.46, 0.84);
+    hShape.quadraticCurveTo(-1.58, 1.18, -1.04, 1.56);
+    hShape.lineTo(0.22, 0.80);
     hShape.closePath();
     const hHole = new THREE.Path();
     hHole.moveTo(-0.34, 0.34);
-    hHole.lineTo(-1.02, 0.94);
-    hHole.lineTo(-0.82, 1.26);
-    hHole.lineTo(-0.14, 0.66);
+    hHole.lineTo(-1.02, 0.88);
+    hHole.lineTo(-0.84, 1.18);
+    hHole.lineTo(-0.14, 0.62);
     hHole.closePath();
     hShape.holes.push(hHole);
-    addExtrude(hammerPivot, hShape, 0.58, 0.04, mHammer, 0, 0, 0, 0, 0, 0, true, 10);
+    addExtrude(hammerPivot, hShape, 0.54, 0.035, mHammer, 0, 0, 0, 0, 0, 0, true, 12);
   } else {
-    addBox(hammerPivot, 0.98, 0.56, 0.58, -0.36, 0.42, 0, mHammer, 0, 0, -0.68);
-    const ringGeo = new THREE.TorusGeometry(0.56, 0.17, 12, 24);
-    const ringMesh = new THREE.Mesh(ringGeo, mHammer);
-    ringMesh.position.set(-0.92, 1.06, 0);
-    ringMesh.castShadow = true;
-    hammerPivot.add(ringMesh);
-    // Fine spur serration ridge on top of ring
-    addBox(hammerPivot, 0.44, 0.12, 0.58, -1.25, 1.54, 0, mDarkRecess, 0, 0, 0.42);
+    const loopShape = new THREE.Shape();
+    loopShape.moveTo(0.08, -0.16);
+    loopShape.quadraticCurveTo(-0.76, 0.14, -1.32, 0.80);
+    loopShape.quadraticCurveTo(-1.58, 1.14, -1.24, 1.44);
+    loopShape.quadraticCurveTo(-0.86, 1.66, -0.34, 1.32);
+    loopShape.quadraticCurveTo(0.06, 1.04, 0.24, 0.58);
+    loopShape.closePath();
+
+    const tearHole = new THREE.Path();
+    tearHole.moveTo(-0.24, 0.36);
+    tearHole.quadraticCurveTo(-0.76, 0.62, -1.06, 0.94);
+    tearHole.quadraticCurveTo(-1.20, 1.12, -1.00, 1.24);
+    tearHole.quadraticCurveTo(-0.78, 1.34, -0.46, 1.08);
+    tearHole.quadraticCurveTo(-0.18, 0.82, -0.10, 0.50);
+    tearHole.closePath();
+    loopShape.holes.push(tearHole);
+
+    addExtrude(hammerPivot, loopShape, 0.52, 0.03, mHammer, 0, 0, 0, 0, 0, 0, true, 14);
   }
 
   // =========================================================================
-  // 10. SCULPTED 3D INFINITY SIGNATURE BEAVERTAIL GRIP SAFETY & AMBI SAFETY
-  //     (Remodeled directly from JK Army official am_grip_safety_2.jpg!)
+  // 10. HIGH-CUT UPSWEPT BEAVERTAIL & DR. BLACK SERRATED SKELETON AMBI SAFETY
+  //     (Modeled directly from Bang Bang Dr. Black Type-A Grip & Thumb Safety photos!)
   // =========================================================================
   const safetiesGroup = registerPart('safeties', [-4.6, 0.4, 0]);
 
-  // Smoothly Lofted 3D Organic S-Curve Infinity Beavertail with Concave Hammer Channel & Rounded Memory Bump!
   const gsGeo = createErgonomicInfinityGripSafetyGeometry();
   const gsMesh = new THREE.Mesh(gsGeo, mSafeties);
   gsMesh.castShadow = true;
   safetiesGroup.add(gsMesh);
 
-  // Subtle horizontal grip-feel ribs sculpted onto the rounded Memory Bump pad
   for (let i = 0; i < 4; i++) {
-    addCyl(safetiesGroup, 0.05, 0.05, 1.12, 8, -8.72 + i * 0.04, -1.78 - i * 0.15, 0, mDarkRecess, Math.PI / 2, 0, 0);
+    addCyl(safetiesGroup, 0.045, 0.045, 1.06, 8, -8.56 + i * 0.04, -1.72 - i * 0.14, 0, mDarkRecess, Math.PI / 2, 0, 0);
   }
 
-  // Ambidextrous Shielded Competition Thumb Safety (Left & Right)
+  // Wide Sculpted Competition Shielded Ambi Thumb Safety with Skeleton Cutouts & Serrated Paddle!
   [-1, 1].forEach((side) => {
-    addCyl(safetiesGroup, 0.40, 0.40, 0.26, 16, -7.25, 1.32, side * 1.26, mSafeties, Math.PI / 2, 0, 0);
-    // Swept competition shelf paddle
-    const padS = makeRoundedRectShape(2.22, 0.34, 0.12);
-    addExtrude(safetiesGroup, padS, 0.64, 0.04, mSafeties, -7.85, 1.46, side * 1.54, 0, 0, 0.08, false, 8);
-    // Curved slide shield guard
+    const pivotBase = new THREE.Shape();
+    pivotBase.moveTo(-8.55, 0.92);
+    pivotBase.quadraticCurveTo(-8.05, 0.28, -7.22, 0.36);
+    pivotBase.quadraticCurveTo(-6.62, 0.46, -6.58, 1.12);
+    pivotBase.lineTo(-6.75, 1.62);
+    pivotBase.lineTo(-8.55, 1.56);
+    pivotBase.closePath();
+    // Crisp skeleton lightening cutout punched through side plate (exact Dr. Black Thumb Safety photo!)
+    pivotBase.holes.push(makeRoundedRectPath(-7.42, 0.96, 0.62, 0.34, 0.10));
+    addExtrude(safetiesGroup, pivotBase, 0.24, 0.035, mSafeties, 0, 0, side * 1.24, 0, 0, 0, true, 12);
+
+    const wingPaddle = new THREE.Shape();
+    wingPaddle.moveTo(-8.46, 1.16);
+    wingPaddle.lineTo(-6.34, 1.22);
+    wingPaddle.lineTo(-6.20, 1.56);
+    wingPaddle.lineTo(-8.36, 1.62);
+    wingPaddle.closePath();
+    addExtrude(safetiesGroup, wingPaddle, 0.72, 0.04, mSafeties, 0, 0, side * 1.54, 0, 0, 0, true, 8);
+    // Longitudinal thumb-grip serration grooves along top shelf of paddle (exact Dr. Black photo!)
+    for (let g = 0; g < 4; g++) {
+      addBox(safetiesGroup, 1.98, 0.035, 0.055, -7.32, 1.62, side * (1.32 + g * 0.14), mDarkRecess);
+    }
+
     const shieldS = new THREE.Shape();
-    shieldS.moveTo(-8.45, 1.42);
-    shieldS.lineTo(-6.95, 1.42);
-    shieldS.quadraticCurveTo(-7.15, 2.15, -7.85, 2.12);
-    shieldS.quadraticCurveTo(-8.40, 2.08, -8.45, 1.42);
-    addExtrude(safetiesGroup, shieldS, 0.16, 0.03, mSafeties, 0, 0, side * 1.28, 0, 0, 0, false, 8);
+    shieldS.moveTo(-8.48, 1.48);
+    shieldS.lineTo(-6.22, 1.48);
+    shieldS.lineTo(-6.36, 2.02);
+    shieldS.quadraticCurveTo(-7.32, 2.18, -8.38, 2.02);
+    shieldS.closePath();
+    addExtrude(safetiesGroup, shieldS, 0.14, 0.025, mSafeties, 0, 0, side * 1.25, 0, 0, 0, false, 10);
   });
 
   // =========================================================================
-  // 11. FIBER OPTIC IRON SIGHTS
+  // 11. DR. BLACK BO-MAR ADJUSTABLE FIBER REAR SIGHT & 3-POST FRONT SIGHT
+  //     (Modeled directly from Bang Bang Dr. Black Rear Sight & Revanchist Keep Pace photos!)
   // =========================================================================
   const ironSightsGroup = registerPart('ironSights', [0, 6.4, 0]);
   const showRearIron = config.opticMode === 'iron' && config.slideRacker === 'none';
@@ -1074,210 +1958,375 @@ export function buildHiCapa3D(config) {
 
   if (showFrontIron) {
     const fsX = slideFrontX - 0.85;
-    // Sloped ramp front sight housing with exposed glowing fiber rod bridge
-    addBox(ironSightsGroup, 0.22, 0.52, 0.36, fsX - 0.38, slideBaseY + 2.58, 0, mDarkRecess);
-    addBox(ironSightsGroup, 0.22, 0.52, 0.36, fsX + 0.38, slideBaseY + 2.58, 0, mDarkRecess);
-    addBox(ironSightsGroup, 0.96, 0.16, 0.44, fsX, slideBaseY + 2.38, 0, mDarkRecess);
-    addCyl(ironSightsGroup, 0.10, 0.10, 0.86, 12, fsX, slideBaseY + 2.74, 0, mFiberGlow, 0, 0, Math.PI / 2);
+    // 3-post skeletonized competition fiber front sight (front, center & rear protective bridges!)
+    addBox(ironSightsGroup, 0.16, 0.48, 0.34, fsX - 0.42, slideTopY + 0.22, 0, mDarkRecess);
+    addBox(ironSightsGroup, 0.14, 0.44, 0.34, fsX,        slideTopY + 0.20, 0, mDarkRecess);
+    addBox(ironSightsGroup, 0.16, 0.48, 0.34, fsX + 0.42, slideTopY + 0.22, 0, mDarkRecess);
+    addBox(ironSightsGroup, 1.02, 0.14, 0.42, fsX, slideTopY + 0.04, 0, mDarkRecess);
+    addCyl(ironSightsGroup, 0.095, 0.095, 0.88, 12, fsX, slideTopY + 0.36, 0, mFiberGlow, 0, 0, Math.PI / 2);
   }
 
   if (showRearIron) {
-    const rsX = slideRearX + 1.02;
-    addBox(ironSightsGroup, 1.38, 0.38, 1.56, rsX, slideBaseY + 2.50, 0, mDarkRecess);
-    addBox(ironSightsGroup, 0.44, 0.62, 0.54, rsX - 0.36, slideBaseY + 2.74, -0.52, mDarkRecess);
-    addBox(ironSightsGroup, 0.44, 0.62, 0.54, rsX - 0.36, slideBaseY + 2.74, 0.52, mDarkRecess);
-    // Elevation micrometer screw on top
-    addCyl(ironSightsGroup, 0.15, 0.15, 0.14, 10, rsX + 0.25, slideBaseY + 2.72, 0, mSteelPin);
-    addCyl(ironSightsGroup, 0.08, 0.08, 0.48, 10, rsX - 0.36, slideBaseY + 2.78, -0.52, mFiberGlow, 0, 0, Math.PI / 2);
-    addCyl(ironSightsGroup, 0.08, 0.08, 0.48, 10, rsX - 0.36, slideBaseY + 2.78, 0.52, mFiberGlow, 0, 0, Math.PI / 2);
+    const rsX = slideRearX + 1.05;
+    // Authentic Bo-Mar sloped adjustable target rear sight profile (exact Dr. Black photo!)
+    const bomarProfile = new THREE.Shape();
+    bomarProfile.moveTo(-0.88, 0.0);
+    bomarProfile.lineTo(0.84, 0.0);
+    bomarProfile.lineTo(0.76, 0.24);
+    bomarProfile.lineTo(-0.36, 0.46);
+    bomarProfile.lineTo(-0.88, 0.46);
+    bomarProfile.closePath();
+    addExtrude(ironSightsGroup, bomarProfile, 1.48, 0.025, mDarkRecess, rsX, slideTopY + 0.04, 0, 0, 0, 0, true, 8);
+    // U-notch left & right rear blade ears
+    addBox(ironSightsGroup, 0.44, 0.56, 0.50, rsX - 0.62, slideTopY + 0.36, -0.49, mDarkRecess);
+    addBox(ironSightsGroup, 0.44, 0.56, 0.50, rsX - 0.62, slideTopY + 0.36,  0.49, mDarkRecess);
+    // Recessed top elevation click screw + circular right-side slotted windage dial!
+    addCyl(ironSightsGroup, 0.18, 0.18, 0.14, 12, rsX + 0.12, slideTopY + 0.36, 0, mSteelPin);
+    addCyl(ironSightsGroup, 0.17, 0.17, 0.12, 12, rsX - 0.52, slideTopY + 0.28, 0.76, mSteelPin, Math.PI / 2, 0, 0);
+    // Twin bright fiber optic rear rods flanking the U-notch
+    addCyl(ironSightsGroup, 0.075, 0.075, 0.48, 10, rsX - 0.62, slideTopY + 0.42, -0.49, mFiberGlow, 0, 0, Math.PI / 2);
+    addCyl(ironSightsGroup, 0.075, 0.075, 0.48, 10, rsX - 0.62, slideTopY + 0.42,  0.49, mFiberGlow, 0, 0, Math.PI / 2);
   }
 
   // =========================================================================
-  // 12. SKELETONIZED C-MORE 90° CNC MOUNT / SCULPTED SRO-RMR RED DOT
+  // 12. OPTIC MOUNTS & RED DOTS (Revanchist Limcat True-Truss Blast-Shield Mount,
+  //     Revanchist INF Twin-Sided Straddle Bridge V2 + HKK XH01, Slide RMR)
   // =========================================================================
   const opticGroup = registerPart('optic', [0, 7.6, -2.8]);
   if (config.opticMode === 'cmore_90') {
-    // Swept CNC Side Bridge Plate with REAL Triangular Lightening Cutouts!
+    // 12A. Modeled directly from Bang Bang photo: Revanchist Limcat Universal Optic Mount!
+    // TRUE through-punched equilateral triangle truss lattice cutouts + 5 hex mounting bolts + 45° blast shield!
     const bridge = new THREE.Shape();
-    bridge.moveTo(-2.1, 0.42);
-    bridge.lineTo(2.65, 0.42);
-    bridge.lineTo(2.95, 1.15);
-    bridge.lineTo(2.25, 4.48);
-    bridge.lineTo(-1.85, 4.48);
-    bridge.lineTo(-2.35, 1.25);
+    bridge.moveTo(-1.35, 0.46);
+    bridge.lineTo(3.22, 0.46);
+    bridge.lineTo(3.22, 1.18);
+    bridge.lineTo(1.75, 1.18);
+    bridge.quadraticCurveTo(1.42, 2.25, 1.82, 3.05);
+    bridge.quadraticCurveTo(2.45, 3.35, 3.25, 4.18);
+    bridge.quadraticCurveTo(3.46, 4.44, 3.12, 4.52);
+    bridge.quadraticCurveTo(2.48, 4.42, 1.98, 3.92);
+    bridge.lineTo(-2.15, 3.92);
+    bridge.lineTo(-2.15, 3.26);
+    bridge.quadraticCurveTo(-1.82, 2.15, -1.62, 1.18);
+    bridge.lineTo(-1.35, 0.46);
     bridge.closePath();
 
-    // Two realistic CNC triangular lightening pockets punched through the optic mount!
-    const tri1 = new THREE.Path();
-    tri1.moveTo(-1.35, 1.55);
-    tri1.lineTo(-0.05, 1.55);
-    tri1.lineTo(-0.85, 3.85);
-    tri1.closePath();
-    bridge.holes.push(tri1);
-
-    const tri2 = new THREE.Path();
-    tri2.moveTo(0.45, 1.55);
-    tri2.lineTo(1.85, 1.55);
-    tri2.lineTo(1.25, 3.85);
-    tri2.closePath();
-    bridge.holes.push(tri2);
-
-    addExtrude(opticGroup, bridge, 0.32, 0.04, mOpticMount, 0, 0, -1.42, 0, 0, 0, true, 8);
-
-    // 3 Stainless Countersunk Hex Mounting Bolts
-    for (let i = 0; i < 3; i++) {
-      const bx = -0.8 + i * 1.15;
-      addCyl(opticGroup, 0.19, 0.19, 0.42, 12, bx, 0.92, -1.46, mSteelPin, Math.PI / 2, 0, 0);
-      addCyl(opticGroup, 0.10, 0.10, 0.45, 6, bx, 0.92, -1.48, mDarkRecess, Math.PI / 2, 0, 0);
+    // TRUE through-punched Limcat equilateral triangular truss cutouts (exact Bang Bang mount photo!)
+    const triHoles = [
+      [[-1.30, 1.48], [-0.46, 1.48], [-0.88, 2.22]],
+      [[-0.24, 1.48], [ 0.60, 1.48], [ 0.18, 2.22]],
+      [[ 0.82, 1.48], [ 1.42, 1.48], [ 1.12, 2.18]],
+      [[-0.74, 2.40], [ 0.06, 2.40], [-0.34, 1.66]],
+      [[ 0.32, 2.40], [ 1.12, 2.40], [ 0.72, 1.66]],
+      [[-1.38, 2.52], [-0.54, 2.52], [-0.96, 3.26]],
+      [[-0.32, 2.52], [ 0.52, 2.52], [ 0.10, 3.26]],
+      [[ 0.74, 2.52], [ 1.46, 2.52], [ 1.10, 3.26]],
+    ];
+    for (const pts of triHoles) {
+      bridge.holes.push(makePolyHole(pts));
     }
 
-    // Horizontal top optic shelf & angled blast shield
-    const shelfShape = makeRoundedRectShape(5.2, 2.25, 0.24);
-    const shelfGeo = new THREE.ExtrudeGeometry(shelfShape, { depth: 0.30, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 1 });
+    addExtrude(opticGroup, bridge, 0.32, 0.035, mOpticMount, 0, 0, -1.32, 0, 0, 0, true, 16);
+
+    // 5-Hole Flush Countersunk Hex Mounting Screws along lower rail foot (exact Bang Bang photo!)
+    const footScrews = [2.74, 2.02, 1.30, 0.58, -0.14];
+    for (const fx of footScrews) {
+      addCyl(opticGroup, 0.21, 0.21, 0.40, 14, fx, 0.82, -1.36, mDarkRecess, Math.PI / 2, 0, 0);
+      addCyl(opticGroup, 0.16, 0.16, 0.43, 12, fx, 0.82, -1.37, mSteelPin, Math.PI / 2, 0, 0);
+      addCyl(opticGroup, 0.08, 0.08, 0.46, 6,  fx, 0.82, -1.38, mDarkRecess, Math.PI / 2, 0, 0);
+    }
+
+    const shelfShape = makeRoundedRectShape(4.25, 2.18, 0.18);
+    const shelfGeo = new THREE.ExtrudeGeometry(shelfShape, {
+      depth: 0.26, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 1,
+    });
     shelfGeo.rotateX(Math.PI / 2);
     const shelfMesh = new THREE.Mesh(shelfGeo, mOpticMount);
-    shelfMesh.position.set(0.35, 4.62, -0.58);
+    shelfMesh.position.set(-0.08, 3.96, -0.30);
     shelfMesh.castShadow = true;
     opticGroup.add(shelfMesh);
-    // Forward blast shield deflector
-    addBox(opticGroup, 0.22, 0.95, 1.92, 2.82, 4.92, -0.45, mOpticMount, 0, 0, 0.18);
 
-    // Sculpted C-More 90° Sideways Railway Red Dot Body
-    const cmBody = makeRoundedRectShape(6.25, 0.84, 0.24);
-    addExtrude(opticGroup, cmBody, 1.32, 0.05, mRedDotBody, -0.45, 5.06, -0.85, 0, 0, 0, true, 10);
-    // Tapered rear electronics battery pod
-    addCyl(opticGroup, 0.46, 0.46, 1.35, 16, -3.15, 5.08, -0.85, mRedDotBody, Math.PI / 2, 0, 0);
-    // Knurled side brightness rheostat dial (-Z)
-    addCyl(opticGroup, 0.44, 0.44, 0.56, 18, -2.05, 5.08, -1.68, mRedDotBody, Math.PI / 2, 0, 0);
-    addCyl(opticGroup, 0.30, 0.30, 0.62, 12, -2.05, 5.08, -1.72, mOpticMount, Math.PI / 2, 0, 0);
+    // 45° swept forward blast-shield deflector wall
+    const shieldWall = new THREE.Shape();
+    shieldWall.moveTo(1.75, 3.80);
+    shieldWall.quadraticCurveTo(2.48, 3.86, 3.16, 4.44);
+    shieldWall.lineTo(3.32, 4.30);
+    shieldWall.quadraticCurveTo(2.58, 3.66, 1.82, 3.62);
+    shieldWall.closePath();
+    addExtrude(opticGroup, shieldWall, 1.98, 0.025, mOpticMount, 0, 0, -0.18, 0, 0, 0, true, 12);
 
-    // Iconic Circular C-More Lens Hood Shroud centered directly above bore!
-    const hoodGeo = new THREE.TorusGeometry(1.18, 0.19, 14, 28);
-    hoodGeo.rotateY(Math.PI / 2);
-    const hoodMesh = new THREE.Mesh(hoodGeo, mRedDotBody);
-    hoodMesh.position.set(1.52, 5.58, 0);
-    hoodMesh.castShadow = true;
-    opticGroup.add(hoodMesh);
-    // Outer protective bevel ring
-    const rimGeo = new THREE.CylinderGeometry(1.36, 1.36, 0.56, 24, 1, true);
-    rimGeo.rotateZ(Math.PI / 2);
-    const rimMesh = new THREE.Mesh(rimGeo, mRedDotBody);
-    rimMesh.position.set(1.52, 5.58, 0);
-    opticGroup.add(rimMesh);
-    // AR-coated objective lens + crisp 6MOA red dot
-    addCyl(opticGroup, 1.08, 1.08, 0.06, 22, 1.52, 5.58, 0, mLensGlass, 0, 0, Math.PI / 2);
-    addCyl(opticGroup, 0.085, 0.085, 0.09, 12, 1.52, 5.58, 0, mRedDotGlow, 0, 0, Math.PI / 2);
+    // 12B. Sculpted C-MORE RTS2 Upright Competition Reflex Red Dot Sight
+    const rtsX = -0.12;
+    const rtsBaseY = 3.96;
+
+    const rtsBase = new THREE.Shape();
+    rtsBase.moveTo(-2.12, 0.0);
+    rtsBase.lineTo(1.88, 0.0);
+    rtsBase.lineTo(1.94, 0.56);
+    rtsBase.lineTo(1.78, 0.72);
+    rtsBase.lineTo(-2.06, 0.72);
+    rtsBase.lineTo(-2.12, 0.56);
+    rtsBase.closePath();
+    addExtrude(opticGroup, rtsBase, 1.92, 0.035, mRedDotBody, rtsX, rtsBaseY, 0, 0, 0, 0, true, 10);
+
+    addCyl(opticGroup, 0.14, 0.14, 0.08, 12, rtsX + 0.85, rtsBaseY + 0.36, -0.99, mDarkRecess, Math.PI / 2, 0, 0);
+    addCyl(opticGroup, 0.14, 0.14, 0.08, 12, rtsX - 0.18, rtsBaseY + 0.36, -0.99, mDarkRecess, Math.PI / 2, 0, 0);
+    addBox(opticGroup, 0.12, 0.04, 0.03, rtsX + 0.85, rtsBaseY + 0.36, -1.03, mSteelPin, 0, 0, 0.45);
+    addBox(opticGroup, 0.12, 0.04, 0.03, rtsX - 0.18, rtsBaseY + 0.36, -1.03, mSteelPin, 0, 0, -0.45);
+
+    const rtsArch = new THREE.Shape();
+    rtsArch.moveTo(-0.98, 0);
+    rtsArch.lineTo(-0.98, 1.05);
+    rtsArch.quadraticCurveTo(-0.98, 1.72, 0, 1.72);
+    rtsArch.quadraticCurveTo(0.98, 1.72, 0.98, 1.05);
+    rtsArch.lineTo(0.98, 0);
+    rtsArch.lineTo(0.74, 0);
+    rtsArch.lineTo(0.74, 1.00);
+    rtsArch.quadraticCurveTo(0.74, 1.46, 0, 1.46);
+    rtsArch.quadraticCurveTo(-0.74, 1.46, -0.74, 1.00);
+    rtsArch.lineTo(-0.74, 0);
+    rtsArch.closePath();
+    addExtrude(opticGroup, rtsArch, 0.86, 0.04, mRedDotBody, rtsX + 1.24, rtsBaseY + 0.66, 0, 0, Math.PI / 2, 0, true, 16);
+
+    const cheekSlope = new THREE.Shape();
+    cheekSlope.moveTo(0.84, 0.68);
+    cheekSlope.lineTo(1.25, 0.68);
+    cheekSlope.lineTo(1.18, 2.24);
+    cheekSlope.quadraticCurveTo(0.78, 2.18, 0.42, 1.56);
+    cheekSlope.quadraticCurveTo(0.10, 1.04, -0.35, 0.68);
+    cheekSlope.closePath();
+    [-1, 1].forEach((side) => {
+      addExtrude(opticGroup, cheekSlope, 0.22, 0.03, mRedDotBody, rtsX, rtsBaseY, side * 0.86, 0, 0, 0, true, 12);
+    });
+
+    addBox(opticGroup, 0.05, 1.38, 1.44, rtsX + 1.24, rtsBaseY + 1.44, 0, mLensGlass);
+    addCyl(opticGroup, 0.075, 0.075, 0.09, 12, rtsX + 1.24, rtsBaseY + 1.44, 0, mRedDotGlow, 0, 0, Math.PI / 2);
+    addCyl(opticGroup, 0.14, 0.14, 0.14, 10, rtsX - 1.18, rtsBaseY + 0.74, 0, mBrassInner);
+    addCyl(opticGroup, 0.12, 0.12, 0.12, 10, rtsX - 1.65, rtsBaseY + 0.42, 0.96, mSteelPin, Math.PI / 2, 0, 0);
+  } else if (config.opticMode === 'inf_bridge') {
+    // 12C. Modeled directly from Bang Bang photos: Revanchist INF Twin-Sided Straddle Bridge Mount V2 + HKK XH01 Red Dot!
+    const legShape = new THREE.Shape();
+    legShape.moveTo(-1.10, 0.50);
+    legShape.lineTo(2.90, 0.50);
+    legShape.lineTo(2.90, 1.22);
+    legShape.lineTo(1.85, 3.88);
+    legShape.lineTo(-2.10, 3.88);
+    legShape.lineTo(-1.80, 3.25);
+    legShape.lineTo(-1.10, 1.22);
+    legShape.closePath();
+
+    [-1, 1].forEach((side) => {
+      addExtrude(opticGroup, legShape, 0.26, 0.03, mOpticMount, 0, 0, side * 1.32, 0, 0, 0, true, 12);
+      // 3 crisp parallel diagonal CNC flute grooves milled into BOTH left & right bridge legs (exact INF V2 photo!)
+      for (let g = 0; g < 3; g++) {
+        addBox(opticGroup, 0.12, 2.38, 0.06, -0.35 + g * 0.72, 2.38, side * 1.47, mDarkRecess, 0, 0, -0.38);
+      }
+      // 3 countersunk mounting screws on each frame flank
+      for (let s = 0; s < 3; s++) {
+        const sx = -0.35 + s * 1.30;
+        addCyl(opticGroup, 0.19, 0.19, 0.34, 12, sx, 0.86, side * 1.36, mDarkRecess, Math.PI / 2, 0, 0);
+        addCyl(opticGroup, 0.13, 0.13, 0.37, 10, sx, 0.86, side * 1.37, mSteelPin, Math.PI / 2, 0, 0);
+      }
+    });
+
+    // Sleek flat twin-straddle top bridge deck over slide
+    const deckShape = makeRoundedRectShape(4.40, 2.76, 0.16);
+    const deckGeo = new THREE.ExtrudeGeometry(deckShape, {
+      depth: 0.24, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 1,
+    });
+    deckGeo.rotateX(Math.PI / 2);
+    const deckMesh = new THREE.Mesh(deckGeo, mOpticMount);
+    deckMesh.position.set(-0.08, 3.98, 0);
+    deckMesh.castShadow = true;
+    opticGroup.add(deckMesh);
+
+    // HKK XH01 Micro Reflex Red Dot Sight (exact Bang Bang HKK XH01 photo: tall arch, green AR glass, side +/- buttons!)
+    const xhX = -0.10;
+    const xhY = 3.98;
+    const xhBase = makeRoundedRectShape(3.65, 0.62, 0.14);
+    addExtrude(opticGroup, xhBase, 1.98, 0.04, mRedDotBody, xhX, xhY + 0.32, 0, 0, 0, 0, true, 10);
+
+    // Tall wide rounded-arch XH01 lens shroud
+    const xhArch = new THREE.Shape();
+    xhArch.moveTo(-1.02, 0);
+    xhArch.lineTo(-1.02, 1.24);
+    xhArch.quadraticCurveTo(-1.02, 1.90, 0, 1.90);
+    xhArch.quadraticCurveTo(1.02, 1.90, 1.02, 1.24);
+    xhArch.lineTo(1.02, 0);
+    xhArch.lineTo(0.78, 0);
+    xhArch.lineTo(0.78, 1.18);
+    xhArch.quadraticCurveTo(0.78, 1.64, 0, 1.64);
+    xhArch.quadraticCurveTo(-0.78, 1.64, -0.78, 1.18);
+    xhArch.lineTo(-0.78, 0);
+    xhArch.closePath();
+    addExtrude(opticGroup, xhArch, 0.96, 0.045, mRedDotBody, xhX + 1.16, xhY + 0.42, 0, 0, Math.PI / 2, 0, true, 16);
+
+    // Green AR-coated reflex objective lens + glowing red dot!
+    addBox(opticGroup, 0.06, 1.48, 1.52, xhX + 1.18, xhY + 1.26, 0, mGreenLens);
+    addCyl(opticGroup, 0.075, 0.075, 0.09, 12, xhX + 1.18, xhY + 1.26, 0, mRedDotGlow, 0, 0, Math.PI / 2);
+
+    // Beveled left-side +/- brightness tactile buttons & top elevation turret dial
+    addBox(opticGroup, 0.48, 0.30, 0.14, xhX + 0.15, xhY + 0.32, -1.03, mDarkRecess);
+    addBox(opticGroup, 0.48, 0.30, 0.14, xhX - 0.46, xhY + 0.32, -1.03, mDarkRecess);
+    addCyl(opticGroup, 0.22, 0.22, 0.12, 14, xhX - 0.72, xhY + 0.65, 0, mDarkRecess);
+    addBox(opticGroup, 0.28, 0.04, 0.05, xhX - 0.72, xhY + 0.72, 0, mSteelPin);
   } else if (config.opticMode === 'rmr_slide') {
     const rmrX = slideRearX + 2.38;
-    const rmrY = slideBaseY + 2.40;
-    // Precision CNC adapter plate
-    const plate = makeRoundedRectShape(3.85, 2.15, 0.18);
-    const plateGeo = new THREE.ExtrudeGeometry(plate, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 1 });
+    const rmrY = slideTopY + 0.02;
+    const plate = makeRoundedRectShape(3.75, 2.08, 0.16);
+    const plateGeo = new THREE.ExtrudeGeometry(plate, { depth: 0.20, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 1 });
     plateGeo.rotateX(Math.PI / 2);
     const plateMesh = new THREE.Mesh(plateGeo, mOpticMount);
-    plateMesh.position.set(rmrX, rmrY + 0.22, 0);
+    plateMesh.position.set(rmrX, rmrY + 0.20, 0);
     opticGroup.add(plateMesh);
 
-    // Sleek SRO / Alpha Core Low-Profile Base Housing
-    const baseS = makeRoundedRectShape(3.45, 0.56, 0.14);
-    addExtrude(opticGroup, baseS, 1.98, 0.04, mRedDotBody, rmrX, rmrY + 0.48, 0, 0, 0, 0, true, 10);
+    const baseS = makeRoundedRectShape(3.40, 0.54, 0.14);
+    addExtrude(opticGroup, baseS, 1.92, 0.035, mRedDotBody, rmrX, rmrY + 0.45, 0, 0, 0, 0, true, 10);
 
-    // Sculpted Curved Optic Lens Hood Arch (True curved window arch instead of 3 boxes!)
     const arch = new THREE.Shape();
-    arch.moveTo(-1.02, 0);
-    arch.lineTo(-1.02, 1.25);
-    arch.quadraticCurveTo(-1.02, 1.88, 0, 1.88);
-    arch.quadraticCurveTo(1.02, 1.88, 1.02, 1.25);
-    arch.lineTo(1.02, 0);
-    arch.lineTo(0.76, 0);
-    arch.lineTo(0.76, 1.18);
-    arch.quadraticCurveTo(0.76, 1.60, 0, 1.60);
-    arch.quadraticCurveTo(-0.76, 1.60, -0.76, 1.18);
-    arch.lineTo(-0.76, 0);
+    arch.moveTo(-0.98, 0);
+    arch.lineTo(-0.98, 1.20);
+    arch.quadraticCurveTo(-0.98, 1.80, 0, 1.80);
+    arch.quadraticCurveTo(0.98, 1.80, 0.98, 1.20);
+    arch.lineTo(0.98, 0);
+    arch.lineTo(0.74, 0);
+    arch.lineTo(0.74, 1.14);
+    arch.quadraticCurveTo(0.74, 1.54, 0, 1.54);
+    arch.quadraticCurveTo(-0.74, 1.54, -0.74, 1.14);
+    arch.lineTo(-0.74, 0);
     arch.closePath();
 
-    addExtrude(opticGroup, arch, 0.54, 0.04, mRedDotBody, rmrX + 0.88, rmrY + 0.52, 0, 0, Math.PI / 2, 0, true, 14);
-    // AR tinted glass + 2MOA glowing red dot
-    addBox(opticGroup, 0.06, 1.38, 1.48, rmrX + 0.88, rmrY + 1.34, 0, mLensGlass);
-    addCyl(opticGroup, 0.065, 0.065, 0.09, 10, rmrX + 0.88, rmrY + 1.34, 0, mRedDotGlow, 0, 0, Math.PI / 2);
-    // Top windage/elevation brass adjustment dials
-    addCyl(opticGroup, 0.15, 0.15, 0.16, 10, rmrX - 0.55, rmrY + 0.78, 0, mBrassInner);
-    addCyl(opticGroup, 0.12, 0.12, 0.16, 10, rmrX - 1.15, rmrY + 0.78, 0, mSteelPin);
+    addExtrude(opticGroup, arch, 0.58, 0.035, mRedDotBody, rmrX + 0.88, rmrY + 0.48, 0, 0, Math.PI / 2, 0, true, 14);
+    addBox(opticGroup, 0.05, 1.34, 1.44, rmrX + 0.88, rmrY + 1.28, 0, mGreenLens);
+    addCyl(opticGroup, 0.065, 0.065, 0.09, 10, rmrX + 0.88, rmrY + 1.28, 0, mRedDotGlow, 0, 0, Math.PI / 2);
+    addCyl(opticGroup, 0.14, 0.14, 0.14, 10, rmrX - 0.55, rmrY + 0.74, 0, mBrassInner);
+    addCyl(opticGroup, 0.12, 0.12, 0.14, 10, rmrX - 1.15, rmrY + 0.74, 0, mSteelPin);
   }
 
   // =========================================================================
-  // 13. CNC SLIDE RACKER / COCKING HANDLE (rides on reciprocating slide!)
+  // 13. SCULPTED Z-STEPPED CNC SLIDE RACKER (Revanchist Left V2 / Tall Boy)
+  //     (Modeled directly from Bang Bang Revanchist Cocking Handle Left V2 photo!)
   // =========================================================================
   const rackerGroup = registerPart('slideRacker', [-2.2, 5.2, -3.4]);
   if (config.slideRacker !== 'none') {
-    const rx = slideRearX + 1.02;
-    const ry = slideBaseY + 2.40;
-    addBox(rackerGroup, 0.88, 0.34, 1.56, rx, ry + 0.12, 0, mRacker);
+    const rx = slideRearX + 2.82;
+    const ry = slideTopY;
+    // Dovetail base block + countersunk top mounting screw
+    addBox(rackerGroup, 1.06, 0.30, 1.46, rx, ry + 0.08, 0, mRacker);
+    addCyl(rackerGroup, 0.16, 0.16, 0.12, 12, rx + 0.10, ry + 0.22, 0, mSteelPin);
+
     if (config.slideRacker === 'tall_boy') {
-      addBox(rackerGroup, 0.52, 0.38, 1.65, rx, ry + 0.28, -1.25, mRacker, -0.32, 0, 0);
-      addCyl(rackerGroup, 0.26, 0.22, 1.52, 14, rx, ry + 0.78, -2.05, mRacker, 0.35, 0, 0);
-      addCyl(rackerGroup, 0.30, 0.30, 0.22, 14, rx, ry + 1.35, -2.30, mSlideAccent, 0.35, 0, 0);
+      addBox(rackerGroup, 0.56, 0.36, 1.52, rx, ry + 0.24, -1.16, mRacker, -0.32, 0, 0);
+      addCyl(rackerGroup, 0.24, 0.20, 1.42, 14, rx, ry + 0.74, -1.90, mRacker, 0.34, 0, 0);
+      addCyl(rackerGroup, 0.28, 0.28, 0.20, 14, rx, ry + 1.28, -2.14, mSlideAccent, 0.34, 0, 0);
     } else {
-      const zigS = makeRoundedRectShape(0.68, 0.42, 0.10);
-      addExtrude(rackerGroup, zigS, 1.55, 0.03, mRacker, rx, ry + 0.22, -1.25, 0, 0, 0, false, 8);
-      addCyl(rackerGroup, 0.26, 0.26, 0.82, 14, rx - 0.12, ry + 0.36, -2.02, mRacker, 0, 0, Math.PI / 2);
+      // Exact Revanchist Left V2 Z-Stepped CNC Cocking Handle silhouette!
+      // Horizontal step-out arm -> short Z-drop elbow -> angled upward finger bar -> flared end stop nub!
+      addBox(rackerGroup, 0.50, 0.28, 0.88, rx - 0.18, ry + 0.12, -1.04, mRacker);
+      addBox(rackerGroup, 0.44, 0.62, 0.32, rx - 0.18, ry + 0.44, -1.36, mRacker, -0.18, 0, 0);
+      addBox(rackerGroup, 0.44, 0.28, 1.38, rx - 0.18, ry + 0.74, -1.98, mRacker, -0.22, 0, 0);
+      // Flared end finger-stop nub at outer tip
+      addBox(rackerGroup, 0.56, 0.42, 0.28, rx - 0.18, ry + 0.86, -2.62, mRacker, -0.22, 0, 0);
     }
   }
 
   // =========================================================================
-  // 14. ERGONOMIC THUMB REST / GAS PEDAL (Left Frame -Z)
+  // 14. PRECISION CNC THUMB REST / GAS PEDAL
+  //     (Revanchist TS Beveled Wing, KEKETAC Perforated Grid Pear, INF Checkered Wedge)
   // =========================================================================
   const thumbRestGroup = registerPart('thumbRest', [1.2, 0.2, -4.4]);
   if (config.thumbRest !== 'none') {
-    const brk = makeRoundedRectShape(2.45, 0.66, 0.14);
-    addExtrude(thumbRestGroup, brk, 0.26, 0.03, mThumbRest, 3.05, 0.88, -1.32, 0, 0, 0, false, 8);
-    // Mounting screws
-    addCyl(thumbRestGroup, 0.13, 0.13, 0.34, 10, 2.35, 0.88, -1.36, mSteelPin, Math.PI / 2, 0, 0);
-    addCyl(thumbRestGroup, 0.13, 0.13, 0.34, 10, 3.75, 0.88, -1.36, mSteelPin, Math.PI / 2, 0, 0);
+    const isFrameOptic = config.opticMode === 'cmore_90' || config.opticMode === 'inf_bridge';
+    const trX = isFrameOptic ? -0.42 : 2.85;
+    const trY = isFrameOptic ? 1.88 : 0.92;
+    const trBaseZ = isFrameOptic ? -1.52 : -1.26;
 
-    if (config.thumbRest === 'keke_pear') {
-      const pear = makeRoundedRectShape(2.35, 1.48, 0.55);
-      const pearGeo = new THREE.ExtrudeGeometry(pear, { depth: 0.28, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 2, curveSegments: 10 });
-      pearGeo.rotateX(Math.PI / 2);
-      const pearMesh = new THREE.Mesh(pearGeo, mThumbRest);
-      pearMesh.position.set(3.25, 1.12, -2.05);
-      pearMesh.rotation.set(-0.28, 0.18, 0);
-      thumbRestGroup.add(pearMesh);
-    } else {
-      const pad = makeRoundedRectShape(2.58, 1.45, 0.24);
-      const padGeo = new THREE.ExtrudeGeometry(pad, { depth: 0.26, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 1, curveSegments: 8 });
-      padGeo.rotateX(Math.PI / 2);
-      const padMesh = new THREE.Mesh(padGeo, mThumbRest);
-      padMesh.position.set(3.15, 1.08, -2.02);
-      padMesh.rotation.set(-0.34, 0.12, 0);
-      thumbRestGroup.add(padMesh);
-      for (let i = 0; i < 6; i++) {
-        addBox(thumbRestGroup, 0.11, 0.09, 1.22, 2.15 + i * 0.40, 1.14, -2.02, mDarkRecess, -0.34, 0.12, 0);
+    if (config.thumbRest === 'rev_ts_pedal') {
+      // Modeled directly from Bang Bang photo: Revanchist TS Style Thumbrest!
+      // 3-hole mounting foot + angled support gusset + V-cradled beveled wing!
+      const tsFoot = makeRoundedRectShape(2.15, 0.56, 0.14);
+      addExtrude(thumbRestGroup, tsFoot, 0.24, 0.03, mThumbRest, trX, trY - 0.35, trBaseZ, 0, 0, 0, true, 8);
+      for (let i = -1; i <= 1; i++) {
+        addCyl(thumbRestGroup, 0.12, 0.12, 0.30, 10, trX + i * 0.62, trY - 0.35, trBaseZ - 0.02, mSteelPin, Math.PI / 2, 0, 0);
       }
+      // Angled front-raked beveled wing shelf (V-cradle catching thumb cleanly)
+      const tsWing = makeRoundedRectShape(1.55, 1.92, 0.20);
+      addExtrude(thumbRestGroup, tsWing, 0.28, 0.04, mThumbRest, trX + 0.18, trY + 0.26, trBaseZ - 0.52, -0.58, 0.18, 0.42, true, 10);
+      // Rear vertical thumb-stop backing flange (exact TS Style photo!)
+      const tsStop = makeRoundedRectShape(1.22, 1.32, 0.18);
+      addExtrude(thumbRestGroup, tsStop, 0.22, 0.03, mThumbRest, trX - 0.65, trY + 0.18, trBaseZ - 0.42, -0.22, -0.42, 0.22, true, 8);
+    } else if (config.thumbRest === 'keke_pear') {
+      // Modeled directly from Bang Bang photo: KEKETAC CNC 6061-T6 Multi-Position Perforated Plate + Checkered Block!
+      const plate = new THREE.Shape();
+      plate.moveTo(-1.15, -0.58);
+      plate.lineTo(0.25, -0.58);
+      plate.lineTo(1.45, 0.46);
+      plate.lineTo(1.18, 0.86);
+      plate.lineTo(-0.85, 0.64);
+      plate.closePath();
+      addExtrude(thumbRestGroup, plate, 0.20, 0.03, mThumbRest, trX, trY, trBaseZ - 0.06, 0, 0, 0, true, 8);
+      // Perforated adjustment hole grid across the CNC plate (exact KEKETAC photo!)
+      for (let r = 0; r < 2; r++) {
+        for (let c = 0; c < 4; c++) {
+          addCyl(thumbRestGroup, 0.08, 0.08, 0.26, 8, trX - 0.42 + c * 0.42, trY + 0.04 + r * 0.34, trBaseZ - 0.08, mDarkRecess, Math.PI / 2, 0, 0);
+        }
+      }
+      // Raised rectangular 25-LPI diamond checkered thumb block bolted to plate
+      const block = makeRoundedRectShape(1.56, 0.88, 0.12);
+      const blockGeo = new THREE.ExtrudeGeometry(block, { depth: 0.76, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 2, curveSegments: 8 });
+      blockGeo.rotateX(Math.PI / 2);
+      const blockMesh = new THREE.Mesh(blockGeo, mThumbRestPad);
+      blockMesh.position.set(trX + 0.36, trY + 0.28, trBaseZ - 0.56);
+      blockMesh.rotation.set(-0.28, 0.12, 0.22);
+      thumbRestGroup.add(blockMesh);
+    } else {
+      // Sculpted Trapezoidal Wedge Limcat/INF CNC Gas Pedal with 25-LPI Checkered Pad
+      const wedge = new THREE.Shape();
+      wedge.moveTo(-1.18, -0.42);
+      wedge.lineTo(1.22, -0.42);
+      wedge.lineTo(0.86, 0.56);
+      wedge.lineTo(-0.88, 0.36);
+      wedge.closePath();
+
+      addExtrude(thumbRestGroup, wedge, 0.42, 0.045, mThumbRest, trX, trY, trBaseZ - 0.22, -0.34, 0.06, 0, true, 8);
+
+      const padWedge = new THREE.Shape();
+      padWedge.moveTo(-1.02, -0.30);
+      padWedge.lineTo(1.06, -0.30);
+      padWedge.lineTo(0.74, 0.42);
+      padWedge.lineTo(-0.76, 0.26);
+      padWedge.closePath();
+      addExtrude(thumbRestGroup, padWedge, 0.12, 0.02, mThumbRestPad, trX, trY + 0.04, trBaseZ - 0.42, -0.34, 0.06, 0, false, 8);
+
+      addCyl(thumbRestGroup, 0.12, 0.12, 0.28, 10, trX - 0.58, trY - 0.52, trBaseZ + 0.02, mSteelPin, Math.PI / 2, 0, 0);
+      addCyl(thumbRestGroup, 0.12, 0.12, 0.28, 10, trX + 0.58, trY - 0.52, trBaseZ + 0.02, mSteelPin, Math.PI / 2, 0, 0);
     }
   }
 
   root.position.set(0.2, 1.8, 0);
 
   const materialSlots = {
-    slide:       { mat: mSlideMain,   surface: null },
-    slideAccent: { mat: mSlideAccent, surface: null },
-    frame:       { mat: mFrameMain,   surface: null },
-    frameAccent: { mat: mFrameAccent, surface: null },
-    grip:        { mat: mGripMain,    surface: gripSurfaceOverride },
-    gripSmooth:  { mat: mGripSmooth,  surface: config.gripStyle === 'stippled_treebark' || config.gripStyle === 'polymer_classic' ? null : 'brushed' },
-    gripInsert:  { mat: mGripInsert,  surface: 'sandpaper' },
-    outerBarrel: { mat: mBarrel,      surface: null },
-    compensator: { mat: mComp,        surface: null },
-    magwell:     { mat: mMagwell,     surface: null },
-    trigger:     { mat: mTrigger,     surface: null },
-    hammer:      { mat: mHammer,      surface: null },
-    safeties:    { mat: mSafeties,    surface: null },
-    opticMount:  { mat: mOpticMount,  surface: null },
-    redDot:      { mat: mRedDotBody,  surface: null },
-    slideRacker: { mat: mRacker,      surface: null },
-    thumbRest:   { mat: mThumbRest,   surface: null },
-    magBasePad:  { mat: mMagPad,      surface: null },
+    slide:           { mat: mSlideMain,    surface: null },
+    slideAccent:     { mat: mSlideAccent,  surface: null },
+    frame:           { mat: mFrameMain,    surface: null },
+    frameAccent:     { mat: mFrameAccent,  surface: null },
+    grip:            { mat: mGripMain,     surface: gripSurfaceOverride },
+    gripSmooth:      { mat: mGripSmooth,   surface: config.gripStyle === 'stippled_treebark' || config.gripStyle === 'polymer_classic' ? null : 'brushed' },
+    gripMsh:         { mat: mGripMsh,      surface: 'msh_checkering' },
+    gripInsert:      { mat: mGripInsert,   surface: 'sandpaper' },
+    outerBarrel:     { mat: mBarrel,       surface: null },
+    compensator:     { mat: mComp,         surface: null },
+    magwell:         { mat: mMagwell,      surface: null },
+    trigger:         { mat: mTrigger,      surface: null },
+    hammer:          { mat: mHammer,       surface: null },
+    safeties:        { mat: mSafeties,     surface: null },
+    opticMount:      { mat: mOpticMount,   surface: null },
+    opticLattice:    { mat: mOpticLattice, surface: 'optic_lattice' },
+    redDot:          { mat: mRedDotBody,   surface: null },
+    slideRacker:     { mat: mRacker,       surface: null },
+    thumbRest:       { mat: mThumbRest,    surface: null },
+    thumbRestPad:    { mat: mThumbRestPad, surface: 'msh_checkering' },
+    magBasePad:      { mat: mMagPad,       surface: null },
   };
 
   return {

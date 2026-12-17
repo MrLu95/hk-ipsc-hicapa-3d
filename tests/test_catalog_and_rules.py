@@ -21,9 +21,56 @@ class TestJkArmyIpscCatalog(unittest.TestCase):
         cls.parts = cls.data["parts"]
 
     def test_part_count_within_curated_target(self):
-        self.assertGreaterEqual(len(self.parts), 90, "Expected at least 90 curated parts")
-        self.assertLessEqual(len(self.parts), 130, "Expected curated list under 130 parts")
+        self.assertGreaterEqual(len(self.parts), 300, "Expected at least 300 curated parts across JK Army + Bang Bang")
+        self.assertLessEqual(len(self.parts), 450, "Expected curated list under 450 parts")
         self.assertEqual(len(self.parts), self.data["totalParts"])
+
+    def test_bangbang_exterior_parts_coverage(self):
+        bb_parts = [p for p in self.parts if p.get("store") == "Bang Bang"]
+        self.assertGreaterEqual(len(bb_parts), 120, "Expected at least 120 Bang Bang exterior Hi-Capa parts")
+        bb_cats = {p["category"] for p in bb_parts}
+        for req_cat in (
+            "slides", "frames", "grips", "outer_barrels", "compensators",
+            "magwells", "triggers", "hammers_safeties", "sights", "optics_mounts",
+            "controls", "magazines",
+        ):
+            self.assertIn(req_cat, bb_cats, f"Expected Bang Bang items in {req_cat}")
+        for p in bb_parts:
+            self.assertTrue(p.get("imageUrl", "").startswith("https://www.bangbang.com.hk/"), f"Missing Bang Bang photo: {p['name']}")
+            self.assertTrue(p["url"].startswith("https://www.bangbang.com.hk/"), f"Bad Bang Bang URL: {p['url']}")
+
+    def test_focus_brands_coverage(self):
+        gsb_parts = [p for p in self.parts if p["brand"] == "Gunsmith Bros"]
+        mg_parts = [p for p in self.parts if p["brand"] == "Mechanics Guy"]
+        self.assertGreaterEqual(len(gsb_parts), 90, "Expected comprehensive Gunsmith Bros Hi-Capa/2011 coverage")
+        self.assertGreaterEqual(len(mg_parts), 8, "Expected all Mechanics Guy Hi-Capa/2011 parts")
+        # Both in-stock and out-of-stock parts should be present for 3D design preview
+        self.assertTrue(any(not p["inStock"] for p in gsb_parts), "Expected OOS Gunsmith Bros parts to be included")
+        self.assertTrue(any(not p["inStock"] for p in mg_parts), "Expected OOS Mechanics Guy parts to be included")
+        # Gunsmith Bros should span major part categories
+        gsb_cats = {p["category"] for p in gsb_parts}
+        for req_cat in ("slides", "frames", "grips", "outer_barrels", "magwells", "triggers", "hammers_safeties", "internals"):
+            self.assertIn(req_cat, gsb_cats, f"Expected Gunsmith Bros items in {req_cat}")
+
+    def test_no_misclassified_slides_or_pure_1911(self):
+        for p in self.parts:
+            low = p["name"].lower()
+            if p["category"] == "internals":
+                self.assertNotIn("slide", low, f"Slide misclassified into internals: {p['name']}")
+                self.assertNotIn("tactical kit set", low, f"Slide kit misclassified into internals: {p['name']}")
+            if p["category"] == "controls":
+                self.assertNotIn("tracker", low, f"Sight tracker slide misclassified into controls: {p['name']}")
+            if p["category"] == "magwells":
+                self.assertFalse(
+                    "style grip" in low or "type grip" in low,
+                    f"Grip misclassified into magwells: {p['name']}",
+                )
+            if "1911" in low:
+                self.assertTrue(
+                    any(k in low for k in ("hi-capa", "hicapa", "hi capa", "2011")),
+                    f"Pure single-stack 1911 part should be excluded: {p['name']}",
+                )
+            self.assertLess(p["priceUsd"], 5000, f"Placeholder price found: {p['name']} (${p['priceUsd']})")
 
     def test_all_categories_populated(self):
         expected_cats = {c["key"] for c in self.data["categories"]}
@@ -42,9 +89,16 @@ class TestJkArmyIpscCatalog(unittest.TestCase):
             seen_ids.add(p["id"])
             seen_urls.add(p["url"])
 
-            self.assertTrue(p["url"].startswith("https://shop.jkarmy.com/"), f"Bad URL: {p['url']}")
-            self.assertGreater(p["priceUsd"], 0)
-            self.assertGreater(p["priceHkd"], 0)
+            self.assertTrue(
+                p["url"].startswith("https://shop.jkarmy.com/") or p["url"].startswith("https://www.bangbang.com.hk/"),
+                f"Bad URL: {p['url']}",
+            )
+            if p["inStock"]:
+                self.assertGreater(p["priceUsd"], 0, f"In-stock item must have price > 0: {p['name']}")
+                self.assertGreater(p["priceHkd"], 0, f"In-stock item must have HKD > 0: {p['name']}")
+            else:
+                self.assertGreaterEqual(p["priceUsd"], 0)
+                self.assertGreaterEqual(p["priceHkd"], 0)
             self.assertTrue(len(p["divisions"]) >= 1)
             for d in p["divisions"]:
                 self.assertIn(d, ("open", "standard"))
@@ -64,7 +118,29 @@ class TestJkArmyIpscCatalog(unittest.TestCase):
         md = DOCS_FILE.read_text(encoding="utf-8")
         self.assertIn("225 × 150 × 45 mm", md)
         self.assertIn("https://shop.jkarmy.com/", md)
-        self.assertGreaterEqual(md.count("https://shop.jkarmy.com/"), len(self.parts))
+        self.assertIn("https://www.bangbang.com.hk/", md)
+        total_links = md.count("https://shop.jkarmy.com/") + md.count("https://www.bangbang.com.hk/")
+        self.assertGreaterEqual(total_links, len(self.parts))
+
+    def test_new_photo_sculpted_3d_styles_wired(self):
+        geo = (ROOT / "js" / "pistolGeometry.js").read_text(encoding="utf-8")
+        app = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
+        for style_key in (
+            "drblack_type_y",
+            "hypertek_sight_tracker",
+            "edge_shield_hex",
+            "drblack_skeleton",
+            "staccato_master",
+            "hexcut",
+            "rev_stac",
+            "drblack_type_c",
+            "rev_type_h",
+            "drblack_anvil",
+            "inf_bridge",
+            "rev_ts_pedal",
+        ):
+            self.assertIn(style_key, geo, f"Missing 3D geometry for {style_key}")
+            self.assertIn(style_key, app, f"Missing UI option for {style_key}")
 
     def test_webapp_files_exist(self):
         required = [

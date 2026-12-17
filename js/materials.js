@@ -343,6 +343,111 @@ export function getCheckeringTextures() {
 }
 
 /**
+ * High-Density Full-Wrap 25-LPI CNC Square/Diamond Grid Checkering (matching the Limcat RazorCat dark billet grip photo!)
+ */
+export function getFullCheckeredGripTextures() {
+  const normKey = 'limcat_full_checkered_norm_v1';
+  const cavKey  = 'limcat_full_checkered_cav_v1';
+  if (textureCache[normKey] && textureCache[cavKey]) {
+    return { normalMap: textureCache[normKey], cavityMap: textureCache[cavKey] };
+  }
+
+  const size = 512;
+  const cells = 28; // Ultra-crisp fine CNC micro-checkering grid
+  const step = size / cells;
+  const hc = document.createElement('canvas');
+  hc.width = size;
+  hc.height = size;
+  const ctx = hc.getContext('2d');
+  const img = ctx.createImageData(size, size);
+  const data = img.data;
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      // Orthogonal fine 25-LPI billet pyramid checkering (horizontal + vertical milled V-grooves)
+      const fx = Math.abs(((x % step) / step) - 0.5) * 2;
+      const fy = Math.abs(((y % step) / step) - 0.5) * 2;
+      const raw = Math.min(1 - fx, 1 - fy);
+      const h = Math.min(1.0, raw * 1.32);
+      const val = Math.round(h * 255);
+      const idx = (y * size + x) * 4;
+      data[idx] = val;
+      data[idx + 1] = val;
+      data[idx + 2] = val;
+      data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  const normalMap = heightCanvasToNormalTexture(normKey, hc, 4.4, 1.3, 1.3);
+  const cavityMap = heightCanvasToCavityTexture(cavKey, hc, 152, 1.3, 1.3);
+  return { normalMap, cavityMap };
+}
+
+/**
+ * Limcat Optic Mount CNC Gold/Accent Geometric Tri-Hex Engraving Texture
+ * (Matches the subtle engraved geometric lattice on the silver Limcat side bridge mount!)
+ */
+export function getOpticMountLatticeTexture(baseHex, accentHex = '#d9b566') {
+  const key = `optic_lattice_${baseHex}_${accentHex}`;
+  return makeCanvasTexture(key, 512, 512, (ctx, w, h) => {
+    const baseCol = new THREE.Color(baseHex);
+    const accCol = new THREE.Color(accentHex);
+    ctx.fillStyle = `#${baseCol.getHexString()}`;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle horizontal brushed CNC finish lines
+    for (let y = 0; y < h; y += 2) {
+      ctx.fillStyle = y % 4 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)';
+      ctx.fillRect(0, y, w, 1);
+    }
+
+    // Subtle geometric triangular-hex lattice engraving across the bridge body
+    const cols = 6;
+    const rows = 5;
+    const dx = w / cols;
+    const dy = h / rows;
+
+    ctx.save();
+    ctx.strokeStyle = `rgba(${Math.round(accCol.r * 255)},${Math.round(accCol.g * 255)},${Math.round(accCol.b * 255)},0.58)`;
+    ctx.fillStyle   = `rgba(${Math.round(accCol.r * 255)},${Math.round(accCol.g * 255)},${Math.round(accCol.b * 255)},0.18)`;
+    ctx.lineWidth = 3.2;
+
+    for (let c = -1; c <= cols + 1; c++) {
+      const colOff = (c & 1) ? 0.5 : 0;
+      const nextOff = ((c + 1) & 1) ? 0.5 : 0;
+      for (let r = -1; r <= rows + 1; r++) {
+        const x0 = c * dx;
+        const y0 = (r + colOff) * dy;
+        const x1 = (c + 1) * dx;
+        const rBase = (c & 1) ? r : r - 1;
+        const y1a = (rBase + nextOff) * dy;
+        const y1b = (rBase + 1 + nextOff) * dy;
+
+        // Filled subtle alternating gold facets
+        if ((c + r) % 2 === 0) {
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x1, y1a);
+          ctx.lineTo(x1, y1b);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x0, y0 + dy);
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1a);
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1b);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }, 1, 1, true);
+}
+
+/**
  * Authentic J.K. ARMY Tree Bark Stippling vertical carved texture (upgraded to 512px normal map!)
  */
 export function getTreeBarkTexture() {
@@ -618,7 +723,7 @@ function resolveMaterialSpec(spec, surfaceOverride = null) {
   } else if (activeTex === 'sandpaper') {
     metalness = 0.12;
     roughness = 0.92;
-  } else if (activeTex === 'limcat_tri' || activeTex === 'msh_checkering') {
+  } else if (activeTex === 'limcat_tri' || activeTex === 'limcat_checkered' || activeTex === 'msh_checkering') {
     // Crisp bead-blasted anodized CNC aluminum sheen
     roughness = Math.max(roughness, 0.28);
   }
@@ -641,6 +746,17 @@ function applyTexturesToParams(target, activeTex, extra = null) {
     map = cavityMap;
     normalMap = nm;
     normalScale = new THREE.Vector2(1.45, 1.45);
+  } else if (activeTex === 'limcat_checkered') {
+    const { normalMap: nm, cavityMap } = getFullCheckeredGripTextures();
+    map = cavityMap;
+    normalMap = nm;
+    normalScale = new THREE.Vector2(1.55, 1.55);
+  } else if (activeTex === 'optic_lattice') {
+    const baseHex = extra?.baseHex || '#d7dde5';
+    const accentHex = extra?.accentHex || '#d9b566';
+    map = getOpticMountLatticeTexture(baseHex, accentHex);
+    bumpMap = getBrushedTexture();
+    bumpScale = 0.01;
   } else if (activeTex === 'msh_checkering') {
     const { normalMap: nm, cavityMap } = getCheckeringTextures();
     map = cavityMap;
@@ -686,7 +802,7 @@ function applyTexturesToParams(target, activeTex, extra = null) {
 
 export function createPartMaterial(spec, surfaceOverride = null, extra = null) {
   const { colorHex, metalness, roughness, iridescence, activeTex } = resolveMaterialSpec(spec, surfaceOverride);
-  const useWhiteTint = activeTex === 'nexus_wave';
+  const useWhiteTint = activeTex === 'nexus_wave' || activeTex === 'optic_lattice';
   const params = {
     color: new THREE.Color(useWhiteTint ? '#ffffff' : colorHex),
     metalness: activeTex === 'nexus_wave' ? Math.max(0.45, metalness * 0.78) : metalness,
@@ -696,6 +812,7 @@ export function createPartMaterial(spec, surfaceOverride = null, extra = null) {
   applyTexturesToParams(params, activeTex, {
     baseHex: colorHex,
     insertHex: extra?.insertHex,
+    accentHex: extra?.accentHex,
   });
 
   if (iridescence > 0) {
@@ -720,20 +837,22 @@ export function updatePartMaterialInPlace(mat, spec, surfaceOverride = null, ext
   const prevHadBump = !!mat.bumpMap;
   const prevHadNormal = !!mat.normalMap;
 
-  const useWhiteTint = activeTex === 'nexus_wave';
+  const useWhiteTint = activeTex === 'nexus_wave' || activeTex === 'optic_lattice';
   mat.color.set(useWhiteTint ? '#ffffff' : colorHex);
   mat.metalness = activeTex === 'nexus_wave' ? Math.max(0.45, metalness * 0.78) : metalness;
   mat.roughness = activeTex === 'nexus_wave' ? Math.max(0.34, roughness) : roughness;
   applyTexturesToParams(mat, activeTex, {
     baseHex: colorHex,
     insertHex: extra?.insertHex,
+    accentHex: extra?.accentHex,
   });
 
   if (
     prevHadMap !== !!mat.map ||
     prevHadBump !== !!mat.bumpMap ||
     prevHadNormal !== !!mat.normalMap ||
-    activeTex === 'nexus_wave'
+    activeTex === 'nexus_wave' ||
+    activeTex === 'optic_lattice'
   ) {
     mat.needsUpdate = true;
   }

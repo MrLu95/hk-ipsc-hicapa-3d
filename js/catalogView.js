@@ -2,7 +2,7 @@ import { formatPrice, exportCatalogCsv } from './bomExport.js';
 
 /**
  * Renders the searchable, filterable HK IPSC Parts Catalog Explorer
- * powered by real verified shop.jkarmy.com data.
+ * powered by real verified J.K. ARMY & Bang Bang Airsoft data (with product photos).
  */
 
 export class CatalogViewController {
@@ -14,6 +14,7 @@ export class CatalogViewController {
     this.categories = [];
     this.filters = {
       query: '',
+      store: 'all',
       category: 'all',
       brand: 'all',
       division: 'all',
@@ -31,6 +32,8 @@ export class CatalogViewController {
   getFilteredParts() {
     const q = this.filters.query.trim().toLowerCase();
     let list = this.parts.filter((p) => {
+      const store = p.store || 'J.K. ARMY';
+      if (this.filters.store !== 'all' && store !== this.filters.store) return false;
       if (this.filters.category !== 'all' && p.category !== this.filters.category) return false;
       if (this.filters.brand !== 'all' && p.brand !== this.filters.brand) return false;
       if (this.filters.division === 'standard' && !p.divisions.includes('standard')) return false;
@@ -38,7 +41,7 @@ export class CatalogViewController {
       if (this.filters.division === 'internals' && p.category !== 'internals') return false;
       if (this.filters.stockOnly && !p.inStock) return false;
       if (q) {
-        const hay = `${p.name} ${p.brand} ${p.categoryLabelZh} ${(p.finishes || []).join(' ')} ${p.complianceNotes}`.toLowerCase();
+        const hay = `${p.name} ${p.brand} ${store} ${p.categoryLabelZh} ${(p.finishes || []).join(' ')} ${p.complianceNotes}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -48,17 +51,37 @@ export class CatalogViewController {
       list = [...list].sort((a, b) => a.priceUsd - b.priceUsd);
     } else if (this.filters.sort === 'price_desc') {
       list = [...list].sort((a, b) => b.priceUsd - a.priceUsd);
+    } else if (this.filters.sort === 'has_image') {
+      list = [...list].sort((a, b) => (b.imageUrl ? 1 : 0) - (a.imageUrl ? 1 : 0) || (b.inStock ? 1 : 0) - (a.inStock ? 1 : 0));
     }
     return list;
   }
 
   render() {
     const currency = this.getCurrency();
-    const brands = Array.from(new Set(this.parts.map((p) => p.brand))).sort();
+    const brandCounts = {};
+    const storeCounts = { 'Bang Bang': 0, 'J.K. ARMY': 0 };
+    for (const p of this.parts) {
+      brandCounts[p.brand] = (brandCounts[p.brand] || 0) + 1;
+      const st = p.store || 'J.K. ARMY';
+      storeCounts[st] = (storeCounts[st] || 0) + 1;
+    }
+    const focusBrands = ['Dr. Black', 'Revanchist', 'Hypertek', 'Gunsmith Bros', 'Mechanics Guy'].filter((b) => brandCounts[b] > 0);
+    const brands = Array.from(new Set(this.parts.map((p) => p.brand))).sort((a, b) => {
+      const fa = focusBrands.indexOf(a);
+      const fb = focusBrands.indexOf(b);
+      if (fa !== -1 || fb !== -1) {
+        if (fa === -1) return 1;
+        if (fb === -1) return -1;
+        return fa - fb;
+      }
+      return (brandCounts[b] - brandCounts[a]) || a.localeCompare(b);
+    });
     const filtered = this.getFilteredParts();
 
     const catCounts = {};
     for (const p of this.parts) {
+      if (this.filters.store !== 'all' && (p.store || 'J.K. ARMY') !== this.filters.store) continue;
       catCounts[p.category] = (catCounts[p.category] || 0) + 1;
     }
 
@@ -66,19 +89,20 @@ export class CatalogViewController {
       <div class="catalog-shell">
         <section class="catalog-hero">
           <div>
-            <h2>HK IPSC Action Air 合規零件總表（J.K. ARMY 實物驗證）</h2>
-            <p>收錄 <strong>${this.parts.length}</strong> 件精選 Hi-Capa 2011 實戰改裝件與內部件，全部附有真實 <code>shop.jkarmy.com</code> 連結、即時 HKD/USD 價錢與 HKAPSC 組別合規標示。</p>
+            <h2>HK IPSC Action Air 合規零件總表（Bang Bang Airsoft × J.K. ARMY 實物驗證）</h2>
+            <p>共收錄 <strong>${this.parts.length}</strong> 件 Hi-Capa 2011 實戰改裝件（<strong>Bang Bang Airsoft ${storeCounts['Bang Bang']} 件含實物產品圖</strong> ＋ J.K. ARMY ${storeCounts['J.K. ARMY']} 件），附真實購買連結、HKD/USD 售價與 HKAPSC 組別合規標示。</p>
           </div>
           <div class="catalog-hero-actions">
             <button id="btnExportCatalogCsv" class="btn btn-gold">⬇ 匯出完整 CSV 清單</button>
-            <a href="https://shop.jkarmy.com/airsoft-parts/ipsc-race-gun-parts.html" target="_blank" rel="noopener" class="btn btn-ghost">前往 JK Army IPSC 全區 ↗</a>
+            <a href="https://www.bangbang.com.hk/zh/search?q=ipsc+hicap&options%5Bprefix%5D=last" target="_blank" rel="noopener" class="btn btn-ghost">Bang Bang IPSC ↗</a>
+            <a href="https://shop.jkarmy.com/airsoft-parts/ipsc-race-gun-parts.html" target="_blank" rel="noopener" class="btn btn-ghost">JK Army IPSC ↗</a>
           </div>
         </section>
 
         <section class="rules-summary-strip">
           <div class="rule-pill-card open">
             <span class="badge badge-open">OPEN 公開組</span>
-            <span>允許紅點鏡（C-More / RMR）、制退器、拇指托、滑套拉柄；彈匣 ≤ 170mm（28 發）</span>
+            <span>允許紅點鏡（C-More / RMR / INF 雙邊橋）、制退器、拇指托、滑套拉柄；彈匣 ≤ 170mm（28 發）</span>
           </div>
           <div class="rule-pill-card standard">
             <span class="badge badge-std">STANDARD 標準組</span>
@@ -91,10 +115,15 @@ export class CatalogViewController {
         </section>
 
         <section class="catalog-toolbar">
-          <input id="catSearchInput" class="input-search" type="search" placeholder="搜尋零件名稱、品牌（如 Gunsmith Bros、EDGE、CTM、CowCow、C-More）..." value="${this._esc(this.filters.query)}" />
+          <input id="catSearchInput" class="input-search" type="search" placeholder="搜尋零件名稱、品牌（如 Dr. Black、Revanchist、Hypertek、Gunsmith Bros、EDGE）..." value="${this._esc(this.filters.query)}" />
+          <select id="catStoreSelect" class="select-ctrl">
+            <option value="all" ${this.filters.store === 'all' ? 'selected' : ''}>全部商店 (${this.parts.length})</option>
+            <option value="Bang Bang" ${this.filters.store === 'Bang Bang' ? 'selected' : ''}>🎯 Bang Bang Airsoft (${storeCounts['Bang Bang']})</option>
+            <option value="J.K. ARMY" ${this.filters.store === 'J.K. ARMY' ? 'selected' : ''}>🏪 J.K. ARMY (${storeCounts['J.K. ARMY']})</option>
+          </select>
           <select id="catBrandSelect" class="select-ctrl">
             <option value="all">全部品牌 (${brands.length})</option>
-            ${brands.map((b) => `<option value="${this._esc(b)}" ${this.filters.brand === b ? 'selected' : ''}>${this._esc(b)}</option>`).join('')}
+            ${brands.map((b) => `<option value="${this._esc(b)}" ${this.filters.brand === b ? 'selected' : ''}>${this._esc(b)} (${brandCounts[b] || 0})</option>`).join('')}
           </select>
           <select id="catDivSelect" class="select-ctrl">
             <option value="all" ${this.filters.division === 'all' ? 'selected' : ''}>全部組別</option>
@@ -104,6 +133,7 @@ export class CatalogViewController {
           </select>
           <select id="catSortSelect" class="select-ctrl">
             <option value="featured" ${this.filters.sort === 'featured' ? 'selected' : ''}>精選推薦排序</option>
+            <option value="has_image" ${this.filters.sort === 'has_image' ? 'selected' : ''}>實物產品圖優先</option>
             <option value="price_asc" ${this.filters.sort === 'price_asc' ? 'selected' : ''}>價錢：由低至高</option>
             <option value="price_desc" ${this.filters.sort === 'price_desc' ? 'selected' : ''}>價錢：由高至低</option>
           </select>
@@ -113,8 +143,20 @@ export class CatalogViewController {
           </label>
         </section>
 
+        ${focusBrands.length ? `
+          <div class="brand-quick-chips">
+            <span class="quick-chips-label">重點收錄品牌：</span>
+            <button class="chip chip-brand ${this.filters.brand === 'all' ? 'active' : ''}" data-brand="all">全部品牌 (${this.parts.length})</button>
+            ${focusBrands.map((b) => `
+              <button class="chip chip-brand ${this.filters.brand === b ? 'active' : ''}" data-brand="${this._esc(b)}">
+                ⭐ ${this._esc(b)} (${brandCounts[b] || 0})
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+
         <div class="category-chips">
-          <button class="chip ${this.filters.category === 'all' ? 'active' : ''}" data-cat="all">全部 (${this.parts.length})</button>
+          <button class="chip ${this.filters.category === 'all' ? 'active' : ''}" data-cat="all">全部 (${this.filters.store === 'all' ? this.parts.length : (storeCounts[this.filters.store] || 0)})</button>
           ${this.categories.map((c) => `
             <button class="chip ${this.filters.category === c.key ? 'active' : ''}" data-cat="${c.key}">
               ${this._esc(c.labelZh)} (${catCounts[c.key] || 0})
@@ -138,11 +180,19 @@ export class CatalogViewController {
   _renderCard(p, currency) {
     const isStd = p.divisions.includes('standard');
     const isInternal = p.category === 'internals';
+    const isBangBang = (p.store || 'J.K. ARMY') === 'Bang Bang';
     const finishesHtml = (p.finishes || []).slice(0, 6).map((f) => `<span class="finish-tag">${this._esc(f)}</span>`).join('');
+    const thumbHtml = p.imageUrl
+      ? `<div class="part-thumb-wrap"><img class="part-thumb" src="${this._esc(p.imageUrl)}" alt="${this._esc(p.name)}" loading="lazy" decoding="async" /></div>`
+      : '';
     return `
-      <article class="part-card">
+      <article class="part-card ${p.imageUrl ? 'has-thumb' : ''}">
+        ${thumbHtml}
         <div class="part-card-top">
-          <span class="brand-pill">${this._esc(p.brand)}</span>
+          <div class="part-brand-group">
+            <span class="brand-pill">${this._esc(p.brand)}</span>
+            <span class="store-tag ${isBangBang ? 'store-bb' : 'store-jk'}">${isBangBang ? 'Bang Bang' : 'JK Army'}</span>
+          </div>
           <div class="part-badges">
             <span class="badge badge-open">OPEN</span>
             ${isStd ? '<span class="badge badge-std">STANDARD</span>' : '<span class="badge badge-warn">OPEN ONLY</span>'}
@@ -156,13 +206,13 @@ export class CatalogViewController {
         <div class="part-card-footer">
           <div class="part-price">
             <strong>${formatPrice(p.priceUsd, currency)}</strong>
-            <small>${currency === 'HKD' ? `US$${p.priceUsd.toFixed(2)}` : `HK$${p.priceHkd}`}</small>
+            <small>${p.priceUsd > 0 ? (currency === 'HKD' ? `US$${p.priceUsd.toFixed(2)}` : `HK$${p.priceHkd}`) : '可套用至 3D 設計預覽'}</small>
           </div>
           <div class="part-actions">
             <button class="btn btn-sm btn-primary btn-apply-3d" data-id="${p.id}">
               ${isInternal ? '＋ 加入內改配單' : '⚡ 套用到 3D'}
             </button>
-            <a class="btn btn-sm btn-ghost" href="${this._esc(p.url)}" target="_blank" rel="noopener">JK Army ↗</a>
+            <a class="btn btn-sm btn-ghost" href="${this._esc(p.url)}" target="_blank" rel="noopener">${isBangBang ? 'Bang Bang ↗' : 'JK Army ↗'}</a>
           </div>
         </div>
       </article>
@@ -183,6 +233,10 @@ export class CatalogViewController {
       });
     }
 
+    this.container.querySelector('#catStoreSelect')?.addEventListener('change', (e) => {
+      this.filters.store = e.target.value;
+      this.render();
+    });
     this.container.querySelector('#catBrandSelect')?.addEventListener('change', (e) => {
       this.filters.brand = e.target.value;
       this.render();
@@ -201,6 +255,13 @@ export class CatalogViewController {
     });
     this.container.querySelector('#btnExportCatalogCsv')?.addEventListener('click', () => {
       exportCatalogCsv(this.getFilteredParts());
+    });
+
+    this.container.querySelectorAll('.chip[data-brand]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.filters.brand = btn.dataset.brand;
+        this.render();
+      });
     });
 
     this.container.querySelectorAll('.chip[data-cat]').forEach((btn) => {

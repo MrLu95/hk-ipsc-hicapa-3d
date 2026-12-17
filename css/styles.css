@@ -1102,6 +1102,33 @@ html, body {
   accent-color: #38bdf8;
 }
 
+.brand-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.quick-chips-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-right: 2px;
+}
+.chip-brand {
+  border-color: rgba(251, 191, 36, 0.32);
+}
+.chip-brand.active, .chip-brand:hover {
+  border-color: rgba(251, 191, 36, 0.85);
+  background: rgba(251, 191, 36, 0.18);
+  color: #fef3c7;
+}
+.studio-sku-select {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
 .category-chips {
   display: flex;
   flex-wrap: wrap;
@@ -1158,6 +1185,58 @@ html, body {
 .part-card:hover {
   border-color: rgba(167, 139, 250, 0.58);
   transform: translateY(-2px);
+}
+
+.part-thumb-wrap {
+  width: 100%;
+  height: 156px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #eef2f7 78%, #dde4ee 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.part-thumb {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.part-card:hover .part-thumb {
+  transform: scale(1.04);
+}
+
+.part-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.store-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.store-bb {
+  background: rgba(244, 63, 94, 0.22);
+  color: #fda4af;
+  border: 1px solid rgba(251, 113, 133, 0.42);
+}
+
+.store-jk {
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.3);
 }
 
 .part-card-top {

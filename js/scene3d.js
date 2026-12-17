@@ -100,12 +100,13 @@ function buildStudioEnvironment(renderer) {
  */
 
 const CAMERA_PRESETS = {
-  hero:   { pos: [18.5, 9.8, -42.5], target: [1.0, -1.0, 0.0] },
-  left:   { pos: [0.8, -0.4, -44.0], target: [0.8, -1.0, 0.0] },
-  right:  { pos: [0.8, -0.4, 44.0],  target: [0.8, -1.0, 0.0] },
-  top:    { pos: [0.8, 40.0, -5.0],  target: [0.8, 0.5, 0.0] },
-  ads:    { pos: [-26.0, 5.2, 0.0],  target: [6.0, 4.4, 0.0] },
-  muzzle: { pos: [35.0, 5.8, -16.0], target: [0.5, -0.4, 0.0] },
+  hero:   { pos: [21.5, 10.6, -49.5], target: [1.6, -1.0, 0.0] },
+  left:   { pos: [1.8, -0.6, -52.5],  target: [1.8, -1.0, 0.0] },
+  right:  { pos: [1.8, -0.6, 52.5],   target: [1.8, -1.0, 0.0] },
+  grip:   { pos: [-1.4, -2.0, 24.5],  target: [-3.8, -2.6, 0.0] },
+  top:    { pos: [1.8, 46.0, -5.0],   target: [1.8, 0.5, 0.0] },
+  ads:    { pos: [-26.0, 5.2, 0.0],   target: [6.0, 4.4, 0.0] },
+  muzzle: { pos: [38.0, 6.0, -18.0],  target: [1.2, -0.4, 0.0] },
 };
 
 export class PistolStudio3D {
@@ -326,9 +327,20 @@ export class PistolStudio3D {
     const ok = updatePartMaterialInPlace(slots[slotKey].mat, spec, slots[slotKey].surface, { insertHex });
     if (!ok) return false;
 
-    // Keep smooth trigger-guard/ear alloy synced with main grip finish
+    // Keep smooth trigger-guard/ear alloy & checkered mainspring housing synced with main grip finish
     if (slotKey === 'grip' && slots.gripSmooth) {
       if (!updatePartMaterialInPlace(slots.gripSmooth.mat, spec, slots.gripSmooth.surface)) return false;
+    }
+    if (slotKey === 'grip' && slots.gripMsh) {
+      if (!updatePartMaterialInPlace(slots.gripMsh.mat, spec, slots.gripMsh.surface)) return false;
+    }
+    // Keep Limcat optic mount geometric lattice inlay & checkered thumb rest pad synced
+    if ((slotKey === 'opticMount' || slotKey === 'trigger') && slots.opticLattice) {
+      const accentHex = resolveSpecColorHex(config.finishes?.trigger);
+      if (!updatePartMaterialInPlace(slots.opticLattice.mat, config.finishes?.opticMount, 'optic_lattice', { accentHex })) return false;
+    }
+    if (slotKey === 'thumbRest' && slots.thumbRestPad) {
+      if (!updatePartMaterialInPlace(slots.thumbRestPad.mat, spec, slots.thumbRestPad.surface)) return false;
     }
     // When changing gripInsert color on INF NEXUS, re-blend the live dual-color NEXUS bio-wave texture!
     if (slotKey === 'gripInsert' && slots.grip && slots.grip.surface === 'nexus_wave') {

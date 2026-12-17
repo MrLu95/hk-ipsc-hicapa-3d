@@ -20,41 +20,41 @@ import { CatalogViewController } from './catalogView.js';
 const PRESET_BUILDS = [
   {
     id: 'open_limcat_gold',
-    label: '🏆 Limcat 黑金 Open',
+    label: '🏆 Limcat RazorCat Open',
     config: {
       division: 'open',
       slideLength: '5.1',
       slideStyle: 'limcat_open',
       frameStyle: 'full_51',
-      gripStyle: 'gsb_nexus',
-      outerBarrel: 'tornado',
+      gripStyle: 'limcat_checkered',
+      outerBarrel: 'fluted',
       compensator: 'limcat_3port',
       magwell: 'am_huge_inf',
-      triggerStyle: 'flat_type_l',
+      triggerStyle: 'skeleton_curved',
       hammerStyle: 'inf_ring',
       opticMode: 'cmore_90',
       fiberColor: 'green',
       slideRacker: 'zig_racker',
       thumbRest: 'rev_adjustable',
-      magBasePad: 'open_170mm',
+      magBasePad: 'standard_pad',
       twoTone: { slide: true, frame: true },
       finishes: {
         slide: { finishId: 'matte_black' },
-        slideAccent: { finishId: 'tin_gold' },
-        frame: { finishId: 'gloss_black' },
+        slideAccent: { finishId: 'brushed_silver' },
+        frame: { finishId: 'gunmetal_grey' },
         frameAccent: { finishId: 'tin_gold' },
         grip: { finishId: 'matte_black' },
         gripInsert: { finishId: 'tin_gold' },
-        outerBarrel: { finishId: 'tin_gold' },
-        compensator: { finishId: 'matte_black' },
-        magwell: { finishId: 'tin_gold' },
+        outerBarrel: { finishId: 'brushed_silver' },
+        compensator: { finishId: 'brushed_silver' },
+        magwell: { finishId: 'brushed_silver' },
         trigger: { finishId: 'tin_gold' },
-        hammer: { finishId: 'tin_gold' },
-        safeties: { finishId: 'tin_gold' },
-        opticMount: { finishId: 'tin_gold' },
+        hammer: { finishId: 'brushed_silver' },
+        safeties: { finishId: 'brushed_silver' },
+        opticMount: { finishId: 'brushed_silver' },
         redDot: { finishId: 'matte_black' },
-        slideRacker: { finishId: 'tin_gold' },
-        thumbRest: { finishId: 'tin_gold' },
+        slideRacker: { finishId: 'gunmetal_grey' },
+        thumbRest: { finishId: 'gunmetal_grey' },
         magBasePad: { finishId: 'tin_gold' },
       },
       selectedSkus: {},
@@ -153,14 +153,14 @@ const PRESET_BUILDS = [
     config: {
       division: 'standard',
       slideLength: '4.3',
-      slideStyle: 'edge_mega',
+      slideStyle: 'edge_shield_hex',
       frameStyle: 'tactical_39',
-      gripStyle: 'stippled_treebark',
-      outerBarrel: 'fluted',
+      gripStyle: 'staccato_master',
+      outerBarrel: 'hexcut',
       compensator: 'none',
-      magwell: 'inf_slim',
-      triggerStyle: 'short_speed',
-      hammerStyle: 'tiger_skeleton',
+      magwell: 'drblack_type_c',
+      triggerStyle: 'rev_type_h',
+      hammerStyle: 'drblack_anvil',
       opticMode: 'iron',
       fiberColor: 'red',
       slideRacker: 'none',
@@ -174,7 +174,7 @@ const PRESET_BUILDS = [
         frameAccent: { finishId: 'anodized_red' },
         grip: { finishId: 'matte_black' },
         gripInsert: { finishId: 'anodized_red' },
-        outerBarrel: { finishId: 'anodized_red' },
+        outerBarrel: { finishId: 'tin_gold' },
         compensator: { finishId: 'matte_black' },
         magwell: { finishId: 'anodized_red' },
         trigger: { finishId: 'anodized_red' },
@@ -185,6 +185,49 @@ const PRESET_BUILDS = [
         slideRacker: { finishId: 'anodized_red' },
         thumbRest: { finishId: 'anodized_red' },
         magBasePad: { finishId: 'anodized_red' },
+      },
+      selectedSkus: {},
+      selectedInternals: [],
+    },
+  },
+  {
+    id: 'open_drblack_skeleton',
+    label: '💎 Dr. Black 藍銀鏤空',
+    config: {
+      division: 'open',
+      slideLength: '5.1',
+      slideStyle: 'drblack_type_y',
+      frameStyle: 'drblack_skeleton',
+      gripStyle: 'drblack_skeleton',
+      outerBarrel: 'tornado',
+      compensator: 'rev_stac',
+      magwell: 'drblack_type_c',
+      triggerStyle: 'rev_type_h',
+      hammerStyle: 'drblack_anvil',
+      opticMode: 'inf_bridge',
+      fiberColor: 'green',
+      slideRacker: 'zig_racker',
+      thumbRest: 'rev_ts_pedal',
+      magBasePad: 'standard_pad',
+      twoTone: { slide: true, frame: true },
+      finishes: {
+        slide: { finishId: 'copper_bronze' },
+        slideAccent: { finishId: 'gunmetal_grey' },
+        frame: { finishId: 'anodized_blue' },
+        frameAccent: { finishId: 'brushed_silver' },
+        grip: { finishId: 'matte_black' },
+        gripInsert: { finishId: 'anodized_blue' },
+        outerBarrel: { finishId: 'gloss_black' },
+        compensator: { finishId: 'matte_black' },
+        magwell: { finishId: 'matte_black' },
+        trigger: { finishId: 'anodized_blue' },
+        hammer: { finishId: 'gloss_black' },
+        safeties: { finishId: 'anodized_blue' },
+        opticMount: { finishId: 'matte_black' },
+        redDot: { finishId: 'matte_black' },
+        slideRacker: { finishId: 'anodized_blue' },
+        thumbRest: { finishId: 'matte_black' },
+        magBasePad: { finishId: 'anodized_blue' },
       },
       selectedSkus: {},
       selectedInternals: [],
@@ -211,71 +254,86 @@ const PART_TABS = [
 
 const STYLE_OPTIONS = {
   slide: [
-    { key: 'edge_mega',     name: 'EDGE MEGA 鏤空比賽滑套', desc: '雙斜角大減重窗，極速循環，Open / Standard 皆宜' },
-    { key: 'gsb_2k11',      name: 'Gunsmith Bros Kimber 2K11', desc: '俐落立體倒角配直切防滑紋，經典 2011 實戰外型' },
-    { key: 'split_naviara', name: 'CTM NAVIARA 分體滑套 (Split)', desc: '固定前段＋超輕後段往復，極致低後座力 Open 神器' },
-    { key: 'lacapa_hyper',  name: 'LA Capa Hyper 菱格開孔', desc: 'T6 鋁合金三段菱形減重孔，賽車視覺焦點' },
-    { key: 'limcat_open',   name: '5KU Limcat Saber Cat Open', desc: '四道斜向排氣孔 Open 頂級名槍造型' },
+    { key: 'drblack_type_y',         name: 'Dr. Black Type-Y 終極鏤空 CNC 滑套', desc: '前後多段桁架全通鏤空＋三道立體橋肋，超輕高速往復（Bang Bang 實物塑型）' },
+    { key: 'hypertek_sight_tracker', name: 'Hypertek SV Sight Tracker 5.1', desc: '無縫內嵌式前段準星島 (Sight Tracker)＋前後魚鱗防滑紋（Standard / Open 皆宜）' },
+    { key: 'edge_shield_hex',        name: 'EDGE Custom Shield 蜂巢六角滑套', desc: '前段側壁與頂部全通蜂巢六角鏤空＋尾部六角防滑紋（Standard / Open 皆宜）' },
+    { key: 'limcat_open',            name: '5KU / Revanchist Limcat Saber Cat', desc: '四道斜向排氣孔配雙 3+3 尾槽 Open 頂級名槍造型' },
+    { key: 'edge_mega',              name: 'EDGE MEGA 鏤空比賽滑套', desc: '雙斜角大減重窗，極速循環，Open / Standard 皆宜' },
+    { key: 'gsb_2k11',               name: 'Gunsmith Bros Kimber 2K11 / SV Standard', desc: '俐落立體倒角配直切防滑紋，經典 2011 實戰外型' },
+    { key: 'split_naviara',          name: 'CTM NAVIARA / Flatline 分體滑套', desc: '固定前段＋超輕後段往復，極致低後座力 Open 神器' },
+    { key: 'lacapa_hyper',           name: 'LA Capa Hyper 菱格開孔', desc: 'T6 鋁合金三段菱形減重孔，賽車視覺焦點' },
   ],
   frame: [
-    { key: 'full_51',     name: 'EDGE / AM 5.1 全包覆下身', desc: 'Full Dust Cover 增加前部配重，抑揚槍口跳動' },
-    { key: 'tactical_39', name: 'Gunsmith Bros 3.9" 戰術導軌', desc: '短身下導軌設計，靈活輕巧，4.3 / 5.1 皆合適' },
-    { key: 'ctm_xfire',   name: 'CTM CNC X-Fire 鏤空輕量架', desc: '三槽斜切輕量化競賽下身，現代 Open 賽槍首選' },
+    { key: 'drblack_skeleton', name: 'Dr. Black CNC 鏤空戰術下身槍架', desc: '四道斜角平行四邊形減重窗配立體倒角導軌（Bang Bang 實物塑型）' },
+    { key: 'full_51',          name: 'EDGE / AM 5.1 全包覆下身', desc: 'Full Dust Cover 增加前部配重，抑揚槍口跳動' },
+    { key: 'tactical_39',      name: 'Gunsmith Bros / EDGE 3.9" 戰術導軌', desc: '短身下導軌設計，靈活輕巧，4.3 / 5.1 皆合適' },
+    { key: 'ctm_xfire',        name: 'CTM CNC X-Fire 鏤空輕量架', desc: '三槽斜切輕量化競賽下身，現代 Open 賽槍首選' },
   ],
   grip: [
+    { key: 'drblack_skeleton',  name: 'Dr. Black Type-A 幾何鏤空 CNC 鋁握把', desc: '立體三角桁架穿透鏤空結構，極致輕量配雙重高切護弓（Bang Bang 實物塑型）' },
+    { key: 'staccato_master',   name: 'EMG Staccato 2011 Master 星徽握把', desc: '粗粒防滑紋配標誌性五角星徽章與滑順拇指釋放凹槽（Bang Bang 實物塑型）' },
+    { key: 'limcat_checkered',  name: 'Limcat RazorCat 25-LPI 細格紋鋁握把', desc: '全包覆 25-LPI 細菱格止滑紋、中央圓形浮雕徽章、雙重高切護弓' },
+    { key: 'limcat_cnc',        name: 'Gunsmith Bros Limcat 三角星格鋁握把', desc: '全 CNC 三角星結防滑紋、圓環螺絲座、雙重高切護弓配 25-LPI 菱格背片' },
     { key: 'gsb_nexus',         name: 'Gunsmith Bros INF NEXUS 鋁握把', desc: 'CNC 鋁身配獨立止滑砂紙貼片（可獨立自訂砂紙色）' },
-    { key: 'cnc_vulcan',        name: 'Gunsmith Bros VULCAN CNC 鋁握把', desc: '菱格防滑紋＋側邊斜槽CNC加工，金屬紮實手感' },
+    { key: 'cnc_vulcan',        name: 'Gunsmith Bros VULCAN CNC 鋁握把', desc: '球面凹點防滑紋＋精雕鋁合金紮實手感' },
     { key: 'stippled_treebark', name: 'J.K. ARMY Tree Bark 樹皮止滑握把', desc: '純手工樹皮燒點紋理，雙重高切護弓，輕量極致防滑' },
-    { key: 'polymer_classic',   name: 'Guarder 強化尼龍經典 2011 握把', desc: '高性價比輕量化握把，標準 2011 比賽輪廓' },
+    { key: 'polymer_classic',   name: 'Guarder / Novritsch 強化尼龍 2011 握把', desc: '高性價比輕量化握把，標準 2011 比賽輪廓' },
   ],
   outerBarrel: [
-    { key: 'fluted',   name: 'Dr. Black / AM 直槽減重外管', desc: '8 道直向 CNC 輕量化凹槽，減重同時露出內層質感' },
-    { key: 'tornado',  name: 'Tornado 螺旋紋比賽外管', desc: '螺旋扭紋外管，於滑套減重窗內呈現奪目金屬閃光' },
-    { key: 'threaded', name: 'CowCow 11mm CW 外螺紋鋼管', desc: '不鏽鋼外螺紋設計，方便直鎖 Open 制退器或轉接頭' },
-    { key: 'bull',     name: 'Match Smooth 厚壁平口比賽管', desc: '俐落無槽厚壁平口，經典 Standard 淨槍質感' },
+    { key: 'hexcut',   name: 'LA Capa Customs 5.1 六角切面外管', desc: '六邊形棱柱外管配六面直槽減重凹刻，辨識度極高（Bang Bang 實物塑型）' },
+    { key: 'tornado',  name: 'Dr. Black Spiral Storm 螺旋深槽外管', desc: '連續深切螺旋扭紋比賽外管，於鏤空滑套內盡顯流線金屬光澤' },
+    { key: 'fluted',   name: 'Dr. Black Dinging / AM 直槽外管', desc: '8 道直向 CNC 輕量化凹槽＋雙閉鎖肋條藥室，經典實戰結構' },
+    { key: 'threaded', name: 'CowCow / Nine Ball 11mm CW 螺紋外管', desc: '外螺紋比賽管，方便直鎖 Open 制退器或轉接頭' },
+    { key: 'bull',     name: 'Revanchist / Match 厚壁平口比賽管', desc: '漸粗錐形厚壁平口配 .38 Super 平面藥室，經典 Standard 淨槍質感' },
   ],
   compensator: [
     { key: 'none',            name: '無制退器 (Standard 合規)', desc: '保留標準槍口長度，符合 Standard 225mm 盒規' },
-    { key: 'limcat_3port',    name: 'Limcat 3-Port Open 制退器', desc: '三氣室加長 Open 賽車制退器（只限 Open 組）' },
-    { key: 'revanchist_open', name: 'Revanchist Open 鋁製退器', desc: '流線雙氣口造型，緊密銜接滑套線條（只限 Open 組）' },
-    { key: 'inf_2port',       name: 'SAVIA Infinity 2-Port 制退器', desc: '經典 SV Infinity 雙孔緊湊制退器（只限 Open 組）' },
+    { key: 'limcat_3port',    name: 'Limcat 3-Port Saber Cat 制退器', desc: '三氣室加長 Open 賽車制退器＋前端側向排氣孔（只限 Open 組）' },
+    { key: 'inf_2port',       name: 'Revanchist INF 雙口側排氣制退器', desc: '雙頂部凹弧排氣室＋雙側直立排氣孔＋底拱收線（Bang Bang 實物塑型）' },
+    { key: 'rev_stac',        name: 'Revanchist Stac 單口緊湊制退器', desc: '單大口斜切緊湊造型＋下圓環導桿座，輕巧俐落（Bang Bang 實物塑型）' },
+    { key: 'revanchist_open', name: 'Revanchist / Dr. Black Open 制退器', desc: '流線雙氣口造型，緊密銜接滑套線條（只限 Open 組）' },
   ],
   magwell: [
-    { key: 'none',        name: '無彈匣井 (素身)', desc: '最窄寬度，極致輕便' },
-    { key: 'am_huge_inf', name: 'Airsoft Masterpiece Huge INF', desc: '超寬大喇叭口，高速換彈容錯率最高（44.5mm 壓線入盒）' },
-    { key: 'comp_2011',   name: 'Mechanics Guy 2011 競賽彈匣井', desc: 'CNC 鋁合金比賽比例，兼顧換彈速度與 Standard 盒寬' },
-    { key: 'inf_slim',    name: 'Gunsmith Bros INF 修身彈匣井', desc: '俐落修身喇叭口，輕鬆通過 45mm Standard 盒規' },
+    { key: 'none',           name: '無彈匣井 (素身)', desc: '最窄寬度，極致輕便' },
+    { key: 'am_huge_inf',    name: 'Revanchist Lim XL / AM Huge 彈匣井', desc: '超大喇叭口配側身導角切面與防撞底墊，高速換彈容錯最高（44.5mm）' },
+    { key: 'drblack_type_c', name: 'Dr. Black Type-C 切角競賽彈匣井', desc: '低矮俐落多面倒角配側溝槽，精準兼顧 Standard 45mm 盒寬（Bang Bang 實物塑型）' },
+    { key: 'comp_2011',      name: 'Mechanics Guy 2011 競賽彈匣井', desc: 'CNC 鋁合金比賽比例，兼顧換彈速度與 Standard 盒寬' },
+    { key: 'inf_slim',       name: 'Revanchist Standard / GSB 修身彈匣井', desc: '45° 前緣斜切修身喇叭口，輕鬆通過 45mm Standard 盒規' },
   ],
   optic: [
-    { key: 'iron',      name: 'BBT / GSB 光纖機械準星照門', desc: 'Standard 組必備合規瞄具，發光光纖條快速鎖定目標' },
-    { key: 'cmore_90',  name: 'C-More 90° 側臥紅點＋槍架鏡橋', desc: 'HK IPSC Open 組靈魂配置！鏡身固定於槍架不隨滑套震動' },
-    { key: 'rmr_slide', name: 'Nutrek / RMR 大窗滑套紅點鏡', desc: '滑套直裝大視窗 Reflex 紅點，低軸線快速抓點（Open 組）' },
+    { key: 'iron',       name: 'Dr. Black / BBT Bo-Mar 光纖機械瞄具', desc: 'Standard 必備！可調式 Bo-Mar 照門配三柱鏤空發光光纖準星（Bang Bang 實物塑型）' },
+    { key: 'cmore_90',   name: 'Revanchist Limcat 鏤空擋焰鏡橋 + RTS2', desc: '真穿透三角桁架側橋＋5 顆沉頭螺絲＋45° 前擋焰板（Bang Bang 實物塑型）' },
+    { key: 'inf_bridge', name: 'Revanchist INF 雙邊龍門鏡橋 V2 + HKK XH01', desc: '雙側 3 槽斜紋跨橋配大視窗綠鍍膜 XH01 微型紅點（Bang Bang 實物塑型）' },
+    { key: 'rmr_slide',  name: 'HKK XH01 / Nutrek 滑套直裝紅點鏡', desc: '滑套直裝大視窗 Reflex 紅點，低軸線快速抓點（Open 組）' },
   ],
   trigger: [
-    { key: 'flat_type_l',     name: 'Revanchist Flat Type-L 平板扳機', desc: '直身三孔平板比賽扳機，扣動行程清晰俐落' },
-    { key: 'skeleton_curved', name: 'AM / CowCow 鏤空弧形比賽扳機', desc: '經典三孔鏤空弧面設計，貼合指腹曲線' },
-    { key: 'short_speed',     name: 'Short Speed 競技短扳機', desc: '極短觸發距離，專為高速雙擊 Double Tap 打造' },
+    { key: 'rev_type_h',      name: 'Revanchist Type-H 幾何鏤空平板扳機', desc: '全深 CNC 鋁盒扳機配平行斜向減重槽與行程調整螺孔（Bang Bang 實物塑型）' },
+    { key: 'flat_type_l',     name: 'Revanchist Flat Type-L 三孔平板扳機', desc: '直身三孔平板比賽扳機，扣動行程清晰俐落' },
+    { key: 'skeleton_curved', name: 'Revanchist Type-F / AM 鏤空弧形扳機', desc: '經典三孔鏤空弧面設計，貼合指腹曲線' },
+    { key: 'short_speed',     name: 'Revanchist Type-G 競技短平板扳機', desc: '極短觸發距離，專為高速雙擊 Double Tap 打造' },
   ],
   hammer: [
-    { key: 'inf_ring',       name: 'Airsoft Masterpiece Infinity SV 圓環擊鎚', desc: 'CNC 鋼製經典 SV 圓環造型，清脆擊發手感' },
-    { key: 'tiger_skeleton', name: 'CowCow Tiger SS 三角鏤空擊鎚', desc: '前衛三角減重擊鎚，極低慣量加速擊發反應' },
+    { key: 'drblack_anvil',  name: 'Dr. Black Hammer-Type 幾何鐵鎚擊鎚', desc: '標誌性 T 字鐵鎚頭幾何 CNC 輪廓，視覺辨識度滿分（Bang Bang 實物塑型）' },
+    { key: 'inf_ring',       name: 'AM Infinity SV / GSB STI 圓環擊鎚', desc: 'CNC 鋼製經典 SV 圓環造型，清脆擊發手感' },
+    { key: 'tiger_skeleton', name: 'CowCow Tiger / Limcat 三角鏤空擊鎚', desc: '前衛三角減重擊鎚，極低慣量加速擊發反應' },
   ],
   controls: [
     { key: 'none',       name: '無滑套拉柄 (Standard 合規)', desc: '保持 45mm 標準盒寬' },
-    { key: 'zig_racker', name: 'Mechanics Guy Zig 階梯滑套拉柄', desc: '左側燕尾槽 CNC 階梯拉柄，單手高速拉滑套（Open 專用）' },
+    { key: 'zig_racker', name: 'Revanchist Left V2 / MG Zig 階梯拉柄', desc: '真 Z 字折角階梯 CNC 左拉柄＋尾端防滑凸耳（Bang Bang 實物塑型）' },
     { key: 'tall_boy',   name: 'Sekio Tall Boy 高聳比賽拉柄', desc: '高角度斜柄設計，避開 C-More 鏡橋（Open 專用）' },
   ],
   magBasePad: [
-    { key: 'standard_pad',   name: 'Mechanics Guy 標準 CNC 彈匣底板', desc: '完美通過 Standard 150mm 測試盒高度（18 發上限）' },
-    { key: 'extended_plus2', name: 'CTM APEX +2 比賽加厚底板', desc: '方便高速拔匣，壓線貼合 Standard 盒高（約 148mm）' },
+    { key: 'standard_pad',   name: 'DAA / Dr. Black 標準 CNC 彈匣底板', desc: '完美通過 Standard 150mm 盒高，底面弧形止滑槽＋角位鎖釘（Bang Bang 實物塑型）' },
+    { key: 'extended_plus2', name: 'CTM APEX / Novritsch +2 比賽加厚底板', desc: '方便高速拔匣，壓線貼合 Standard 盒高（約 148mm）' },
     { key: 'open_170mm',     name: 'JDG 170mm Open 加長比賽彈匣 (40R)', desc: 'Open 公開組 170mm 滿規彈匣（起射上限 28 發）' },
   ],
 };
 
 const THUMBREST_OPTIONS = [
   { key: 'none',           name: '無拇指托 (Standard 合規)' },
-  { key: 'rev_adjustable', name: 'Revanchist INF 可調式拇指托 V2 (Open)' },
-  { key: 'keke_pear',      name: 'KEKE TAC PEAR 人體工學拇指托 (Open)' },
+  { key: 'rev_ts_pedal',   name: 'Revanchist TS 折翼式寬面拇指托 (Open · 實物塑型)' },
+  { key: 'rev_adjustable', name: 'Revanchist INF 可調式格紋拇指托 V2 (Open)' },
+  { key: 'keke_pear',      name: 'KEKE TAC 蜂巢多孔可調拇指托 (Open · 實物塑型)' },
 ];
 
 class AppController {
@@ -642,6 +700,64 @@ class AppController {
     `;
   }
 
+  _getSlotCatalogParts(tabId) {
+    const slotMap = {
+      slide: ['slide'],
+      frame: ['frame'],
+      grip: ['grip'],
+      outerBarrel: ['outerBarrel'],
+      compensator: ['compensator'],
+      magwell: ['magwell'],
+      optic: ['optic', 'ironSights'],
+      trigger: ['trigger'],
+      hammer: ['hammer', 'gripSafety', 'thumbSafety'],
+      controls: ['slideRacker', 'thumbRest', 'controls'],
+      magBasePad: ['magBasePad'],
+    };
+    const allowed = slotMap[tabId] || [tabId];
+    return this.parts.filter((p) => allowed.includes(p.partSlot));
+  }
+
+  _renderSlotSkuPickerHtml(tab) {
+    const slotParts = this._getSlotCatalogParts(tab.id);
+    if (!slotParts.length) return '';
+
+    const bbParts = slotParts.filter((p) => p.store === 'Bang Bang');
+    const gsbParts = slotParts.filter((p) => p.store !== 'Bang Bang' && p.brand === 'Gunsmith Bros');
+    const mgParts = slotParts.filter((p) => p.store !== 'Bang Bang' && p.brand === 'Mechanics Guy');
+    const otherParts = slotParts.filter((p) => p.store !== 'Bang Bang' && p.brand !== 'Gunsmith Bros' && p.brand !== 'Mechanics Guy');
+
+    const sel = this.config.selectedSkus || {};
+    const activeId = sel[tab.slot] || (tab.id === 'controls' ? (sel.slideRacker || sel.thumbRest) : '') || (tab.id === 'optic' ? sel.ironSights : '') || '';
+
+    const renderOpt = (p) => {
+      const stockTag = p.inStock ? '現貨' : '暫缺';
+      const priceTag = p.priceUsd > 0 ? formatPrice(p.priceUsd, this.currency) : '價格待定';
+      const shortName = p.name.replace(/\s*For\s+(?:Tokyo\s+)?(?:Marui\s+)?(?:TM\s+)?Hi-?Capa.*$/i, '').trim();
+      return `<option value="${p.id}" ${activeId === p.id ? 'selected' : ''}>[${stockTag}] ${shortName} (${priceTag})</option>`;
+    };
+
+    const groupsHtml = [
+      bbParts.length ? `<optgroup label="🎯 Bang Bang Airsoft 實物零件 (${bbParts.length} 款)">${bbParts.map(renderOpt).join('')}</optgroup>` : '',
+      gsbParts.length ? `<optgroup label="⭐ Gunsmith Bros — JK Army (${gsbParts.length} 款)">${gsbParts.map(renderOpt).join('')}</optgroup>` : '',
+      mgParts.length ? `<optgroup label="⭐ Mechanics Guy — JK Army (${mgParts.length} 款)">${mgParts.map(renderOpt).join('')}</optgroup>` : '',
+      otherParts.length ? `<optgroup label="其他 IPSC 品牌 — JK Army (${otherParts.length} 款)">${otherParts.map(renderOpt).join('')}</optgroup>` : '',
+    ].join('');
+
+    return `
+      <div class="finish-studio studio-sku-picker">
+        <div class="finish-title-row">
+          <span class="field-label" style="margin:0">實物型號直選（Bang Bang × J.K. ARMY）</span>
+          <span style="font-size:11px;color:var(--gold);font-weight:700">${slotParts.length} 款可選</span>
+        </div>
+        <select id="slotSkuSelect" class="select-ctrl studio-sku-select">
+          <option value="">— 自動依上方 3D 款式配對實物零件 —</option>
+          ${groupsHtml}
+        </select>
+      </div>
+    `;
+  }
+
   _renderPartEditor() {
     const container = document.getElementById('partEditorContainer');
     const tab = PART_TABS.find((t) => t.id === this.activePartTab) || PART_TABS[0];
@@ -747,11 +863,31 @@ class AppController {
         }).join('')}
       </div>
 
+      ${this._renderSlotSkuPickerHtml(tab)}
       ${extraControlsHtml}
       ${twoToneToggleHtml}
       ${this._renderFinishPickerHtml(tab.finishKey, mainFinishLabels[tab.finishKey] || '材質與顏色')}
       ${secondaryFinishHtml}
     `;
+
+    // Bind direct J.K. ARMY SKU selector (works for both in-stock & out-of-stock parts!)
+    const slotSkuSelect = container.querySelector('#slotSkuSelect');
+    if (slotSkuSelect) {
+      slotSkuSelect.addEventListener('change', (e) => {
+        const partId = e.target.value;
+        if (!partId) {
+          if (this.config.selectedSkus) {
+            delete this.config.selectedSkus[tab.slot];
+          }
+          this.syncAll(true);
+          return;
+        }
+        const part = this.parts.find((p) => p.id === partId);
+        if (part) {
+          this.applyCatalogPartTo3D(part, false);
+        }
+      });
+    }
 
     // Bind Style selection
     container.querySelectorAll('.part-style-opt').forEach((btn) => {
@@ -912,7 +1048,7 @@ class AppController {
 
   _renderBom() {
     const bom = buildBomItems(this.config, this.parts);
-    document.getElementById('bomTotalPrimary').textContent = formatPrice(bom.totalUsd, this.currency);
+    document.getElementById('bomTotalPrimary').textContent = formatPrice(bom.totalUsd, this.currency, true);
     document.getElementById('bomTotalSecondary').textContent =
       this.currency === 'HKD' ? `US$${bom.totalUsd.toFixed(2)}` : `HK$${bom.totalHkd.toLocaleString('en-US')}`;
     document.getElementById('bomCountTag').textContent = `${bom.rows.length} 件`;
@@ -932,8 +1068,8 @@ class AppController {
           </div>
           <div class="bom-name">${r.part.name}</div>
           <div class="bom-link-row">
-            <span>${r.part.brand}</span>
-            <a href="${r.part.url}" target="_blank" rel="noopener">JK Army 購買頁 ↗</a>
+            <span>${r.part.brand}${r.part.inStock ? '' : ' · 暫缺'}</span>
+            <a href="${r.part.url}" target="_blank" rel="noopener">${r.part.store === 'Bang Bang' ? 'Bang Bang 購買頁 ↗' : 'JK Army 購買頁 ↗'}</a>
           </div>
         </div>
       `).join('')}
@@ -972,7 +1108,7 @@ class AppController {
   /**
    * Called when user clicks "⚡ 套用到 3D" on any real JK Army SKU in the Catalog Explorer!
    */
-  applyCatalogPartTo3D(part) {
+  applyCatalogPartTo3D(part, switchTab = true) {
     if (part.category === 'internals') {
       const set = new Set(this.config.selectedInternals || []);
       set.add(part.id);
@@ -1047,10 +1183,12 @@ class AppController {
       this.activePartTab = 'magBasePad';
     }
 
-    // Switch back to 3D Studio tab to show it immediately
-    document.getElementById('tabBtnStudio').click();
+    // Switch back to 3D Studio tab to show it immediately (when triggered from Catalog tab)
+    if (switchTab) {
+      document.getElementById('tabBtnStudio').click();
+    }
     this.syncAll(true);
-    this.showToast(`⚡ 已裝配到 3D 手槍：${part.brand} ${part.categoryLabelZh}`);
+    this.showToast(`⚡ 已裝配到 3D 手槍：${part.brand} ${part.inStock ? '' : '(暫缺預覽) '}${part.categoryLabelZh}`);
   }
 }
 

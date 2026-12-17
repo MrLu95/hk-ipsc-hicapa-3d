@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """
-Fetch and curate ~100-115 real HK IPSC Action Air (Hi-Capa 2011 & Competition)
-parts directly from https://shop.jkarmy.com.
+Fetch and curate real HK IPSC Action Air (Hi-Capa 2011 & Competition)
+parts directly from https://shop.jkarmy.com, with comprehensive coverage
+of Gunsmith Bros and Mechanics Guy Hi-Capa/2011 components (both in-stock
+and out-of-stock for 3D design reference).
 
 Outputs:
   - data/jkarmy_ipsc_parts.json
@@ -90,6 +92,14 @@ SEED_URLS = [
     ("internals", "https://shop.jkarmy.com/4uad-tdc-003.html"),
     ("internals", "https://shop.jkarmy.com/dr-black-6-01mm-aluminum-inner-barrel-for-gbb-l-97mm-hi-capa-4-3-size.html"),
     ("internals", "https://shop.jkarmy.com/ns-sbhi.html"),
+]
+
+PRIORITY_BRANDS = {"Gunsmith Bros", "Mechanics Guy"}
+
+# Dedicated brand search pages on shop.jkarmy.com for exhaustive coverage
+BRAND_SEARCH_PAGES = [
+    *[("internals", f"https://shop.jkarmy.com/search/gunsmith%20bros?p={i}") for i in range(1, 9)],
+    *[("internals", f"https://shop.jkarmy.com/search/mechanics%20guy?p={i}") for i in range(1, 3)],
 ]
 
 # Category listing pages on shop.jkarmy.com (IPSC / Race Gun catalog + subcategory pages)
@@ -214,7 +224,14 @@ def clean_text(text: str) -> str:
 
 
 def detect_brand(title: str) -> str:
-    low = f" {title.lower()} "
+    low_strip = title.lower().strip()
+    # First check prefix match so "Sekio ... For Gunsmith Bros / AM" keeps its true maker
+    for brand, keys in KNOWN_BRANDS:
+        for k in keys:
+            ks = k.strip()
+            if ks and low_strip.startswith(ks):
+                return brand
+    low = f" {low_strip} "
     for brand, keys in KNOWN_BRANDS:
         if any(k in low for k in keys):
             return brand
@@ -248,58 +265,107 @@ def detect_finishes(title: str, page_html: str = "") -> list[str]:
 
 def is_hicapa_or_optic(title: str, category: str) -> bool:
     low = title.lower()
-    # Exclude non-pistol / unrelated platforms
+    # Exclude non-pistol / unrelated platforms / accessories / complete guns
     bad_terms = [
-        "glock", "g17", "g18", "g19", "g34", "g45", "aap01", "aap-01", "shadow 2",
-        "ts 2", "cz ", "p320", "m17", "m18", "m&p", "mp9", "ar15", "m4 ", "mws",
+        "glock", "glk", "g17", "g18", "g19", "g34", "g45", "aap01", "aap-01", "shadow 2",
+        "ts 2", "cz ", "p320", "m17", "m18", "m&p", "mp9", "ar15", "ar rifle", "m4 ", "mws",
         "ak ", "gbbr", "rifle", "mp5", "scar", "vfc g", "umarex", "p226", "beretta",
-        "m9 ", "usp", "hk45", "fnx", "px4", "action army", "hi-capa 1911 holster",
-        "holster", "pouch", "belt", "target", "timer", "shirt", "patch", "bb ",
+        "m9 ", "usp", "hk45", "fnx", "px4", "action army", "detonics", "v10", "870", "shotgun",
+        "hi-capa 1911 holster", "holster", "pouch", "magpouch", "belt", "target", "timer",
+        "shirt", "patch", "keychain", "repair pad", "reshape tool",
+        "fixing magician", "open racing gbb pistol", "gb01 tf", "gb-01", "for gunsmith bros gb01",
     ]
+    if re.search(r"\bbbs?\b", low):
+        return False
+    # Exclude complete GBB pistols (parts specify "For ..." compatibility, whereas full guns are licensed complete pistols)
+    if ("gbb pistol" in low or "gas blowback pistol" in low) and "for " not in low:
+        return False
     if category == "optics_mounts":
-        if any(k in low for k in ["rmr", "c-more", "cmore", "reflex", "red dot", "frenzy", "sro", "rts2", "optic mount", "hi-capa", "hicapa"]):
-            if not any(b in low for b in ["glock", "g17", "shadow 2", "mws", "ar15", "m4 ", "rifle", "scope 1-", "3-9x", "magnifier", "acog", "eotech", "551", "552", "553", "exps", "lco", "t1 ", "t2 "]):
+        if any(k in low for k in ["rmr", "c-more", "cmore", "reflex", "red dot", "frenzy", "sro", "rts2", "optic mount", "scope mount", "hi-capa", "hicapa"]):
+            if not any(b in low for b in ["glock", "glk", "g17", "shadow 2", "mws", "ar15", "m4 ", "rifle", "gb01", "scope 1-", "3-9x", "magnifier", "acog", "eotech", "551", "552", "553", "exps", "lco", "t1 ", "t2 "]):
                 return True
         return False
 
     if any(b in low for b in bad_terms):
         return False
 
-    good_terms = ["hi-capa", "hicapa", "hi capa", "2011", "tmhc", "5.1", "4.3", "1911"]
+    # Require explicit Hi-Capa / 2011 platform marker (excludes pure single-stack TM 1911 parts)
+    good_terms = ["hi-capa", "hicapa", "hi capa", "2011", "tmhc"]
     return any(g in low for g in good_terms)
 
 
 def refine_category(raw_cat: str, title: str) -> str:
     low = title.lower()
-    if any(k in low for k in ["split slide", "slide kit", "slide set", "open slide", "aluminum slide", "optic slide", "hyper slide", "cnc slide"]):
-        if "guide" not in low and "stop" not in low and "racker" not in low and "cocking" not in low and "compensator" not in low:
-            return "slides"
-    if any(k in low for k in ["compensator", "compansator", "comp kit", "muzzle brake"]):
-        if "slide" not in low:
-            return "compensators"
-    if any(k in low for k in ["outer barrel", "fixed barrel", "threaded barrel"]):
-        return "outer_barrels"
+
+    # 1. Explicit internal upgrade components first (avoid colliding with trigger/sear/slide/grip)
+    if any(k in low for k in [
+        "bbu", "blowback", "blow back", "guide rod", "recoil spring", "nozzle spring",
+        "sear spring", "hop up", "hop-up", "inner barrel", "short stroke", "buffer",
+        "nozzle", "piston", "disconnector", "valve knocker", "spring housing",
+    ]):
+        return "internals"
+
+    # 2. Controls (Rackers, Thumb Rests, Extended Mag Releases) - use word boundary for 'racker' so 'tracker' doesn't match!
+    if re.search(r"\bracker\b", low) or any(k in low for k in [
+        "thumbrest", "thumb rest", "cocking handle", "charging handle",
+        "mag release", "magazine release", "magazine catch", "mag catch",
+    ]):
+        return "controls"
+
+    # 3. Optics & Mounts (check before slides for Optic Mount / Scope Mount; avoid matching Optic Ready Slide)
+    if any(k in low for k in ["c-more", "optic mount", "scope mount", "red dot", "reflex", "mount base", "frenzy", "alpha core"]):
+        return "optics_mounts"
+    if "rmr" in low and "slide" not in low:
+        return "optics_mounts"
+
+    # 4. Iron / Fiber Sights (exclude Sight Tracker slide kits)
+    if any(k in low for k in ["fiber optic sight", "front sight", "rear sight", "fiber sight", "iron sight", "sight set"]):
+        if "tracker" not in low and "slide" not in low:
+            return "sights"
+
+    # 5. Triggers (exclude frames mentioning trigger guard)
+    if "trigger" in low and "trigger guard" not in low:
+        return "triggers"
+
+    # 6. Hammers, Safeties & Slide Stops
+    if any(k in low for k in ["hammer", "grip safety", "thumb safety", "slide stop", "beavertail"]):
+        return "hammers_safeties"
+
+    # 7. Grips (MUST check before magwells so "Grip ... (Tactical Magwell Version)" stays in grips,
+    #    while "(For Aluminum Grip Only)" magwells stay in magwells)
+    if "grip" in low and not any(ex in low for ex in ["grip safety", "grip only", "aluminum grip", "screw", "tape", "grip panel"]):
+        return "grips"
+    if "style grip" in low or "type grip" in low or "sand paper grip" in low:
+        return "grips"
+
+    # 8. Magwells
     if any(k in low for k in ["magwell", "mag well"]):
         return "magwells"
+
+    # 9. Magazines & Base Pads
     if any(k in low for k in ["compmag", "magazine", "magbase", "mag base", "base pad", "basepad", "bumper", "extension plate"]):
         if "release" not in low and "catch" not in low and "well" not in low:
             return "magazines"
-    if any(k in low for k in ["thumbrest", "thumb rest", "racker", "cocking handle", "charging handle", "mag release", "magazine release", "magazine catch"]):
-        return "controls"
-    if any(k in low for k in ["c-more", "optic mount", "rmr", "red dot", "reflex", "mount base", "frenzy", "alpha core"]):
-        return "optics_mounts"
-    if any(k in low for k in ["fiber optic sight", "front sight", "rear sight", "fiber sight", "iron sight", "sight set"]):
-        return "sights"
-    if any(k in low for k in ["trigger"]):
-        return "triggers"
-    if any(k in low for k in ["hammer", "grip safety", "thumb safety", "slide stop", "sear", "beavertail"]):
-        return "hammers_safeties"
-    if any(k in low for k in ["grip"]) and "safety" not in low and "screw" not in low and "tape" not in low:
-        return "grips"
+
+    # 10. Compensators (allow "Open Slide Compensator", exclude full "Comp Slide Kit/Set")
+    if any(k in low for k in ["compensator", "compansator", "comp kit", "muzzle brake"]):
+        if "slide kit" not in low and "slide set" not in low:
+            return "compensators"
+
+    # 11. Outer Barrels (exclude slide kits that bundle a threaded barrel)
+    if any(k in low for k in ["outer barrel", "fixed barrel", "threaded barrel"]):
+        if "slide" not in low:
+            return "outer_barrels"
+
+    # 12. Slides & Slide Kits (catch all CNC/Aluminum/Open/Standard/Tracker/Tactical slide kits)
+    if "slide" in low or "sight tracker kit" in low or "tactical kit set" in low:
+        if not any(ex in low for ex in ["slide stop", "cocking", "guide"]) and not re.search(r"\bracker\b", low):
+            return "slides"
+
+    # 13. Frames
     if any(k in low for k in ["frame", "chassis", "mid frame", "lower frame"]):
         return "frames"
-    if any(k in low for k in ["bbu", "blowback", "guide rod", "recoil spring", "hop up", "hop-up", "inner barrel", "short stroke", "buffer", "nozzle", "piston"]):
-        return "internals"
+
     return raw_cat
 
 
@@ -313,9 +379,9 @@ def assign_3d_mapping(category: str, title: str) -> tuple[str, str, dict]:
         meta["length"] = length
         if "split" in low or "naviara" in low:
             return ("slide", "split_naviara", meta)
-        if "limcat" in low or "open" in low or "saber" in low:
+        if any(k in low for k in ["limcat", "open", "saber", "imm", "smoking holes", "dvc"]):
             return ("slide", "limcat_open", meta)
-        if "2k11" in low or "kimber" in low or "optic" in low:
+        if any(k in low for k in ["2k11", "kimber", "dwx", "pit viper", "costa", "combat master", "tracker", "optic"]):
             return ("slide", "gsb_2k11", meta)
         if "hyper" in low or "la capa" in low:
             return ("slide", "lacapa_hyper", meta)
@@ -329,9 +395,13 @@ def assign_3d_mapping(category: str, title: str) -> tuple[str, str, dict]:
         return ("frame", "full_51", {"length": "5.1"})
 
     if category == "grips":
-        if "nexus" in low or "sandpaper" in low:
+        if "limcat" in low and "checker" in low:
+            return ("grip", "limcat_checkered", meta)
+        if "limcat" in low:
+            return ("grip", "limcat_cnc", meta)
+        if "nexus" in low or "sandpaper" in low or "sand paper" in low:
             return ("grip", "gsb_nexus", meta)
-        if "vulcan" in low or "savia" in low or "aluminum" in low or "cnc" in low:
+        if any(k in low for k in ["vulcan", "savia", "hex", "macro", "diamond", "sv", "2011", "aluminum", "aluminium", "cnc"]):
             return ("grip", "cnc_vulcan", meta)
         if "tree bark" in low or "stippl" in low:
             return ("grip", "stippled_treebark", meta)
@@ -341,7 +411,7 @@ def assign_3d_mapping(category: str, title: str) -> tuple[str, str, dict]:
         meta["length"] = "4.3" if "4.3" in low else "5.1"
         if "tornado" in low or "twist" in low or "spiral" in low:
             return ("outerBarrel", "tornado", meta)
-        if "thread" in low or "11mm" in low:
+        if "thread" in low or "11mm" in low or "14mm" in low:
             return ("outerBarrel", "threaded", meta)
         if "flute" in low or "dinging" in low or "cut" in low:
             return ("outerBarrel", "fluted", meta)
@@ -355,14 +425,14 @@ def assign_3d_mapping(category: str, title: str) -> tuple[str, str, dict]:
         return ("compensator", "revanchist_open", meta)
 
     if category == "magwells":
-        if "huge" in low or "open" in low:
+        if any(k in low for k in ["huge", "open", "large", "xl"]):
             return ("magwell", "am_huge_inf", meta)
-        if "2011" in low or "mechanics" in low:
+        if "2011" in low or "mechanics" in low or "tactical" in low:
             return ("magwell", "comp_2011", meta)
         return ("magwell", "inf_slim", meta)
 
     if category == "triggers":
-        if "flat" in low or "straight" in low or "type l" in low:
+        if "flat" in low or "straight" in low or "type l" in low or "puzzle" in low:
             return ("trigger", "flat_type_l", meta)
         if "short" in low or "speed" in low:
             return ("trigger", "short_speed", meta)
@@ -371,11 +441,9 @@ def assign_3d_mapping(category: str, title: str) -> tuple[str, str, dict]:
     if category == "hammers_safeties":
         if "grip safety" in low or "beavertail" in low:
             return ("gripSafety", "inf_beavertail", meta)
-        if "thumb safety" in low or "ambi" in low:
+        if "thumb safety" in low or "ambi" in low or "slide stop" in low:
             return ("thumbSafety", "ambi_comp", meta)
-        if "slide stop" in low:
-            return ("thumbSafety", "ambi_comp", meta)
-        if "tiger" in low or "skeleton" in low:
+        if any(k in low for k in ["tiger", "skeleton", "square", "koenig", "t-rax", "egw", "limcat"]):
             return ("hammer", "tiger_skeleton", meta)
         return ("hammer", "inf_ring", meta)
 
@@ -383,7 +451,7 @@ def assign_3d_mapping(category: str, title: str) -> tuple[str, str, dict]:
         return ("ironSights", "fiber_optic", meta)
 
     if category == "optics_mounts":
-        if "c-more" in low or "90 degree" in low or "optic mount" in low or "universal" in low or "limcat" in low:
+        if any(k in low for k in ["c-more", "90 degree", "optic mount", "scope mount", "universal", "limcat"]):
             return ("optic", "cmore_90", meta)
         return ("optic", "rmr_slide", meta)
 
@@ -401,7 +469,7 @@ def assign_3d_mapping(category: str, title: str) -> tuple[str, str, dict]:
     if category == "magazines":
         if "170mm" in low or "40 round" in low or "long" in low:
             return ("magBasePad", "open_170mm", {"is170mm": True})
-        if "extension" in low or "apex" in low or "plus" in low or "+2" in low:
+        if "extension" in low or "apex" in low or "plus" in low or "+2" in low or "mbx" in low or "m type" in low:
             return ("magBasePad", "extended_plus2", {"is170mm": False})
         return ("magBasePad", "standard_pad", {"is170mm": False})
 
@@ -433,12 +501,12 @@ def assign_ipsc_compliance(category: str, title: str, part_slot: str, style_key:
         return (["open", "standard"], "Open 及 Standard 通用：標準比賽彈匣／底板，Standard 須符合 18 發裝彈上限及盒規。")
 
     if category == "slides":
-        if "open" in low or "comp" in low or "limcat" in low or "split" in low:
-            return (["open"], "Open 比賽專用滑套（含開孔制退或分體結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。")
-        return (["open", "standard"], "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械準星即可合規出戰 Standard。")
+        if any(k in low for k in ["open", "comp", "imm", "split", "saber", "pit viper", "smoking holes", "dvc", "7\""]):
+            return (["open"], "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。")
+        return (["open", "standard"], "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。")
 
     if category == "magwells":
-        if "huge" in low:
+        if any(k in low for k in ["huge", "xl", "large"]):
             return (["open", "standard"], "Open 必備；用於 Standard 時須確認總寬度不超過 45mm 測試盒。")
         return (["open", "standard"], "Open 及 Standard 通用（須符合 225×150×45mm 標準測試盒尺寸）。")
 
@@ -451,7 +519,45 @@ def assign_ipsc_compliance(category: str, title: str, part_slot: str, style_key:
     return (["open", "standard"], "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。")
 
 
-def parse_product_page(url: str, hint_cat: str) -> dict | None:
+def extract_main_product_price(page_html: str) -> float:
+    """Extract price strictly from main product block or meta tag, never from related/upsell cards."""
+    m_main = re.search(r'<div class="product-info-main">(.*?)<div class="product media">', page_html, re.S)
+    chunk = m_main.group(1) if m_main else ""
+    price_usd = 0.0
+    if chunk:
+        m_price = re.search(r'data-price-amount="([0-9.]+)"', chunk)
+        if m_price:
+            price_usd = round(float(m_price.group(1)), 2)
+    if price_usd <= 0:
+        m_meta = re.search(r'<meta[^>]*property="product:price:amount"[^>]*content="([0-9.]+)"', page_html)
+        if m_meta:
+            price_usd = round(float(m_meta.group(1)), 2)
+    # Treat $9999 placeholder values as unpriced TBD
+    if price_usd >= 5000:
+        return 0.0
+    return price_usd
+
+
+def normalize_dedup_key(title: str) -> str:
+    """Normalize title to collapse pure single-color duplicate SKUs while preserving material/functional variants."""
+    # Remove single-color trailing parentheses like ( Black ), ( Gold ), ( BK ), ( Red )
+    color_only = re.compile(
+        r"\(\s*(?:black|silver|gold|red|blue|purple|grey|gray|green|orange|pink|bronze|tan|fde|bk|sv|gd|rd|bl|pu)\s*\)",
+        re.I,
+    )
+    cleaned = color_only.sub("", title)
+    # Also collapse multi-color option lists like ( Black / Blue / Gold / ... )
+    cleaned = re.sub(
+        r"\(\s*(?:(?:black|silver|gold|red|blue|purple|grey|gray|green|orange|pink|bk|sv|gd|rd|bl|pu|2\s*tone)\s*/\s*)+(?:black|silver|gold|red|blue|purple|grey|gray|green|orange|pink|bk|sv|gd|rd|bl|pu|2\s*tone)\s*\)",
+        "",
+        cleaned,
+        flags=re.I,
+    )
+    cleaned = re.sub(r"\s+", " ", cleaned).strip().lower()
+    return cleaned
+
+
+def parse_product_page(url: str, hint_cat: str, allow_zero_price: bool = False) -> dict | None:
     page_html = fetch_html(url)
     if not page_html:
         return None
@@ -466,14 +572,16 @@ def parse_product_page(url: str, hint_cat: str) -> dict | None:
     if not title or "404" in title.lower():
         return None
 
-    m_price = re.search(r'data-price-amount="([0-9.]+)"', page_html)
-    if not m_price:
-        m_price = re.search(r'"price"\s*:\s*"?([0-9.]+)"?', page_html)
-    price_usd = round(float(m_price.group(1)), 2) if m_price else 0.0
-    if price_usd <= 0:
+    price_usd = extract_main_product_price(page_html)
+    if price_usd <= 0 and not allow_zero_price:
         return None
 
-    in_stock = not bool(re.search(r'class="stock unavailable"', page_html, re.I))
+    m_main = re.search(r'<div class="product-info-main">(.*?)<div class="product media">', page_html, re.S)
+    stock_chunk = m_main.group(1) if m_main else page_html[:25000]
+    in_stock = not bool(re.search(r'class="stock unavailable"', stock_chunk, re.I))
+    if price_usd <= 0:
+        in_stock = False
+
     finishes = detect_finishes(title, page_html)
     category = refine_category(hint_cat, title)
     if category not in CATEGORY_META:
@@ -490,7 +598,8 @@ def parse_product_page(url: str, hint_cat: str) -> dict | None:
         "partSlot": part_slot,
         "styleKey": style_key,
         "priceUsd": price_usd,
-        "priceHkd": round(price_usd * HKD_RATE),
+        "priceHkd": round(price_usd * HKD_RATE) if price_usd > 0 else 0,
+        "priceTbd": price_usd <= 0,
         "finishes": finishes,
         "divisions": divisions,
         "complianceNotes": notes,
@@ -500,7 +609,7 @@ def parse_product_page(url: str, hint_cat: str) -> dict | None:
     }
 
 
-def parse_listing_page(url: str, hint_cat: str) -> list[dict]:
+def parse_listing_page(url: str, hint_cat: str, include_unpriced_priority: bool = False) -> list[dict]:
     page_html = fetch_html(url)
     if not page_html:
         return []
@@ -508,13 +617,19 @@ def parse_listing_page(url: str, hint_cat: str) -> list[dict]:
     items = re.findall(r'<li class="item product product-item">(.*?)</li>', page_html, re.S)
     for item in items:
         m_link = re.search(r'<a[^>]*class="product-item-link"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', item, re.S)
-        m_price = re.search(r'data-price-amount="([0-9.]+)"', item)
-        if not m_link or not m_price:
+        if not m_link:
             continue
         p_url = m_link.group(1).strip()
         title = clean_text(m_link.group(2))
-        price_usd = round(float(m_price.group(1)), 2)
-        if price_usd <= 0:
+        brand = detect_brand(title)
+        is_priority = brand in PRIORITY_BRANDS
+
+        m_price = re.search(r'data-price-amount="([0-9.]+)"', item)
+        price_usd = round(float(m_price.group(1)), 2) if m_price else 0.0
+        if price_usd >= 5000:
+            price_usd = 0.0
+
+        if price_usd <= 0 and not (include_unpriced_priority and is_priority):
             continue
         if not is_hicapa_or_optic(title, hint_cat):
             continue
@@ -523,17 +638,20 @@ def parse_listing_page(url: str, hint_cat: str) -> list[dict]:
         if cat not in CATEGORY_META:
             cat = hint_cat
         in_stock = not ("unavailable" in item.lower() or "out of stock" in item.lower())
+        if price_usd <= 0:
+            in_stock = False
         part_slot, style_key, extra_meta = assign_3d_mapping(cat, title)
         divisions, notes = assign_ipsc_compliance(cat, title, part_slot, style_key)
         results.append({
             "name": title,
-            "brand": detect_brand(title),
+            "brand": brand,
             "category": cat,
             "categoryLabelZh": CATEGORY_META[cat]["labelZh"],
             "partSlot": part_slot,
             "styleKey": style_key,
             "priceUsd": price_usd,
-            "priceHkd": round(price_usd * HKD_RATE),
+            "priceHkd": round(price_usd * HKD_RATE) if price_usd > 0 else 0,
+            "priceTbd": price_usd <= 0,
             "finishes": detect_finishes(title),
             "divisions": divisions,
             "complianceNotes": notes,
@@ -542,6 +660,28 @@ def parse_listing_page(url: str, hint_cat: str) -> list[dict]:
             "meta": extra_meta,
         })
     return results
+
+
+def enrich_item_from_page(item: dict) -> dict:
+    """Fetch product detail page to upgrade swatches/finishes and verify stock/price."""
+    page_html = fetch_html(item["url"])
+    if not page_html:
+        return item
+    finishes = detect_finishes(item["name"], page_html)
+    if finishes:
+        item["finishes"] = finishes
+    m_main = re.search(r'<div class="product-info-main">(.*?)<div class="product media">', page_html, re.S)
+    if m_main:
+        stock_chunk = m_main.group(1)
+        in_stock = not bool(re.search(r'class="stock unavailable"', stock_chunk, re.I))
+        if item["priceUsd"] <= 0:
+            real_price = extract_main_product_price(page_html)
+            if real_price > 0:
+                item["priceUsd"] = real_price
+                item["priceHkd"] = round(real_price * HKD_RATE)
+                item["priceTbd"] = False
+        item["inStock"] = in_stock and item["priceUsd"] > 0
+    return item
 
 
 def build_markdown_doc(parts: list[dict]) -> str:
@@ -576,9 +716,10 @@ def build_markdown_doc(parts: list[dict]) -> str:
             divs = " / ".join(d.upper() for d in p["divisions"])
             finishes = ", ".join(p["finishes"][:5]) + ("..." if len(p["finishes"]) > 5 else "")
             stock = "✅ 現貨" if p["inStock"] else "⏳ 暫缺"
+            price_str = f"US${p['priceUsd']:.2f} / HK${p['priceHkd']}" if p["priceUsd"] > 0 else "暫缺待定"
             name_link = f"[{p['name'].replace('|', '-')}]({p['url']})"
             lines.append(
-                f"| {p['brand']} | {name_link} | US${p['priceUsd']:.2f} / HK${p['priceHkd']} | {divs} | {finishes} | {stock} | {p['complianceNotes']} |"
+                f"| {p['brand']} | {name_link} | {price_str} | {divs} | {finishes} | {stock} | {p['complianceNotes']} |"
             )
         lines.append("")
 
@@ -586,12 +727,12 @@ def build_markdown_doc(parts: list[dict]) -> str:
 
 
 def main():
-    print("1/3 Fetching verified signature seed products from shop.jkarmy.com...")
+    print("1/4 Fetching verified signature seed products from shop.jkarmy.com...")
     by_url: dict[str, dict] = {}
     seed_urls_set = set()
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        fut_to_seed = {ex.submit(parse_product_page, url, cat): (cat, url) for cat, url in SEED_URLS}
+        fut_to_seed = {ex.submit(parse_product_page, url, cat, True): (cat, url) for cat, url in SEED_URLS}
         for fut in concurrent.futures.as_completed(fut_to_seed):
             cat, url = fut_to_seed[fut]
             item = fut.result()
@@ -601,48 +742,97 @@ def main():
                 seed_urls_set.add(item["url"])
     print(f"   Seed items verified: {len(by_url)} / {len(SEED_URLS)}")
 
-    print("2/3 Fetching category pages from shop.jkarmy.com/airsoft-parts (IPSC filter)...")
+    print("2/4 Fetching full Gunsmith Bros & Mechanics Guy brand searches + IPSC category pages...")
+    brand_items = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        fut_to_brand = {ex.submit(parse_listing_page, url, cat, True): (cat, url) for cat, url in BRAND_SEARCH_PAGES}
+        for fut in concurrent.futures.as_completed(fut_to_brand):
+            brand_items.extend(fut.result())
+    print(f"   Brand-search Hi-Capa candidates: {len(brand_items)}")
+
     listing_items = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
-        fut_to_page = {ex.submit(parse_listing_page, url, cat): (cat, url) for cat, url in CATEGORY_PAGES}
+        fut_to_page = {ex.submit(parse_listing_page, url, cat, False): (cat, url) for cat, url in CATEGORY_PAGES}
         for fut in concurrent.futures.as_completed(fut_to_page):
             listing_items.extend(fut.result())
-    print(f"   Raw Hi-Capa/Optic listing candidates: {len(listing_items)}")
+    print(f"   General category Hi-Capa/Optic candidates: {len(listing_items)}")
 
-    # Merge unique listing items
-    for item in listing_items:
+    # Merge unique items (brand searches first so priority brands get full coverage)
+    for item in brand_items + listing_items:
         if item["url"] not in by_url:
             item["isFeatured"] = False
             by_url[item["url"]] = item
 
-    # Curate balanced ~105 items across all 13 categories (always keeping featured seeds & prioritizing in-stock diverse brands)
+    # Curate: retain ALL deduplicated Gunsmith Bros & Mechanics Guy Hi-Capa/2011 parts
+    # (both in-stock and out-of-stock) plus balanced flagship parts from other IPSC brands.
     curated: list[dict] = []
     for cat_key, meta in CATEGORY_META.items():
         pool = [p for p in by_url.values() if p["category"] == cat_key]
-        # Sort: featured first, then in-stock, then price descending for top CNC parts
-        pool.sort(key=lambda x: (not x.get("isFeatured", False), not x["inStock"], -x["priceUsd"]))
 
-        selected = []
-        seen_names = set()
-        for p in pool:
-            # Avoid near-duplicate color-only variants unless pool is small
-            norm = re.sub(r"\([^)]*\)", "", p["name"]).strip().lower()[:48]
-            if norm in seen_names and not p.get("isFeatured") and len(pool) > meta["targetCount"]:
+        # Separate priority brands (Gunsmith Bros, Mechanics Guy) from other brands
+        priority_pool = [p for p in pool if p["brand"] in PRIORITY_BRANDS]
+        other_pool = [p for p in pool if p["brand"] not in PRIORITY_BRANDS]
+
+        # Sort priority pool: featured first, in-stock first, multi-color parent (more finishes) before single-color, price desc
+        priority_pool.sort(key=lambda x: (
+            not x.get("isFeatured", False),
+            not x["inStock"],
+            -len(x.get("finishes", [])),
+            -x["priceUsd"],
+            x["name"],
+        ))
+
+        selected_priority = []
+        seen_priority_keys = set()
+        for p in priority_pool:
+            norm = normalize_dedup_key(p["name"])
+            if norm in seen_priority_keys and not p.get("isFeatured"):
                 continue
-            seen_names.add(norm)
-            selected.append(p)
-            if len(selected) >= meta["targetCount"]:
+            seen_priority_keys.add(norm)
+            selected_priority.append(p)
+
+        # Sort other brands: featured first, in-stock first, price desc; cap around targetCount (min 4 other-brand items if available)
+        other_pool.sort(key=lambda x: (not x.get("isFeatured", False), not x["inStock"], -x["priceUsd"]))
+        other_cap = max(4, meta["targetCount"] - min(len(selected_priority), meta["targetCount"] // 2))
+        selected_other = []
+        seen_other_keys = set()
+        for p in other_pool:
+            norm = normalize_dedup_key(p["name"])
+            if norm in seen_other_keys and not p.get("isFeatured"):
+                continue
+            seen_other_keys.add(norm)
+            selected_other.append(p)
+            if len(selected_other) >= other_cap:
                 break
-        curated.extend(selected)
+
+        combined = selected_priority + selected_other
+        combined.sort(key=lambda x: (
+            not x.get("isFeatured", False),
+            x["brand"] not in PRIORITY_BRANDS,
+            not x["inStock"],
+            -x["priceUsd"],
+        ))
+        curated.extend(combined)
+
+    # Enrich non-seed priority-brand items from their product detail pages to fetch true swatches & verify stock
+    to_enrich = [p for p in curated if p["brand"] in PRIORITY_BRANDS and p["url"] not in seed_urls_set]
+    print(f"3/4 Enriching {len(to_enrich)} Gunsmith Bros & Mechanics Guy product pages for real swatches...")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        list(ex.map(enrich_item_from_page, to_enrich))
 
     # Assign stable sequential IDs
     for idx, p in enumerate(curated, 1):
         p["id"] = f"jk-{p['category'][:3]}-{idx:03d}"
 
-    print(f"3/3 Writing {len(curated)} curated HK IPSC parts...")
+    print(f"4/4 Writing {len(curated)} curated HK IPSC parts...")
+    gsb_cnt = sum(1 for p in curated if p["brand"] == "Gunsmith Bros")
+    mg_cnt = sum(1 for p in curated if p["brand"] == "Mechanics Guy")
+    print(f"   Focus brands -> Gunsmith Bros: {gsb_cnt} | Mechanics Guy: {mg_cnt}")
     for cat_key, meta in CATEGORY_META.items():
         cnt = sum(1 for p in curated if p["category"] == cat_key)
-        print(f"   - {cat_key:18s}: {cnt} items")
+        gsb_c = sum(1 for p in curated if p["category"] == cat_key and p["brand"] == "Gunsmith Bros")
+        mg_c = sum(1 for p in curated if p["category"] == cat_key and p["brand"] == "Mechanics Guy")
+        print(f"   - {cat_key:18s}: {cnt:3d} items (GSB: {gsb_c:2d}, MG: {mg_c:2d})")
 
     DATA_OUT.parent.mkdir(parents=True, exist_ok=True)
     DOCS_OUT.parent.mkdir(parents=True, exist_ok=True)

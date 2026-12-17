@@ -5,11 +5,15 @@
 
 export const HKD_RATE = 7.8;
 
-export function formatPrice(usd, currency = 'HKD') {
-  if (currency === 'USD') {
-    return `US$${Number(usd || 0).toFixed(2)}`;
+export function formatPrice(usd, currency = 'HKD', allowZeroLabel = false) {
+  const num = Number(usd || 0);
+  if (num <= 0 && !allowZeroLabel) {
+    return '暫缺 / 價格待定';
   }
-  return `HK$${Math.round(Number(usd || 0) * HKD_RATE).toLocaleString('en-US')}`;
+  if (currency === 'USD') {
+    return `US$${num.toFixed(2)}`;
+  }
+  return `HK$${Math.round(num * HKD_RATE).toLocaleString('en-US')}`;
 }
 
 /**
@@ -72,8 +76,8 @@ export function buildBomItems(config, parts) {
     }
   }
 
-  // If Frame-mounted C-More is selected, also add a Red Dot Sight alongside the Optic Mount if matched item was a mount
-  if (config.opticMode === 'cmore_90') {
+  // If Frame-mounted C-More / INF Bridge is selected, also add a Red Dot Sight alongside the Optic Mount if matched item was a mount
+  if (config.opticMode === 'cmore_90' || config.opticMode === 'inf_bridge') {
     const existingOptic = rows.find((r) => r.part.partSlot === 'optic');
     if (existingOptic && existingOptic.part.name.toLowerCase().includes('mount')) {
       const reflexDot = parts.find((p) => p.category === 'optics_mounts' && !p.name.toLowerCase().includes('mount') && !p.name.toLowerCase().includes('plate'));
@@ -126,35 +130,37 @@ function csvCell(val) {
 }
 
 export function exportBomCsv(bom, config) {
-  const header = ['部位 Slot', '品牌 Brand', '零件名稱 Part Name', 'USD', 'HKD', '適用組別 Divisions', 'JK Army 連結 URL'];
+  const header = ['部位 Slot', '商店 Store', '品牌 Brand', '零件名稱 Part Name', 'USD', 'HKD', '適用組別 Divisions', '購買連結 URL'];
   const lines = [header.map(csvCell).join(',')];
   for (const row of bom.rows) {
     const p = row.part;
     lines.push([
       row.slotLabel,
+      p.store || 'J.K. ARMY',
       p.brand,
       p.name,
-      p.priceUsd.toFixed(2),
-      p.priceHkd,
+      p.priceUsd > 0 ? p.priceUsd.toFixed(2) : 'TBD',
+      p.priceHkd > 0 ? p.priceHkd : 'TBD',
       p.divisions.map((d) => d.toUpperCase()).join(' / '),
       p.url,
     ].map(csvCell).join(','));
   }
-  lines.push(['TOTAL 總計', '', `${bom.rows.length} 件零件 (${config.division.toUpperCase()})`, bom.totalUsd.toFixed(2), bom.totalHkd, '', ''].map(csvCell).join(','));
+  lines.push(['TOTAL 總計', '', '', `${bom.rows.length} 件零件 (${config.division.toUpperCase()})`, bom.totalUsd.toFixed(2), bom.totalHkd, '', ''].map(csvCell).join(','));
   downloadBlob('\uFEFF' + lines.join('\n'), `hk-ipsc-hicapa-bom-${config.division}.csv`, 'text/csv;charset=utf-8;');
 }
 
 export function exportCatalogCsv(parts) {
-  const header = ['ID', '分類 Category', '品牌 Brand', '零件名稱 Part Name', 'USD', 'HKD', '組別 Divisions', '可選顏色 Finishes', '庫存 Stock', '合規備註 Notes', 'JK Army URL'];
+  const header = ['ID', '商店 Store', '分類 Category', '品牌 Brand', '零件名稱 Part Name', 'USD', 'HKD', '組別 Divisions', '可選顏色 Finishes', '庫存 Stock', '合規備註 Notes', '商品連結 URL'];
   const lines = [header.map(csvCell).join(',')];
   for (const p of parts) {
     lines.push([
       p.id,
+      p.store || 'J.K. ARMY',
       p.categoryLabelZh,
       p.brand,
       p.name,
-      p.priceUsd.toFixed(2),
-      p.priceHkd,
+      p.priceUsd > 0 ? p.priceUsd.toFixed(2) : 'TBD',
+      p.priceHkd > 0 ? p.priceHkd : 'TBD',
       p.divisions.map((d) => d.toUpperCase()).join(' / '),
       (p.finishes || []).join('; '),
       p.inStock ? 'In Stock' : 'Out of Stock',
@@ -162,7 +168,7 @@ export function exportCatalogCsv(parts) {
       p.url,
     ].map(csvCell).join(','));
   }
-  downloadBlob('\uFEFF' + lines.join('\n'), 'hk-ipsc-jkarmy-parts-catalog.csv', 'text/csv;charset=utf-8;');
+  downloadBlob('\uFEFF' + lines.join('\n'), 'hk-ipsc-hicapa-parts-catalog.csv', 'text/csv;charset=utf-8;');
 }
 
 export function formatBomPlainText(bom, config, currency = 'HKD') {
@@ -176,7 +182,7 @@ export function formatBomPlainText(bom, config, currency = 'HKD') {
     lines.push(`  價錢: ${formatPrice(p.priceUsd, currency)} | 連結: ${p.url}`);
   }
   lines.push('');
-  lines.push(`總計 (${bom.rows.length} 件): ${formatPrice(bom.totalUsd, currency)} (US$${bom.totalUsd.toFixed(2)} / HK$${bom.totalHkd.toLocaleString('en-US')})`);
+  lines.push(`總計 (${bom.rows.length} 件): ${formatPrice(bom.totalUsd, currency, true)} (US$${bom.totalUsd.toFixed(2)} / HK$${bom.totalHkd.toLocaleString('en-US')})`);
   return lines.join('\n');
 }
 

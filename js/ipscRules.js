@@ -23,7 +23,8 @@ export function computePistolDimensions(config) {
   const is43 = config.slideLength === '4.3';
   let lengthMm = is43 ? 199 : 222;
 
-  if (config.compensator === 'inf_2port') lengthMm += 26;
+  if (config.compensator === 'rev_stac') lengthMm += 21;
+  else if (config.compensator === 'inf_2port') lengthMm += 26;
   else if (config.compensator === 'revanchist_open') lengthMm += 29;
   else if (config.compensator === 'limcat_3port') lengthMm += 36;
   else if (config.outerBarrel === 'threaded') lengthMm += 7;
@@ -35,15 +36,16 @@ export function computePistolDimensions(config) {
   else if (config.magBasePad === 'open_170mm') heightMm += 34;     // 170mm (Open only)
 
   if (config.opticMode === 'rmr_slide') heightMm += 22;
-  else if (config.opticMode === 'cmore_90') heightMm += 30;
+  else if (config.opticMode === 'cmore_90' || config.opticMode === 'inf_bridge') heightMm += 30;
 
   // Width (across widest external feature: safeties / magwell / thumb rest / racker)
   let widthMm = 38; // Hi-Capa ambi safety baseline
   if (config.magwell === 'inf_slim') widthMm = Math.max(widthMm, 40);
+  else if (config.magwell === 'drblack_type_c') widthMm = Math.max(widthMm, 41.5);
   else if (config.magwell === 'comp_2011') widthMm = Math.max(widthMm, 43);
   else if (config.magwell === 'am_huge_inf') widthMm = Math.max(widthMm, 44.5);
 
-  if (config.opticMode === 'cmore_90') widthMm = Math.max(widthMm, 52);
+  if (config.opticMode === 'cmore_90' || config.opticMode === 'inf_bridge') widthMm = Math.max(widthMm, 52);
   if (config.thumbRest !== 'none') widthMm += 13;
   if (config.slideRacker !== 'none') widthMm += 15;
 
