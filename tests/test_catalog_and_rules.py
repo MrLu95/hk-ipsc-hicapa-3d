@@ -30,7 +30,7 @@ class TestJkArmyIpscCatalog(unittest.TestCase):
         self.assertGreaterEqual(len(bb_parts), 120, "Expected at least 120 Bang Bang exterior Hi-Capa parts")
         bb_cats = {p["category"] for p in bb_parts}
         for req_cat in (
-            "slides", "frames", "grips", "outer_barrels", "compensators",
+            "kits", "slides", "frames", "grips", "outer_barrels", "guide_rods", "compensators",
             "magwells", "triggers", "hammers_safeties", "sights", "optics_mounts",
             "controls", "magazines",
         ):
@@ -154,6 +154,7 @@ class TestJkArmyIpscCatalog(unittest.TestCase):
             "js/ipscRules.js",
             "js/catalogView.js",
             "js/bomExport.js",
+            "js/partSearch.js",
         ]
         for rel in required:
             self.assertTrue((ROOT / rel).exists(), f"Missing web app file: {rel}")
@@ -165,6 +166,130 @@ class TestJkArmyIpscCatalog(unittest.TestCase):
         self.assertIn("widthMm: 45", js)
         self.assertIn("NO_OPTICS_IN_STANDARD", js)
         self.assertIn("NO_COMP_IN_STANDARD", js)
+
+    def test_kits_category_and_schema(self):
+        self.assertEqual(self.data["categories"][0]["key"], "kits", "Expected kits category first in catalog")
+        kits = [p for p in self.parts if p["category"] == "kits"]
+        self.assertGreaterEqual(len(kits), 35, "Expected at least 35 bundled kits across JK Army + Bang Bang")
+        self.assertTrue(any(p.get("store") == "Bang Bang" for p in kits), "Expected Bang Bang kits")
+        self.assertTrue(any(p.get("store") == "J.K. ARMY" for p in kits), "Expected J.K. ARMY kits")
+
+        valid_kit_types = {
+            "open_slide_frame_kit",
+            "open_slide_kit",
+            "slide_frame_kit",
+            "slide_barrel_kit",
+            "barrel_comp_kit",
+        }
+        for p in kits:
+            self.assertEqual(p["partSlot"], "kit", f"Kit {p['name']} must have partSlot='kit'")
+            spec = p.get("kitSpec")
+            self.assertIsInstance(spec, dict, f"Kit {p['name']} missing kitSpec")
+            self.assertIn(spec.get("kitType"), valid_kit_types)
+            self.assertTrue(spec.get("kitTypeLabelZh"))
+            slots = spec.get("includedSlots", [])
+            labels = spec.get("includedLabelsZh", [])
+            self.assertGreaterEqual(len(slots), 2, f"Kit {p['name']} must bundle at least 2 slots")
+            self.assertEqual(len(slots), len(labels), f"Mismatched includedLabelsZh in {p['name']}")
+            self.assertIsInstance(spec.get("presetConfig"), dict)
+
+    def test_limcat_open_kits_and_bundles_not_split(self):
+        kits = [p for p in self.parts if p["category"] == "kits"]
+        # 5KU & GSB & Revanchist Limcat Saber Cat Open Kits must bundle slide + outerBarrel + compensator
+        limcat_open_kits = [p for p in kits if "saber cat" in p["name"].lower() or "sabercat" in p["name"].lower()]
+        self.assertGreaterEqual(len(limcat_open_kits), 3, "Expected Limcat Saber Cat Open Kits in kits category")
+        for p in limcat_open_kits:
+            self.assertEqual(p["kitSpec"]["includedSlots"], ["slide", "outerBarrel", "compensator"])
+            self.assertEqual(p["divisions"], ["open"])
+
+        # Slide & Frame kits must bundle slide + frame
+        sf_kits = [p for p in kits if p["kitSpec"]["kitType"] == "slide_frame_kit"]
+        self.assertGreaterEqual(len(sf_kits), 3)
+        for p in sf_kits:
+            self.assertEqual(p["kitSpec"]["includedSlots"], ["slide", "frame"])
+
+        # Sight Tracker slide sets must bundle slide + outerBarrel
+        tracker_kits = [p for p in kits if "sight tracker" in p["name"].lower()]
+        self.assertGreaterEqual(len(tracker_kits), 4)
+        for p in tracker_kits:
+            self.assertEqual(p["kitSpec"]["includedSlots"], ["slide", "outerBarrel"])
+
+    def test_no_multi_part_kits_left_in_standalone_slides(self):
+        standalone_slides = [p for p in self.parts if p["category"] == "slides"]
+        self.assertGreaterEqual(len(standalone_slides), 40)
+        for p in standalone_slides:
+            low = p["name"].lower()
+            self.assertNotIn("open slide set", low, f"Open slide kit left in slides: {p['name']}")
+            self.assertNotIn("open slide kit", low, f"Open slide kit left in slides: {p['name']}")
+            self.assertNotIn("slide & frame", low, f"Slide & frame kit left in slides: {p['name']}")
+            self.assertNotIn("slide and frame", low, f"Slide & frame kit left in slides: {p['name']}")
+            self.assertNotIn("kitSpec", p, f"Standalone slide should not carry kitSpec: {p['name']}")
+
+    def test_webapp_kit_wiring(self):
+        bom_js = (ROOT / "js" / "bomExport.js").read_text(encoding="utf-8")
+        app_js = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
+        cat_js = (ROOT / "js" / "catalogView.js").read_text(encoding="utf-8")
+
+        for token in ("resolveActiveKit", "getKitLockedSlots", "lockedSlots.has(entry.slot)"):
+            self.assertIn(token, bom_js)
+        for token in ("activeKitId", "applyKitPart", "detachActiveKit", "kit-lock-banner", "bom-row-kit"):
+            self.assertIn(token, app_js)
+        for token in ("kits_only", "badge-kit", "kit-contents-strip"):
+            self.assertIn(token, cat_js)
+
+
+    def test_guide_rod_separated_from_outer_barrel(self):
+        # 1. Dedicated guide_rods catalog category with both JK Army & Bang Bang products
+        rods = [p for p in self.parts if p["category"] == "guide_rods"]
+        self.assertGreaterEqual(len(rods), 20, "Expected >= 20 guide rod & plug products")
+        self.assertTrue(any(p.get("store") == "J.K. ARMY" for p in rods), "Expected JK Army guide rods")
+        self.assertTrue(any(p.get("store") == "Bang Bang" for p in rods), "Expected Bang Bang guide rods")
+        for p in rods:
+            self.assertEqual(p["partSlot"], "guideRod")
+            self.assertIn(p["styleKey"], ("cowcow_rm1", "lacapa_tornado", "nexxspeed_fluted", "keketac_tungsten"))
+
+        # 2. Separate 3D assemblies in pistolGeometry.js & blowback coupling in scene3d.js
+        geo = (ROOT / "js" / "pistolGeometry.js").read_text(encoding="utf-8")
+        scene = (ROOT / "js" / "scene3d.js").read_text(encoding="utf-8")
+        app = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
+        bom = (ROOT / "js" / "bomExport.js").read_text(encoding="utf-8")
+
+        self.assertIn("registerPart('outerBarrel'", geo)
+        self.assertIn("registerPart('guideRod'", geo)
+        self.assertIn("registerPart('guidePlug'", geo)
+        self.assertIn("assemblies.guidePlug", scene)
+        for st in ("cowcow_rm1", "lacapa_tornado", "nexxspeed_fluted", "keketac_tungsten"):
+            self.assertIn(st, geo)
+            self.assertIn(st, app)
+        self.assertIn("slot: 'guideRod'", bom)
+
+    def test_per_category_part_search_wiring(self):
+        search_js = (ROOT / "js" / "partSearch.js").read_text(encoding="utf-8")
+        app_js = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
+        cat_js = (ROOT / "js" / "catalogView.js").read_text(encoding="utf-8")
+        css = (ROOT / "css" / "styles.css").read_text(encoding="utf-8")
+
+        for token in ("tokenizeQuery", "matchesSearchQuery", "buildPartSearchText", "filterParts", "highlightText"):
+            self.assertIn(token, search_js)
+
+        for token in (
+            "partSearchState",
+            "internalsSearchQuery",
+            "_renderPartSearchBarHtml",
+            "_renderVisualSkuPickerHtml",
+            "partSearchInput",
+            "partSearchableBody",
+            "internalsSearchInput",
+            "bomInternalsList",
+            "studio-sku-list",
+        ):
+            self.assertIn(token, app_js)
+
+        for token in ("highlightText", "_updateResultsOnly", "btnClearCatSearch", "catalogResultMeta"):
+            self.assertIn(token, cat_js)
+
+        for token in (".part-search-panel", ".studio-sku-list", ".studio-sku-item", "mark.search-hl"):
+            self.assertIn(token, css)
 
 
 if __name__ == "__main__":

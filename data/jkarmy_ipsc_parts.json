@@ -11,9 +11,15 @@
     }
   ],
   "currencyRateHkd": 7.8,
-  "generatedAt": "2026-12-18T03:07:26+08:00",
-  "totalParts": 339,
+  "generatedAt": "2026-12-18T17:54:34+08:00",
+  "totalParts": 379,
   "categories": [
+    {
+      "key": "kits",
+      "labelZh": "完整套件 Kits & Sets",
+      "labelEn": "Complete Kits & Sets",
+      "slot": "kit"
+    },
     {
       "key": "slides",
       "labelZh": "滑套 Slides",
@@ -37,6 +43,12 @@
       "labelZh": "外管 Outer Barrels",
       "labelEn": "Outer Barrels",
       "slot": "outerBarrel"
+    },
+    {
+      "key": "guide_rods",
+      "labelZh": "回膛桿組 Guide Rods",
+      "labelEn": "Guide Rods & Plugs",
+      "slot": "guideRod"
     },
     {
       "key": "compensators",
@@ -97,9 +109,9 @@
     {
       "name": "Gunsmith Bros Aluminum Kimber Style 2K11 Comp Optic Slide For Marui TM Hi-Capa GBBP Series",
       "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
       "styleKey": "gsb_2k11",
       "priceUsd": 240.38,
       "priceHkd": 1875,
@@ -112,7 +124,7 @@
       "divisions": [
         "open"
       ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
       "inStock": true,
       "url": "https://shop.jkarmy.com/gunsmith-bros-aluminum-kimber-style-2k11-comp-optic-slide-for-marui-tm-hi-capa-gbbp-series.html",
       "meta": {
@@ -120,14 +132,35 @@
       },
       "isFeatured": true,
       "id": "jk-sli-001",
-      "store": "J.K. ARMY"
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "gsb_2k11",
+          "outerBarrel": "fluted",
+          "compensator": "rev_stac"
+        }
+      }
     },
     {
       "name": "5KU Limcat Style Saber Cat Open Slide Set For Marui TM Hi-Capa GBBP Series",
       "brand": "5KU",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
       "styleKey": "limcat_open",
       "priceUsd": 219.23,
       "priceHkd": 1710,
@@ -141,7 +174,7 @@
       "divisions": [
         "open"
       ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
       "inStock": true,
       "url": "https://shop.jkarmy.com/5ku-gb-656.html",
       "meta": {
@@ -149,7 +182,2185 @@
       },
       "isFeatured": true,
       "id": "jk-sli-002",
-      "store": "J.K. ARMY"
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "limcat_3port"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros INF Style IMM Spider 7\" Slide & Frame Set For Marui TM Hi-Capa GBBP Series ( Deluxe Version )",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 628.21,
+      "priceHkd": 4900,
+      "priceTbd": false,
+      "finishes": [
+        "Black Slide X Blue Mount",
+        "Black Slide X Red Mount",
+        "Grey Slide X Grey Mount",
+        "Silver Slide X Red Mount"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 下身槍架 Frame ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-osk-immsp.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-006",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_frame_kit",
+        "kitTypeLabelZh": "Open 上下身全套件（滑套＋槍架＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "frame",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "下身槍架 Frame",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "frameStyle": "full_51",
+          "outerBarrel": "fluted",
+          "compensator": "inf_2port"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros Limcat Style Tracker Optics Standard Slide Set For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 501.92,
+      "priceHkd": 3915,
+      "priceTbd": false,
+      "finishes": [
+        "2 Tone",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-lct.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-007",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "hypertek_sight_tracker",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros LimCat Style Concealed Comp Carry Optic Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 497.44,
+      "priceHkd": 3880,
+      "priceTbd": false,
+      "finishes": [
+        "Grey",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-lccc.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-008",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "limcat_3port"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros EB Style Tracker Standard Slide Set With Threaded Barrel For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 453.46,
+      "priceHkd": 3537,
+      "priceTbd": false,
+      "finishes": [
+        "Grey",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-ebtt.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-009",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "hypertek_sight_tracker",
+          "outerBarrel": "threaded"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros EB Style Tracker Standard Slide Set For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 441.41,
+      "priceHkd": 3443,
+      "priceTbd": false,
+      "finishes": [
+        "Grey",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-ebt.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-010",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "hypertek_sight_tracker",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros Limcat Style Saber Cat Open Slide Set For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 441.41,
+      "priceHkd": 3443,
+      "priceTbd": false,
+      "finishes": [
+        "2 Tone",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-osk-lcsc.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-011",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "limcat_3port"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum DWX 2011Style Optics Slide Kit Set For Tokyo Marui TM Hi-Capa Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 430.77,
+      "priceHkd": 3360,
+      "priceTbd": false,
+      "finishes": [
+        "Grey",
+        "Black",
+        "Silver",
+        "2 Tone Black",
+        "2 Tone Grey"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-dwx.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-012",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "gsb_2k11",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros INF Slope Style Optic Division Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 423.97,
+      "priceHkd": 3307,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "2 Tone Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-inf-slope-style-optic-division-slide-kit-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-013",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "gsb_2k11",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros INF Traditional Style Optic Division Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 423.97,
+      "priceHkd": 3307,
+      "priceTbd": false,
+      "finishes": [
+        "Grey",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-inf-traditional-style-optic-division-kit-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-014",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "gsb_2k11",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros SV US Flag Style Optic Division Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 423.97,
+      "priceHkd": 3307,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "2 Tone Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-sv-us-flag-style-optic-division-slide-kit-for-marui-tm-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-015",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "gsb_2k11",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum INF Style IMM ORG. Slide Set For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 350.0,
+      "priceHkd": 2730,
+      "priceTbd": false,
+      "finishes": [
+        "2 Tone",
+        "Grey",
+        "Black",
+        "Silver",
+        "2 Tone Grey"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-osl-immo.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-016",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "inf_2port"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros INF Style IMM Cobra Slide Set For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 350.0,
+      "priceHkd": 2730,
+      "priceTbd": false,
+      "finishes": [
+        "2 Tone",
+        "Grey",
+        "Black",
+        "Silver",
+        "2 Tone Grey"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-osl-immco.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-017",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "inf_2port"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros Aluminum Limcat Style Multicuts 5\" Optic Ready Slide w/ Long Dust Cover Frame Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 325.38,
+      "priceHkd": 2538,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "2 Tone Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 下身槍架 Frame），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-lcmc5olc.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-018",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_frame_kit",
+        "kitTypeLabelZh": "上下身套裝（滑套＋槍架）",
+        "includedSlots": [
+          "slide",
+          "frame"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "下身槍架 Frame"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "frameStyle": "full_51"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros Aluminum Limcat Style Multicuts 5\" Standard Slide w/ Long Dust Cover Frame Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 294.23,
+      "priceHkd": 2295,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "2 Tone Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 下身槍架 Frame），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-lcmc5lc.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-019",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_frame_kit",
+        "kitTypeLabelZh": "上下身套裝（滑套＋槍架）",
+        "includedSlots": [
+          "slide",
+          "frame"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "下身槍架 Frame"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "frameStyle": "full_51"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum TT Combat Master Style Open Slide Kit Set For Tokyo Marui TM Hi-Capa Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 282.56,
+      "priceHkd": 2204,
+      "priceTbd": false,
+      "finishes": [
+        "2 Tone",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-osl-ttio.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-020",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros INF Style ARROW Sight Tracker Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 282.05,
+      "priceHkd": 2200,
+      "priceTbd": false,
+      "finishes": [
+        "2 Tone",
+        "Grey",
+        "Black",
+        "Silver",
+        "2 Tone Grey"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssl-svast.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-021",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "hypertek_sight_tracker",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros X-Sight Tracker Style Slide For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 251.28,
+      "priceHkd": 1960,
+      "priceTbd": false,
+      "finishes": [
+        "2 Tone",
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-xt.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-022",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "hypertek_sight_tracker",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros ST Costa Style Carry Comp Slide Set for Marui Hi-Capa ( Black )",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 498.0,
+      "priceHkd": 3884,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-st-costa-style-carry-comp-slide-set-for-marui-hi-capa-black.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-039",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "gsb_2k11",
+          "outerBarrel": "fluted",
+          "compensator": "rev_stac"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros TT Style Pit Viper Slide Set for Marui Hi-Capa GBBP Series ( Limited Edition ) ( John Wick )",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 493.59,
+      "priceHkd": 3850,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-ttipv-bk.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-040",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "gsb_2k11",
+          "outerBarrel": "fluted",
+          "compensator": "rev_stac"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros ST DV Style Tactical Kit Set for Marui Hi-Capa GBBP Series ( Limited Edition )",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "edge_mega",
+      "priceUsd": 415.0,
+      "priceHkd": 3237,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gunsmith-bros-st-dv-style-tactical-kit-set-for-marui-hi-capa-gbbp-series-limited-edition.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-041",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "edge_mega",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros S Style DVC Steel Open Slide for TM Hi-Capa ( Black Slide Gold Comp )",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 306.15,
+      "priceHkd": 2388,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Gold"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-os-dvcs-b.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-042",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "rev_stac"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros S Style DVC Steel Open Slide for TM Hi-Capa ( 2 Tone Slide with Comp )",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 306.15,
+      "priceHkd": 2388,
+      "priceTbd": false,
+      "finishes": [
+        "2 Tone"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-os-dvcs-2tb.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-043",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "rev_stac"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum Double Tap 2011 Slide Kit For TM Hi-Capa GBBP Series ( 鎗王 2000 Rick IPSC )",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "edge_mega",
+      "priceUsd": 0.0,
+      "priceHkd": 0,
+      "priceTbd": true,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-osk-sticom-bk.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-045",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "edge_mega",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum Limcat Sabercat Style Open Slide Kit Set For Tokyo Marui TM Hi-Capa Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 0.0,
+      "priceHkd": 0,
+      "priceTbd": true,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-osk-sc.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-046",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "limcat_3port"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum Smoking Holes Open Slide Kit Set For Tokyo Marui TM Hi-Capa Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 0.0,
+      "priceHkd": 0,
+      "priceTbd": true,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-osk-sh.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-047",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      }
+    },
+    {
+      "name": "Gunsmith Bros INF Style FORMULA Sight Tracker Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 0.0,
+      "priceHkd": 0,
+      "priceTbd": true,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": false,
+      "url": "https://shop.jkarmy.com/gs-tm-ssk-svfst.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-048",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "hypertek_sight_tracker",
+          "outerBarrel": "bull"
+        }
+      }
+    },
+    {
+      "name": "FPR Steel IMM \"Modified\" Style Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "FPR",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 1466.67,
+      "priceHkd": 11440,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-kit-inf-mod-st.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-051",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "inf_2port"
+        }
+      }
+    },
+    {
+      "name": "FPR Aluminum IMM \"Modified\" Style Slide Kit For Marui TM Hi-Capa GBBP Series",
+      "brand": "FPR",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 648.72,
+      "priceHkd": 5060,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/fpr-kit-inf-mod-alu.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-sli-052",
+      "store": "J.K. ARMY",
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "inf_2port"
+        }
+      }
+    },
+    {
+      "name": "Hypertek 3D Printed SV Style Sight Tracker Heavyweight 5.1\" Slide Set for Hi-Capa - V2",
+      "brand": "Hypertek",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "hypertek_sight_tracker",
+      "priceUsd": 269.23,
+      "priceHkd": 2100,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-sv-style-sight-tracker-heavyweight-5-1-slide-set-for-hi-capa-v2",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-sight-tracker-heavyweight-51-slide-set-for-hi-capa-v2hypertek-3d-printed-sv-style-sight-tracker-heavyweight-51-slide-set-for-hi-cap-3618032.png?v=1792932860&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "hypertek_sight_tracker",
+          "outerBarrel": "bull"
+        }
+      },
+      "id": "bb-kit-001"
+    },
+    {
+      "name": "Hypertek 3D Printed SV Style Sight Tracker 5.1\" Slide Set for Hi-Capa - V2",
+      "brand": "Hypertek",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "hypertek_sight_tracker",
+      "priceUsd": 246.15,
+      "priceHkd": 1920,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-sv-style-sight-tracker-5-1-slide-set-for-hi-capa-v2",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-sight-tracker-heavyweight-51-slide-set-for-hi-capa-v2hypertek-3d-printed-sv-style-sight-tracker-heavyweight-51-slide-set-for-hi-cap-3618032.png?v=1792932860&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "hypertek_sight_tracker",
+          "outerBarrel": "bull"
+        }
+      },
+      "id": "bb-kit-002"
+    },
+    {
+      "name": "Hypertek 3D Printed Sight Tracker Slide For Hi-Capa 5.1\" Pre Order",
+      "brand": "Hypertek",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "hypertek_sight_tracker",
+      "priceUsd": 205.13,
+      "priceHkd": 1600,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 外管 Outer Barrel），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": false,
+      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-sight-tracker-slide-for-hi-capa-5-1-pre-order",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-sight-tracker-51-slide-set-for-hi-capahypertek-3d-printed-sv-style-sight-tracker-51-slide-set-for-hi-capagbb-pistol-slide-sethypert-2538143.jpg?v=1776064867&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "kitSpec": {
+        "kitType": "slide_barrel_kit",
+        "kitTypeLabelZh": "滑套連外管套裝（滑套＋外管）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "hypertek_sight_tracker",
+          "outerBarrel": "bull"
+        }
+      },
+      "id": "bb-kit-005"
+    },
+    {
+      "name": "Hypertek 3D Printed Heavyweight EG Style Open 4.3\" Hybrid Slide Kit for Hi-Capa",
+      "brand": "Hypertek",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 282.05,
+      "priceHkd": 2200,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-heavyweight-eg-style-open-4-3-hybrid-slide-kit-for-hi-capa",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-heavyweight-eg-style-open-43-hybrid-slide-kit-for-hi-capahypertek-3d-printed-heavyweight-eg-style-open-43-hybrid-slide-kit-for-hi-capagbb-pi-3233201.png?v=1796904977&width=1080",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "4.3",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      },
+      "id": "bb-kit-071"
+    },
+    {
+      "name": "Hypertek 3D Printed Heavyweight Limcat Style Open 4.3\" Hybrid Slide Kit for Hi-Capa",
+      "brand": "Hypertek",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 282.05,
+      "priceHkd": 2200,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-heavyweight-limcat-style-open-4-3-hybrid-slide-kit-for-hi-capa",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-heavyweight-limcat-style-open-43-hybrid-slide-kit-for-hi-capahypertek-3d-printed-heavyweight-limcat-style-open-43-hybrid-slide-kit-for-hi-ca-7233167.png?v=1776061827&width=1080",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "4.3",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "limcat_3port"
+        }
+      },
+      "id": "bb-kit-072"
+    },
+    {
+      "name": "Hypertek 3D Printed Heavyweight SV Style Open 4.3\" Hybrid Slide Kit for Hi-Capa - V2",
+      "brand": "Hypertek",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 282.05,
+      "priceHkd": 2200,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-heavyweight-sv-style-open-4-3-hybrid-slid-kit-for-hi-capa-v2",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-heavyweight-sv-style-open-43-hybrid-slide-kit-for-hi-capa-v2hypertek-3d-printed-heavyweight-sv-style-open-43-hybrid-slide-kit-for-hi-capa-v2-9937722.png?v=1776062657&width=1080",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "4.3",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      },
+      "id": "bb-kit-073"
+    },
+    {
+      "name": "Hypertek 3D Printed SV Style Open 4.3\" Hybrid Slide Kit for Hi-Capa - V2",
+      "brand": "Hypertek",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 250.0,
+      "priceHkd": 1950,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-sv-style-open-4-3-hybrid-slid-kit-for-hi-capa-v2",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-open-43-hybrid-slide-kit-for-hi-capa-v2hypertek-3d-printed-sv-style-open-43-hybrid-slide-kit-for-hi-capa-v2gbb-pistol-slide-sethype-8457004.png?v=1776062659&width=1080",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "4.3",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      },
+      "id": "bb-kit-074"
+    },
+    {
+      "name": "Dr. Black Type CLEAN Aluminum Slide and Frame Kit for TM Hi-CAPA",
+      "brand": "Dr. Black",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 211.54,
+      "priceHkd": 1650,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "完整套裝（內含：滑套 Slide ＋ 下身槍架 Frame），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/dr-black-type-clean-aluminum-slide-for-tm-hi-capa",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-type-clean-aluminum-slide-and-frame-kit-for-tm-hi-capadr-black-type-clean-aluminum-slide-and-frame-kit-for-tm-hi-capagbb-pistol-slide-setdr-black-5870606.png?v=1776062779&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "slide_frame_kit",
+        "kitTypeLabelZh": "上下身套裝（滑套＋槍架）",
+        "includedSlots": [
+          "slide",
+          "frame"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "下身槍架 Frame"
+        ],
+        "presetConfig": {
+          "slideLength": "5.1",
+          "slideStyle": "gsb_2k11",
+          "frameStyle": "full_51"
+        }
+      },
+      "id": "bb-kit-075"
+    },
+    {
+      "name": "Revanchist Airsoft 3D Print 7\" Open Slide Kit \"Don't Rush\" for Hi-Capa GBBP",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 166.67,
+      "priceHkd": 1300,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3d-print-7-open-slide-kit-dont-rush-for-hi-capa-gbbp",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3d-print-7-open-slide-kit-dont-rush-for-hi-capa-gbbprevanchist-airsoft-3d-print-7-open-slide-kit-dont-rush-for-hi-capa-gbbpgbb-pistol-slide-s-6467133.jpg?v=1776065475&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      },
+      "id": "bb-kit-076"
+    },
+    {
+      "name": "Revanchist Airsoft 3DP 7\" Lim Style Open Slide Kit \"Saber Cat\" for Hicapa GBB - Black",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 166.67,
+      "priceHkd": 1300,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3dp-7-lim-style-open-slide-kit-saber-cat-for-hicapa-gbb-black",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3dp-7-lim-style-open-slide-kit-saber-cat-for-hicapa-gbb-blackrevanchist-airsoft-3dp-7-lim-style-open-slide-kit-saber-cat-for-hicapa-gbb-black-7826285.png?v=1776062663&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "limcat_3port"
+        }
+      },
+      "id": "bb-kit-077"
+    },
+    {
+      "name": "Revanchist Airsoft 3DP 7\" Open Slide Kit \"Keep pace\" for HiCapa GBBP",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 166.67,
+      "priceHkd": 1300,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3dp-7-standard-slide-kit-keep-pace-for-hicapa-gbbp",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3dp-7-open-slide-kit-keep-pace-for-hicapa-gbbprevanchist-airsoft-3dp-7-open-slide-kit-keep-pace-for-hicapa-gbbpgbb-pistol-slide-setrevanchist-2090764.png?v=1776065410&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "gsb_2k11",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      },
+      "id": "bb-kit-078"
+    },
+    {
+      "name": "Revanchist Airsoft 3DP INF Style Open Slide Kit for Hicapa Series GBBP",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 166.67,
+      "priceHkd": 1300,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3dp-inf-style-open-standard-slide-kit-for-hicapa-series-gbbp",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3dp-inf-style-open-slide-kit-for-hicapa-series-gbbprevanchist-airsoft-3dp-inf-style-open-slide-kit-for-hicapa-series-gbbpgbb-pistol-slide-set-2873198.png?v=1776062418&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "inf_2port"
+        }
+      },
+      "id": "bb-kit-079"
+    },
+    {
+      "name": "Revanchist Airsoft Stainless Steel Compensator Outer Barrel For Hicapa 4.3 Airsoft GBB Pistols",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "revanchist_open",
+      "priceUsd": 100.0,
+      "priceHkd": 780,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-stainless-steel-compensator-outer-barrel-for-hicapa-4-3-airsoft-gbb-pistols",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-stainless-steel-compensator-outer-barrel-for-hicapa-43-airsoft-gbb-pistolsrevanchist-airsoft-stainless-steel-compensator-outer-barrel-for-hic-2856783.jpg?v=1776064393&width=1080",
+      "meta": {},
+      "isFeatured": true,
+      "kitSpec": {
+        "kitType": "barrel_comp_kit",
+        "kitTypeLabelZh": "一體制退器外管套裝（外管＋制退器）",
+        "includedSlots": [
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "4.3",
+          "outerBarrel": "threaded",
+          "compensator": "revanchist_open"
+        }
+      },
+      "id": "bb-kit-080"
+    },
+    {
+      "name": "Hypertek 3D Printed Hybrid Style Heavyweight Open Slide Set For Hi-Capa Pre Order",
+      "brand": "Hypertek",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 256.41,
+      "priceHkd": 2000,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-hybrid-style-havyweight-open-slide-set-for-hi-capa-pre-order",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-open-43-heavyweight-hybrid-slide-set-for-hi-capahypertek-3d-printed-sv-style-open-43-heavyweight-hybrid-slide-set-for-hi-capagbb-pi-5680661.jpg?v=1776064869&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      },
+      "id": "bb-kit-148"
+    },
+    {
+      "name": "Revanchist Airsoft 3DP 6 Open Slide Kit 欲速則不達 Deluxe Version For Hi-Capa Series GBBP",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 253.85,
+      "priceHkd": 1980,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3dp-6-open-slide-kit-%e6%ac%b2%e9%80%9f%e5%89%87%e4%b8%8d%e9%81%94-deluxe-version-for-hicapa-series-gbbp",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3dp-6-open-slide-kit-deluxe-version-for-hicapa-series-gbbprevanchist-airsoft-3dp-6-open-slide-kit-deluxe-version-for-hicapa-series-gbbpgbb-pi-1724222.jpg?v=1776064090&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      },
+      "id": "bb-kit-149"
+    },
+    {
+      "name": "Gunsmith Bros CNC Aluminum Limcat Tigercat Open Slide Set For Tokyo Marui Hi-Capa",
+      "brand": "Gunsmith Bros",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 250.0,
+      "priceHkd": 1950,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://www.bangbang.com.hk/products/gunsmith-bros-cnc-aluminum-limcat-tigercat-open-slide-set-for-tokyo-marui-hi",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/gunsmith-bros-cnc-aluminum-limcat-tigercat-open-slide-set-for-tokyo-marui-hi-capa-51-2-tonegunsmith-bros-cnc-aluminum-limcat-tigercat-open-slide-set-for-tokyo-m-3490350.jpg?v=1778754072&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "limcat_3port"
+        }
+      },
+      "id": "bb-kit-150"
+    },
+    {
+      "name": "Hypertek 3D Printed Hybrid Style Lightweight Open Slide Set For Hi-Capa Pre Order",
+      "brand": "Hypertek",
+      "store": "Bang Bang",
+      "category": "kits",
+      "categoryLabelZh": "完整套件 Kits & Sets",
+      "partSlot": "kit",
+      "styleKey": "limcat_open",
+      "priceUsd": 230.77,
+      "priceHkd": 1800,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open"
+      ],
+      "complianceNotes": "完整 Open 套件（內含：滑套 Slide ＋ 外管 Outer Barrel ＋ 槍口制退器 Comp），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。",
+      "inStock": false,
+      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-hybrid-style-lightweight-open-slide-set-for-hi-capa-pre-order",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-open-43-hybrid-slide-set-for-hi-capahypertek-3d-printed-sv-style-open-43-hybrid-slide-set-for-hi-capagbb-pistol-slide-sethypertek-6005835.jpg?v=1776064868&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "kitSpec": {
+        "kitType": "open_slide_kit",
+        "kitTypeLabelZh": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+        "includedSlots": [
+          "slide",
+          "outerBarrel",
+          "compensator"
+        ],
+        "includedLabelsZh": [
+          "滑套 Slide",
+          "外管 Outer Barrel",
+          "槍口制退器 Comp"
+        ],
+        "presetConfig": {
+          "division": "open",
+          "slideLength": "5.1",
+          "slideStyle": "limcat_open",
+          "outerBarrel": "fluted",
+          "compensator": "revanchist_open"
+        }
+      },
+      "id": "bb-kit-151"
     },
     {
       "name": "CTM NAVIARA Split Slide For Marui TM Hi-Capa 5.1 GBBP Series",
@@ -255,502 +2466,6 @@
       },
       "isFeatured": true,
       "id": "jk-sli-005",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros INF Style IMM Spider 7\" Slide & Frame Set For Marui TM Hi-Capa GBBP Series ( Deluxe Version )",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 628.21,
-      "priceHkd": 4900,
-      "priceTbd": false,
-      "finishes": [
-        "Black Slide X Blue Mount",
-        "Black Slide X Red Mount",
-        "Grey Slide X Grey Mount",
-        "Silver Slide X Red Mount"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-osk-immsp.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-006",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros Limcat Style Tracker Optics Standard Slide Set For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 501.92,
-      "priceHkd": 3915,
-      "priceTbd": false,
-      "finishes": [
-        "2 Tone",
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-lct.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-007",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros LimCat Style Concealed Comp Carry Optic Slide Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 497.44,
-      "priceHkd": 3880,
-      "priceTbd": false,
-      "finishes": [
-        "Grey",
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-lccc.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-008",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros EB Style Tracker Standard Slide Set With Threaded Barrel For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 453.46,
-      "priceHkd": 3537,
-      "priceTbd": false,
-      "finishes": [
-        "Grey",
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-ebtt.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-009",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros EB Style Tracker Standard Slide Set For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 441.41,
-      "priceHkd": 3443,
-      "priceTbd": false,
-      "finishes": [
-        "Grey",
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-ebt.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-010",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros Limcat Style Saber Cat Open Slide Set For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 441.41,
-      "priceHkd": 3443,
-      "priceTbd": false,
-      "finishes": [
-        "2 Tone",
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-osk-lcsc.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-011",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros CNC Aluminum DWX 2011Style Optics Slide Kit Set For Tokyo Marui TM Hi-Capa Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 430.77,
-      "priceHkd": 3360,
-      "priceTbd": false,
-      "finishes": [
-        "Grey",
-        "Black",
-        "Silver",
-        "2 Tone Black",
-        "2 Tone Grey"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-dwx.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-012",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros INF Slope Style Optic Division Slide Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 423.97,
-      "priceHkd": 3307,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver",
-        "2 Tone Black"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gunsmith-bros-inf-slope-style-optic-division-slide-kit-for-marui-tm-hi-capa-gbbp-series.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-013",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros INF Traditional Style Optic Division Slide Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 423.97,
-      "priceHkd": 3307,
-      "priceTbd": false,
-      "finishes": [
-        "Grey",
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gunsmith-bros-inf-traditional-style-optic-division-kit-for-marui-tm-hi-capa-gbbp-series.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-014",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros SV US Flag Style Optic Division Slide Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 423.97,
-      "priceHkd": 3307,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver",
-        "2 Tone Black"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gunsmith-bros-sv-us-flag-style-optic-division-slide-kit-for-marui-tm-hi-capa-gbbp-series.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-015",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros CNC Aluminum INF Style IMM ORG. Slide Set For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 350.0,
-      "priceHkd": 2730,
-      "priceTbd": false,
-      "finishes": [
-        "2 Tone",
-        "Grey",
-        "Black",
-        "Silver",
-        "2 Tone Grey"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-osl-immo.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-016",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros INF Style IMM Cobra Slide Set For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 350.0,
-      "priceHkd": 2730,
-      "priceTbd": false,
-      "finishes": [
-        "2 Tone",
-        "Grey",
-        "Black",
-        "Silver",
-        "2 Tone Grey"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-osl-immco.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-017",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros Aluminum Limcat Style Multicuts 5\" Optic Ready Slide w/ Long Dust Cover Frame Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 325.38,
-      "priceHkd": 2538,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver",
-        "2 Tone Black"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-lcmc5olc.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-018",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros Aluminum Limcat Style Multicuts 5\" Standard Slide w/ Long Dust Cover Frame Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 294.23,
-      "priceHkd": 2295,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver",
-        "2 Tone Black"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-lcmc5lc.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-019",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros CNC Aluminum TT Combat Master Style Open Slide Kit Set For Tokyo Marui TM Hi-Capa Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 282.56,
-      "priceHkd": 2204,
-      "priceTbd": false,
-      "finishes": [
-        "2 Tone",
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-osl-ttio.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-020",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros INF Style ARROW Sight Tracker Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 282.05,
-      "priceHkd": 2200,
-      "priceTbd": false,
-      "finishes": [
-        "2 Tone",
-        "Grey",
-        "Black",
-        "Silver",
-        "2 Tone Grey"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-ssl-svast.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-021",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros X-Sight Tracker Style Slide For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 251.28,
-      "priceHkd": 1960,
-      "priceTbd": false,
-      "finishes": [
-        "2 Tone",
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-xt.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-022",
       "store": "J.K. ARMY"
     },
     {
@@ -1239,140 +2954,6 @@
       "store": "J.K. ARMY"
     },
     {
-      "name": "Gunsmith Bros ST Costa Style Carry Comp Slide Set for Marui Hi-Capa ( Black )",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 498.0,
-      "priceHkd": 3884,
-      "priceTbd": false,
-      "finishes": [
-        "Black"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": false,
-      "url": "https://shop.jkarmy.com/gunsmith-bros-st-costa-style-carry-comp-slide-set-for-marui-hi-capa-black.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-039",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros TT Style Pit Viper Slide Set for Marui Hi-Capa GBBP Series ( Limited Edition ) ( John Wick )",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 493.59,
-      "priceHkd": 3850,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": false,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-ttipv-bk.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-040",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros ST DV Style Tactical Kit Set for Marui Hi-Capa GBBP Series ( Limited Edition )",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "edge_mega",
-      "priceUsd": 415.0,
-      "priceHkd": 3237,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": false,
-      "url": "https://shop.jkarmy.com/gunsmith-bros-st-dv-style-tactical-kit-set-for-marui-hi-capa-gbbp-series-limited-edition.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-041",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros S Style DVC Steel Open Slide for TM Hi-Capa ( Black Slide Gold Comp )",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 306.15,
-      "priceHkd": 2388,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Gold"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": false,
-      "url": "https://shop.jkarmy.com/gs-tm-os-dvcs-b.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-042",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros S Style DVC Steel Open Slide for TM Hi-Capa ( 2 Tone Slide with Comp )",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 306.15,
-      "priceHkd": 2388,
-      "priceTbd": false,
-      "finishes": [
-        "2 Tone"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": false,
-      "url": "https://shop.jkarmy.com/gs-tm-os-dvcs-2tb.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-043",
-      "store": "J.K. ARMY"
-    },
-    {
       "name": "Gunsmith Bros Limcat Style Multi Cut Slide for TM Marui Hi-Capa 4.3 / 5.1 GBB Pistol Airsoft ( Black / Grey / Blue / Purple / Gold / Red ) ( 2 Tone )",
       "brand": "Gunsmith Bros",
       "category": "slides",
@@ -1403,116 +2984,6 @@
       },
       "isFeatured": false,
       "id": "jk-sli-044",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros CNC Aluminum Double Tap 2011 Slide Kit For TM Hi-Capa GBBP Series ( 鎗王 2000 Rick IPSC )",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "edge_mega",
-      "priceUsd": 0.0,
-      "priceHkd": 0,
-      "priceTbd": true,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": false,
-      "url": "https://shop.jkarmy.com/gs-tm-osk-sticom-bk.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-045",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros CNC Aluminum Limcat Sabercat Style Open Slide Kit Set For Tokyo Marui TM Hi-Capa Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 0.0,
-      "priceHkd": 0,
-      "priceTbd": true,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": false,
-      "url": "https://shop.jkarmy.com/gs-tm-osk-sc.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-046",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros CNC Aluminum Smoking Holes Open Slide Kit Set For Tokyo Marui TM Hi-Capa Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 0.0,
-      "priceHkd": 0,
-      "priceTbd": true,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": false,
-      "url": "https://shop.jkarmy.com/gs-tm-osk-sh.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-047",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Gunsmith Bros INF Style FORMULA Sight Tracker Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 0.0,
-      "priceHkd": 0,
-      "priceTbd": true,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC 輕量化滑套，搭配機械／光纖準星即可合規出戰 Standard。",
-      "inStock": false,
-      "url": "https://shop.jkarmy.com/gs-tm-ssk-svfst.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-048",
       "store": "J.K. ARMY"
     },
     {
@@ -1572,116 +3043,6 @@
       "store": "J.K. ARMY"
     },
     {
-      "name": "FPR Steel IMM \"Modified\" Style Slide Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "FPR",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 1466.67,
-      "priceHkd": 11440,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/fpr-kit-inf-mod-st.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-051",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "FPR Aluminum IMM \"Modified\" Style Slide Kit For Marui TM Hi-Capa GBBP Series",
-      "brand": "FPR",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 648.72,
-      "priceHkd": 5060,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含制退器、分體或加長開放結構）；如裝配於 Standard 須確保無外掛制退器且符合 225mm 盒長。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/fpr-kit-inf-mod-alu.html",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "jk-sli-052",
-      "store": "J.K. ARMY"
-    },
-    {
-      "name": "Hypertek 3D Printed SV Style Sight Tracker Heavyweight 5.1\" Slide Set for Hi-Capa - V2",
-      "brand": "Hypertek",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "hypertek_sight_tracker",
-      "priceUsd": 269.23,
-      "priceHkd": 2100,
-      "priceTbd": false,
-      "finishes": [
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC／輕量化比賽滑套，配合機械／光纖瞄具及 225mm 盒長可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-sv-style-sight-tracker-heavyweight-5-1-slide-set-for-hi-capa-v2",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-sight-tracker-heavyweight-51-slide-set-for-hi-capa-v2hypertek-3d-printed-sv-style-sight-tracker-heavyweight-51-slide-set-for-hi-cap-3618032.png?v=1792932860&width=1080",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-001"
-    },
-    {
-      "name": "Hypertek 3D Printed SV Style Sight Tracker 5.1\" Slide Set for Hi-Capa - V2",
-      "brand": "Hypertek",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "hypertek_sight_tracker",
-      "priceUsd": 246.15,
-      "priceHkd": 1920,
-      "priceTbd": false,
-      "finishes": [
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC／輕量化比賽滑套，配合機械／光纖瞄具及 225mm 盒長可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-sv-style-sight-tracker-5-1-slide-set-for-hi-capa-v2",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-sight-tracker-heavyweight-51-slide-set-for-hi-capa-v2hypertek-3d-printed-sv-style-sight-tracker-heavyweight-51-slide-set-for-hi-cap-3618032.png?v=1792932860&width=1080",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-002"
-    },
-    {
       "name": "EDGE Custom 'SHIELD' Standard Slide for Tokyo Marui Hi-Capa / 1911 GBB - Gold",
       "brand": "EDGE",
       "store": "Bang Bang",
@@ -1736,35 +3097,6 @@
       },
       "isFeatured": true,
       "id": "bb-sli-004"
-    },
-    {
-      "name": "Hypertek 3D Printed Sight Tracker Slide For Hi-Capa 5.1\" Pre Order",
-      "brand": "Hypertek",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "hypertek_sight_tracker",
-      "priceUsd": 205.13,
-      "priceHkd": 1600,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC／輕量化比賽滑套，配合機械／光纖瞄具及 225mm 盒長可合規出戰 Standard。",
-      "inStock": false,
-      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-sight-tracker-slide-for-hi-capa-5-1-pre-order",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-sight-tracker-51-slide-set-for-hi-capahypertek-3d-printed-sv-style-sight-tracker-51-slide-set-for-hi-capagbb-pistol-slide-sethypert-2538143.jpg?v=1776064867&width=1080",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": false,
-      "id": "bb-sli-005"
     },
     {
       "name": "Dr. Black Aluminum Slide Type Y Standard for Hi-Capa 5.1 GBBP",
@@ -2131,267 +3463,6 @@
       "id": "bb-sli-048"
     },
     {
-      "name": "Hypertek 3D Printed Heavyweight EG Style Open 4.3\" Hybrid Slide Kit for Hi-Capa",
-      "brand": "Hypertek",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 282.05,
-      "priceHkd": 2200,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含一體制退器、混合開孔、分體或 6\"/7\" 加長開放結構），只限 Open 組別。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-heavyweight-eg-style-open-4-3-hybrid-slide-kit-for-hi-capa",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-heavyweight-eg-style-open-43-hybrid-slide-kit-for-hi-capahypertek-3d-printed-heavyweight-eg-style-open-43-hybrid-slide-kit-for-hi-capagbb-pi-3233201.png?v=1796904977&width=1080",
-      "meta": {
-        "length": "4.3"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-089"
-    },
-    {
-      "name": "Hypertek 3D Printed Heavyweight Limcat Style Open 4.3\" Hybrid Slide Kit for Hi-Capa",
-      "brand": "Hypertek",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 282.05,
-      "priceHkd": 2200,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含一體制退器、混合開孔、分體或 6\"/7\" 加長開放結構），只限 Open 組別。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-heavyweight-limcat-style-open-4-3-hybrid-slide-kit-for-hi-capa",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-heavyweight-limcat-style-open-43-hybrid-slide-kit-for-hi-capahypertek-3d-printed-heavyweight-limcat-style-open-43-hybrid-slide-kit-for-hi-ca-7233167.png?v=1776061827&width=1080",
-      "meta": {
-        "length": "4.3"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-090"
-    },
-    {
-      "name": "Hypertek 3D Printed Heavyweight SV Style Open 4.3\" Hybrid Slide Kit for Hi-Capa - V2",
-      "brand": "Hypertek",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 282.05,
-      "priceHkd": 2200,
-      "priceTbd": false,
-      "finishes": [
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含一體制退器、混合開孔、分體或 6\"/7\" 加長開放結構），只限 Open 組別。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-heavyweight-sv-style-open-4-3-hybrid-slid-kit-for-hi-capa-v2",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-heavyweight-sv-style-open-43-hybrid-slide-kit-for-hi-capa-v2hypertek-3d-printed-heavyweight-sv-style-open-43-hybrid-slide-kit-for-hi-capa-v2-9937722.png?v=1776062657&width=1080",
-      "meta": {
-        "length": "4.3"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-091"
-    },
-    {
-      "name": "Hypertek 3D Printed SV Style Open 4.3\" Hybrid Slide Kit for Hi-Capa - V2",
-      "brand": "Hypertek",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 250.0,
-      "priceHkd": 1950,
-      "priceTbd": false,
-      "finishes": [
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含一體制退器、混合開孔、分體或 6\"/7\" 加長開放結構），只限 Open 組別。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/hypertek-3d-printed-sv-style-open-4-3-hybrid-slid-kit-for-hi-capa-v2",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hypertek-3d-printed-sv-style-open-43-hybrid-slide-kit-for-hi-capa-v2hypertek-3d-printed-sv-style-open-43-hybrid-slide-kit-for-hi-capa-v2gbb-pistol-slide-sethype-8457004.png?v=1776062659&width=1080",
-      "meta": {
-        "length": "4.3"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-092"
-    },
-    {
-      "name": "Dr. Black Type CLEAN Aluminum Slide and Frame Kit for TM Hi-CAPA",
-      "brand": "Dr. Black",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 211.54,
-      "priceHkd": 1650,
-      "priceTbd": false,
-      "finishes": [
-        "Black"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用：CNC／輕量化比賽滑套，配合機械／光纖瞄具及 225mm 盒長可合規出戰 Standard。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/dr-black-type-clean-aluminum-slide-for-tm-hi-capa",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-type-clean-aluminum-slide-and-frame-kit-for-tm-hi-capadr-black-type-clean-aluminum-slide-and-frame-kit-for-tm-hi-capagbb-pistol-slide-setdr-black-5870606.png?v=1776062779&width=1080",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-093"
-    },
-    {
-      "name": "Revanchist Airsoft 3D Print 7\" Open Slide Kit \"Don't Rush\" for Hi-Capa GBBP",
-      "brand": "Revanchist",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 166.67,
-      "priceHkd": 1300,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver",
-        "Red",
-        "Blue",
-        "Gold",
-        "Purple"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含一體制退器、混合開孔、分體或 6\"/7\" 加長開放結構），只限 Open 組別。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3d-print-7-open-slide-kit-dont-rush-for-hi-capa-gbbp",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3d-print-7-open-slide-kit-dont-rush-for-hi-capa-gbbprevanchist-airsoft-3d-print-7-open-slide-kit-dont-rush-for-hi-capa-gbbpgbb-pistol-slide-s-6467133.jpg?v=1776065475&width=1080",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-094"
-    },
-    {
-      "name": "Revanchist Airsoft 3DP 7\" Lim Style Open Slide Kit \"Saber Cat\" for Hicapa GBB - Black",
-      "brand": "Revanchist",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 166.67,
-      "priceHkd": 1300,
-      "priceTbd": false,
-      "finishes": [
-        "Black"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含一體制退器、混合開孔、分體或 6\"/7\" 加長開放結構），只限 Open 組別。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3dp-7-lim-style-open-slide-kit-saber-cat-for-hicapa-gbb-black",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3dp-7-lim-style-open-slide-kit-saber-cat-for-hicapa-gbb-blackrevanchist-airsoft-3dp-7-lim-style-open-slide-kit-saber-cat-for-hicapa-gbb-black-7826285.png?v=1776062663&width=1080",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-095"
-    },
-    {
-      "name": "Revanchist Airsoft 3DP 7\" Open Slide Kit \"Keep pace\" for HiCapa GBBP",
-      "brand": "Revanchist",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "gsb_2k11",
-      "priceUsd": 166.67,
-      "priceHkd": 1300,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver",
-        "Red",
-        "Blue",
-        "Gold",
-        "Purple"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含一體制退器、混合開孔、分體或 6\"/7\" 加長開放結構），只限 Open 組別。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3dp-7-standard-slide-kit-keep-pace-for-hicapa-gbbp",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3dp-7-open-slide-kit-keep-pace-for-hicapa-gbbprevanchist-airsoft-3dp-7-open-slide-kit-keep-pace-for-hicapa-gbbpgbb-pistol-slide-setrevanchist-2090764.png?v=1776065410&width=1080",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-096"
-    },
-    {
-      "name": "Revanchist Airsoft 3DP INF Style Open Slide Kit for Hicapa Series GBBP",
-      "brand": "Revanchist",
-      "store": "Bang Bang",
-      "category": "slides",
-      "categoryLabelZh": "滑套 Slides",
-      "partSlot": "slide",
-      "styleKey": "limcat_open",
-      "priceUsd": 166.67,
-      "priceHkd": 1300,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver",
-        "Red",
-        "Blue",
-        "Gold",
-        "Purple"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "Open 比賽專用滑套（含一體制退器、混合開孔、分體或 6\"/7\" 加長開放結構），只限 Open 組別。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3dp-inf-style-open-standard-slide-kit-for-hicapa-series-gbbp",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3dp-inf-style-open-slide-kit-for-hicapa-series-gbbprevanchist-airsoft-3dp-inf-style-open-slide-kit-for-hicapa-series-gbbpgbb-pistol-slide-set-2873198.png?v=1776062418&width=1080",
-      "meta": {
-        "length": "5.1"
-      },
-      "isFeatured": true,
-      "id": "bb-sli-097"
-    },
-    {
       "name": "Hypertek 3D Printed SV Style Open 4.3\" Hybrid Slide for Hi-Capa - V2",
       "brand": "Hypertek",
       "store": "Bang Bang",
@@ -2585,6 +3656,128 @@
       },
       "isFeatured": true,
       "id": "bb-sli-104"
+    },
+    {
+      "name": "Dr. Black Type 850 Slide for TM Hi-Capa",
+      "brand": "Dr. Black",
+      "store": "Bang Bang",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "edge_mega",
+      "priceUsd": 125.64,
+      "priceHkd": 980,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC／輕量化比賽滑套，配合機械／光纖瞄具及 225mm 盒長可合規出戰 Standard。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/dr-black-type-850-slide-for-tm-hi-capa",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-type-850-slide-for-tm-hi-capadr-black-type-850-slide-for-tm-hi-capagbb-pistol-slide-setdr-black-7423543.jpg?v=1776066796&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-sli-105"
+    },
+    {
+      "name": "Revanchist Airsoft 3D Print 5.1\" Carry Optic Slide Type A for Hi-Capa GBBP",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "edge_mega",
+      "priceUsd": 121.79,
+      "priceHkd": 950,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC／輕量化比賽滑套，配合機械／光纖瞄具及 225mm 盒長可合規出戰 Standard。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3d-print-5-1-carry-optic-slide-type-a-for-hi-capa-gbbp",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3d-print-51-carry-optic-slide-type-a-for-hi-capa-gbbprevanchist-airsoft-3d-print-51-carry-optic-slide-type-a-for-hi-capa-gbbpgbb-pistol-slide-3777865.jpg?v=1776065472&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-sli-106"
+    },
+    {
+      "name": "Revanchist Airsoft 3DP 5.1' Standard Slide Kit \"Keep pace\" for HiCapa GBBP",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "gsb_2k11",
+      "priceUsd": 121.79,
+      "priceHkd": 950,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC／輕量化比賽滑套，配合機械／光纖瞄具及 225mm 盒長可合規出戰 Standard。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-3dp-5-1-standard-slide-kit-keep-pace-for-hicapa-gbbp",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-3dp-51-standard-slide-kit-keep-pace-for-hicapa-gbbprevanchist-airsoft-3dp-51-standard-slide-kit-keep-pace-for-hicapa-gbbpgbb-pistol-slide-set-2727579.jpg?v=1776065415&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-sli-107"
+    },
+    {
+      "name": "EDGE Tokyo Marui Hi Capa 5.1 GBB Airsoft Standard Slide (Custom 'MAX, Aluminum) - Gold",
+      "brand": "EDGE",
+      "store": "Bang Bang",
+      "category": "slides",
+      "categoryLabelZh": "滑套 Slides",
+      "partSlot": "slide",
+      "styleKey": "edge_mega",
+      "priceUsd": 95.0,
+      "priceHkd": 741,
+      "priceTbd": false,
+      "finishes": [
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：CNC／輕量化比賽滑套，配合機械／光纖瞄具及 225mm 盒長可合規出戰 Standard。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/accessories-metal-receivers-slides-gbb-edge-tokyo-marui-hi-capa-5-1-gbb-airsoft-standard-slide-custom-max-aluminum-gold",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/edge-tokyo-marui-hi-capa-51-gbb-airsoft-standard-slide-custom-max-aluminum-goldedge-tokyo-marui-hi-capa-51-gbb-airsoft-standard-slide-custom-max-aluminum-goldgb-9375963.jpg?v=1776068107&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-sli-108"
     },
     {
       "name": "Gunsmith Bros CNC Aluminum SV INF Style 3.9\" Tactical Frame For Marui TM Hi-Capa 5.1 GBBP Series",
@@ -3212,7 +4405,7 @@
         "length": "4.3"
       },
       "isFeatured": true,
-      "id": "bb-fra-060"
+      "id": "bb-fra-059"
     },
     {
       "name": "5KU TOKYO MARUI HI CAPA GBB ALUMINUM FRAME (3.9 INCH TYPE 4, 2011)",
@@ -3245,7 +4438,7 @@
         "length": "4.3"
       },
       "isFeatured": false,
-      "id": "bb-fra-109"
+      "id": "bb-fra-113"
     },
     {
       "name": "Gunsmith Bros CNC Aluminum INF NEXUS Type Grip For TM Hi-Capa GBBP Airsoft Series",
@@ -3846,7 +5039,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-type-clean-aluminum-grip-for-tm-hi-capadr-black-type-clean-aluminum-grip-for-tm-hi-capagbb-pistol-slide-setdr-black-8827513.png?v=1776062057&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-gri-061"
+      "id": "bb-gri-060"
     },
     {
       "name": "Dr. Black Aluminum Grip for Hi-Capa GBBP (Type C)",
@@ -3872,7 +5065,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-grip-for-hi-capa-gbbp-type-cdr-black-aluminum-grip-for-hi-capa-gbbp-type-cgbb-pistol-grip-and-accessoriesdr-black-2214955.png?v=1776063077&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-gri-062"
+      "id": "bb-gri-061"
     },
     {
       "name": "Gunsmith Bros Limcat Style Aluminium Grip for TM Hi-Capa GBBP (Triangle Shape)",
@@ -3899,7 +5092,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/gunsmith-bros-limcat-style-aluminium-grip-for-tm-hi-capa-gbbp-triangle-shapegunsmith-bros-limcat-style-aluminium-grip-for-tm-hi-capa-gbbp-triangle-shapegbb-pist-5723506.jpg?v=1776066678&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-gri-110"
+      "id": "bb-gri-114"
     },
     {
       "name": "COWCOW Technology Tokyo Marui Hi-Capa Custom Grip - Black",
@@ -3925,7 +5118,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/cowcow-technology-tokyo-marui-hi-capa-custom-grip-blackcowcow-technology-tokyo-marui-hi-capa-custom-grip-blackgbb-pistol-grip-and-accessoriescowcow-technology-5829167.jpg?v=1778752871&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-gri-111"
+      "id": "bb-gri-115"
     },
     {
       "name": "EMG Staccato Licensed 2011 Pistol Grip For Hi-Capa Gas Blowback Airsoft Pistols 3M Style",
@@ -3952,7 +5145,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/emg-staccato-licensed-2011-pistol-grip-for-hi-capa-gas-blowback-airsoft-pistols-3m-styleemg-staccato-licensed-2011-pistol-grip-for-hi-capa-gas-blowback-airsoft--9670721.jpg?v=1776067451&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-gri-136"
+      "id": "bb-gri-140"
     },
     {
       "name": "EMG Staccato Licensed 2011 Pistol Grip For Hi-Capa Gas Blowback Airsoft Pistols VIP Style",
@@ -3979,7 +5172,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/emg-staccato-licensed-2011-pistol-grip-for-hi-capa-gas-blowback-airsoft-pistols-vip-styleemg-staccato-licensed-2011-pistol-grip-for-hi-capa-gas-blowback-airsoft-9268790.jpg?v=1776067451&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-gri-137"
+      "id": "bb-gri-141"
     },
     {
       "name": "Airsoft Masterpiece Custom S Style DVC Omni Grip For Tokyo Marui Hi-Capa GBB",
@@ -4006,7 +5199,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/airsoft-masterpiece-custom-s-style-dvc-omni-grip-for-tokyo-marui-hi-capa-gbb-blackairsoft-masterpiece-custom-s-style-dvc-omni-grip-for-tokyo-marui-hi-capa-gbb-b-1154728.jpg?v=1778757011&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-gri-142"
+      "id": "bb-gri-146"
     },
     {
       "name": "Novritsch SSP1 SSP5 Polymer Grip V2",
@@ -4033,7 +5226,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/novritsch-ssp1-ssp5-polymer-grip-v2novritsch-ssp1-ssp5-polymer-grip-v2gbb-pistol-grip-and-accessoriesnovritsch-6291816.png?v=1776062590&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-gri-143"
+      "id": "bb-gri-147"
     },
     {
       "name": "COW Stainless Steel .45 ACP Mark 5.1\" 11mm CW Threaded Outer Barrel For Marui TM Hi-Capa 5.1 GBBP Series",
@@ -4480,7 +5673,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-124"
+      "id": "bb-out-128"
     },
     {
       "name": "5KU Tokyo Marui Hi Capa 5.1 GBB Outer Barrel (Type 1, M11CW, Aluminum, Red)",
@@ -4508,7 +5701,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-125"
+      "id": "bb-out-129"
     },
     {
       "name": "5KU Tokyo Marui Hi Capa 5.1 GBB Infinity SVP Stainless Steel Outer Barrel (9mm Marking) - Gold",
@@ -4537,7 +5730,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-126"
+      "id": "bb-out-130"
     },
     {
       "name": "5KU TOKYO MARUI HI CAPA 5.1 OUTER BARREL (ALUMINUM)",
@@ -4570,7 +5763,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-127"
+      "id": "bb-out-131"
     },
     {
       "name": "5KU Tokyo Marui Hi Capa 5.1 GBB Outer Barrel (Type 1, M11CW, Aluminum, Blue)",
@@ -4598,7 +5791,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-128"
+      "id": "bb-out-132"
     },
     {
       "name": "5KU Tokyo Marui Hi Capa 5.1 GBB Outer Barrel (Type 1, M11CW, Aluminum, Green)",
@@ -4626,7 +5819,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-129"
+      "id": "bb-out-133"
     },
     {
       "name": "5KU Tokyo Marui Hi Capa 5.1 GBB Outer Barrel (Type 2, M11CW, Aluminum, Blue)",
@@ -4654,7 +5847,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-130"
+      "id": "bb-out-134"
     },
     {
       "name": "5KU Tokyo Marui Hi Capa 5.1 GBB Outer Barrel (Type 2, M11CW, Aluminum, Green)",
@@ -4682,7 +5875,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-131"
+      "id": "bb-out-135"
     },
     {
       "name": "NOVRITSCH SSP5 Custom Outer Barrel 6″",
@@ -4711,7 +5904,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-132"
+      "id": "bb-out-136"
     },
     {
       "name": "Novritsch SSP5 Outer Barrel - 6\"",
@@ -4740,7 +5933,7 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-133"
+      "id": "bb-out-137"
     },
     {
       "name": "5KU Tokyo Marui Hi Capa 4.3 Outer Barrel (Aluminum) - Green",
@@ -4768,7 +5961,7 @@
         "length": "4.3"
       },
       "isFeatured": false,
-      "id": "bb-out-134"
+      "id": "bb-out-138"
     },
     {
       "name": "Cowcow Technology Tornado Stainless Steel Threaded Outer Barrel For Tokyo Marui",
@@ -4796,10 +5989,10 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-147"
+      "id": "bb-out-155"
     },
     {
-      "name": "Airsoft Masterpiece 45 ACP Threaded Fix Outer Barrel 11mm CW For Tokyo Marui Hi",
+      "name": "Airsoft Masterpiece 45 ACP Threaded Fix Outer Barrel 11mm CW For Tokyo Marui Hi-Capa",
       "brand": "Airsoft Masterpiece",
       "store": "Bang Bang",
       "category": "outer_barrels",
@@ -4825,7 +6018,944 @@
         "length": "5.1"
       },
       "isFeatured": false,
-      "id": "bb-out-148"
+      "id": "bb-out-156"
+    },
+    {
+      "name": "Gunsmith Bros CNC Steel 5.1 Recoil Spring Guide Rod For TM Hi-Capa 5.1 GBBP Series",
+      "brand": "Gunsmith Bros",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 19.23,
+      "priceHkd": 150,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/gs-tm-rsg-51.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-int-179",
+      "store": "J.K. ARMY"
+    },
+    {
+      "name": "COW RM1 Guide Rod Rainbow for TM Hi-Capa",
+      "brand": "CowCow",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "cowcow_rm1",
+      "priceUsd": 34.0,
+      "priceHkd": 265,
+      "priceTbd": false,
+      "finishes": [
+        "Rainbow"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/cow-rm1-guide-rod-rainbow-for-tm-hi-capa.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-001"
+    },
+    {
+      "name": "Revanchist Short Stroke Adjustable Steel Guide Rod For Tokyo Marui TM Hi-Capa 5.1 / 4.3 GBBP Series",
+      "brand": "Revanchist",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "cowcow_rm1",
+      "priceUsd": 32.05,
+      "priceHkd": 250,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ra-10256-57.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-002"
+    },
+    {
+      "name": "COW RM1 Stainless Steel Guide Rod for TM Hi-Capa 4.3 / 5.1 / 1911 Series",
+      "brand": "CowCow",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "cowcow_rm1",
+      "priceUsd": 30.77,
+      "priceHkd": 240,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/cow-rm1-stainless-steel-guide-rod-for-hi-capa-4-3-5-1.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-003"
+    },
+    {
+      "name": "LA Capa Duralumin 5.1 Tornado Guide Rod For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "LA Capa Customs",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "lacapa_tornado",
+      "priceUsd": 29.74,
+      "priceHkd": 232,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/lcc-tgr-51.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-004"
+    },
+    {
+      "name": "LA Capa Duralumin 4.3 Tornado Guide Rod For Marui TM Hi-Capa 4.3 GBBP Series",
+      "brand": "LA Capa Customs",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "lacapa_tornado",
+      "priceUsd": 29.74,
+      "priceHkd": 232,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/lcc-tgr-43.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-005"
+    },
+    {
+      "name": "NexxSpeed CNC Recoil Spring Plug / Guide Rod For Tokyo Marui TM Hi-Capa 4.3 GBBP",
+      "brand": "NexxSpeed",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 28.21,
+      "priceHkd": 220,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ns-rp43.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-006"
+    },
+    {
+      "name": "NexxSpeed CNC Recoil Spring Plug / Guide Rod For Tokyo Marui TM Hi-Capa 5.1 / Gold Match GBBP",
+      "brand": "NexxSpeed",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 27.99,
+      "priceHkd": 218,
+      "priceTbd": false,
+      "finishes": [
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ns-rphi.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-007"
+    },
+    {
+      "name": "NexxSpeed CNC Aluminum Guide Rod For Marui TM Hi-Capa 5.1 / Gold Match GBBP Series",
+      "brand": "NexxSpeed",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 19.23,
+      "priceHkd": 150,
+      "priceTbd": false,
+      "finishes": [
+        "Gold"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/ns-grhi.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-008"
+    },
+    {
+      "name": "Airsoft Masterpiece AM 5.1 Steel Guide Rod For Tokyo Marui TM Hi-Capa 5.1 GBBP",
+      "brand": "Airsoft Masterpiece",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 19.23,
+      "priceHkd": 150,
+      "priceTbd": false,
+      "finishes": [
+        "Green"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/am-gr-tmhc-s5.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-009"
+    },
+    {
+      "name": "Airsoft Masterpiece AM 4.3 Steel Guide Rod For Tokyo Marui TM Hi-Capa 4.3 GBBP",
+      "brand": "Airsoft Masterpiece",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 19.23,
+      "priceHkd": 150,
+      "priceTbd": false,
+      "finishes": [
+        "Green"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/am-gr-tmhc-s4.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-010"
+    },
+    {
+      "name": "Airsoft Masterpiece AM CNC Aluminum Recoil Spring Guide Rod Plug V2 For Marui TM Hi-Capa 5.1 GBBP Series",
+      "brand": "Airsoft Masterpiece",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 11.54,
+      "priceHkd": 90,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/am-rp-hc51-02.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "jk-grd-011"
+    },
+    {
+      "name": "Unicorn 5.1 Stainless Steel Recoil Spring Guide Rod For Hi-Capa 5.1 GBBP",
+      "brand": "Unicorn Airsoft",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 25.64,
+      "priceHkd": 200,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/unicorn-5-1-stainless-steel-recoil-spring-guide-rod-for-hi-capa-5-1-gbbp.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-grd-012"
+    },
+    {
+      "name": "Unicorn JW3 5.4 Stainless Steel Recoil Spring Guide Rod For JW3 Combat Master or Hi-Capa 5.4 GBBP",
+      "brand": "Unicorn Airsoft",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 25.64,
+      "priceHkd": 200,
+      "priceTbd": false,
+      "finishes": [
+        "Silver",
+        "Orange"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/unicorn-stainless-steel-recoil-spring-guide-rod-for-jw3-combat-master-or-hi-capa-5-4-gbbp.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-grd-013"
+    },
+    {
+      "name": "MWC SUS 430 Stainless Guide Rod For KIZUNA WORKS BSK43 / Hi-Capa 4.3 GBBP Series",
+      "brand": "MWC",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 20.51,
+      "priceHkd": 160,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/mwc-bsk43-kit-004.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": false,
+      "id": "jk-grd-014"
+    },
+    {
+      "name": "JLP XTREME Guide Rod for Marui TM / AW / WE / KJ Hi-Capa 5.1 GBBP Series",
+      "brand": "JL Progression",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 18.59,
+      "priceHkd": 145,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/jlp-xtreme-guide-rod-for-marui-tm-aw-we-kj-hi-capa-gbbp-series.html",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": false,
+      "id": "jk-grd-015"
+    },
+    {
+      "name": "JLP XTREME Guide Rod for Marui TM / AW / WE / KJ Hi-Capa 4.3 GBBP Series",
+      "brand": "JL Progression",
+      "store": "J.K. ARMY",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 17.95,
+      "priceHkd": 140,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://shop.jkarmy.com/jlp-xtreme-guide-rod-for-marui-tm-aw-we-kj-hi-capa-4-3-gbbp-series.html",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": false,
+      "id": "jk-grd-016"
+    },
+    {
+      "name": "Revanchist Airsoft Hi Capa 4.3 GBB Short Stroke Fast Adjustable Spring Guide Rod (Stainless Steel)",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "cowcow_rm1",
+      "priceUsd": 32.05,
+      "priceHkd": 250,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-stainless-steel-short-stroke-fast-adjustable-spring-guide-rod-for-hicaoa-4-3",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-hi-capa-43-gbb-short-stroke-fast-adjustable-spring-guide-rod-stainless-steelrevanchist-airsoft-hi-capa-43-gbb-short-stroke-fast-adjustable-sp-4622756.jpg?v=1776066789&width=1080",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-001"
+    },
+    {
+      "name": "Unicorn Airsoft Stainless Steel Recoil Spring Guide Rod for Hi-Capa 5.1",
+      "brand": "Unicorn Airsoft",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 32.05,
+      "priceHkd": 250,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/unicorn-airsoft-stainless-steel-recoil-spring-guide-rod-for-hi-capa-5-1",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/unicorn-airsoft-stainless-steel-recoil-spring-guide-rod-for-hi-capa-51unicorn-airsoft-stainless-steel-recoil-spring-guide-rod-for-hi-capa-51gbb-pistol-spring-pa-4218274.jpg?v=1776068892&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-002"
+    },
+    {
+      "name": "Unicorn Airsoft Combat Master Stainless Steel Recoil Spring Guide Rod",
+      "brand": "Unicorn Airsoft",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 32.05,
+      "priceHkd": 250,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/unicorn-airsoft-combat-master-stainless-steel-recoil-spring-guide-rod",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/unicorn-airsoft-combat-master-stainless-steel-recoil-spring-guide-rodunicorn-airsoft-combat-master-stainless-steel-recoil-spring-guide-rodgbb-pistol-guide-rodun-1571622.jpg?v=1776068893&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-003"
+    },
+    {
+      "name": "JL Progression Xtreme Aluminum Guide Rod for Tokyo Marui / AW / WE/ KJ Hi-Capa 4.3 GBB Airsoft - Blue",
+      "brand": "JL Progression",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 20.0,
+      "priceHkd": 156,
+      "priceTbd": false,
+      "finishes": [
+        "Blue"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/accessories-springs-spring-guides-gbb-jl-progression-xtreme-aluminum-guide-rod-for-tokyo-marui-aw-we-kj-hi-capa-4-3-gbb-airsoft-blue",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/jl-progression-xtreme-aluminum-guide-rod-for-tokyo-marui-aw-we-kj-hi-capa-43-gbb-airsoft-bluejl-progression-xtreme-aluminum-guide-rod-for-tokyo-marui-aw-we-kj-h-8674963.jpg?v=1776068468&width=1080",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-004"
+    },
+    {
+      "name": "Dr. Black AGA Aluminum Recoil Spring Rod for Hi-Capa 5.1",
+      "brand": "Dr. Black",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 17.95,
+      "priceHkd": 140,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/dr-black-aga-aluminum-recoil-spring-rod-for-hi-capa-5-1",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aga-aluminum-recoil-spring-rod-for-hi-capa-51dr-black-aga-aluminum-recoil-spring-rod-for-hi-capa-51gbb-pistol-guide-roddr-black-7803917.jpg?v=1776066294&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-005"
+    },
+    {
+      "name": "Dr. Black AGA Aluminum Recoil Spring Rod for Hi-Capa 4.3",
+      "brand": "Dr. Black",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 17.95,
+      "priceHkd": 140,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/dr-black-aga-aluminum-recoil-spring-rod-for-hi-capa-4-3",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aga-aluminum-recoil-spring-rod-for-hi-capa-43dr-black-aga-aluminum-recoil-spring-rod-for-hi-capa-43gbb-pistol-guide-roddr-black-4635298.jpg?v=1776066293&width=1080",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-006"
+    },
+    {
+      "name": "Guarder Steel Recoil Spring Guide for Tokyo Marui Hi-Capa 5.1 GBB Pistol - Black",
+      "brand": "Guarder",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 16.03,
+      "priceHkd": 125,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/guarder-steel-recoil-spring-guide-for-tokyo-marui-hi-capa-5-1-gbb-pistol-black",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/guarder-steel-recoil-spring-guide-for-tokyo-marui-hi-capa-51-gbb-pistol-blackguarder-steel-recoil-spring-guide-for-tokyo-marui-hi-capa-51-gbb-pistol-blackgbb-pi-6941162.jpg?v=1778746997&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-007"
+    },
+    {
+      "name": "Dr. Black Steel Recoil Guide Rod for TM Hi-Capa",
+      "brand": "Dr. Black",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 15.0,
+      "priceHkd": 117,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/dr-black-recoil-guide-rod-for-tm-hi-capa",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/dr-black-recoil-guide-rod-for-tm-hi-capadr-black-recoil-guide-rod-for-tm-hi-capagbb-pistol-guide-roddr-black-2739663.jpg?v=1776068597&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-008"
+    },
+    {
+      "name": "Revanchist Airsoft Aluminum Guide Rod Set for Novritsch SSP5",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "cowcow_rm1",
+      "priceUsd": 12.56,
+      "priceHkd": 98,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-aluminum-guide-rod-set-for-novritsch-ssp5",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/revanchist-airsoft-aluminum-guide-rod-set-for-novritsch-ssp5revanchist-airsoft-aluminum-guide-rod-set-for-novritsch-ssp5gbb-pistol-guide-rodrevanchist-3209078.jpg?v=1776069191&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-009"
+    },
+    {
+      "name": "Dr. Black Aluminum Spring Guide Plug for Hi-Capa GBB (Long)",
+      "brand": "Dr. Black",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 11.79,
+      "priceHkd": 92,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/dr-black",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-spring-guide-plug-for-hi-capa-gbb-longdr-black-aluminum-spring-guide-plug-for-hi-capa-gbb-longgbb-pistol-guide-roddr-black-1635999.jpg?v=1776066293&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-010"
+    },
+    {
+      "name": "Dr. Black Aluminum Spring Guide Plug for Hi-Capa GBB (Short)",
+      "brand": "Dr. Black",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 11.79,
+      "priceHkd": 92,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/dr-black-aluminum-spring-guide-plug-for-hi-capa-gbb-short",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-spring-guide-plug-for-hi-capa-gbb-shortdr-black-aluminum-spring-guide-plug-for-hi-capa-gbb-shortgbb-pistol-guide-roddr-black-1792465.jpg?v=1776066293&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-011"
+    },
+    {
+      "name": "Revanchist Airsoft CNC PEEK Lightweight 4.3 Guide Rod Plug for HIcapa Series GBBP",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 11.28,
+      "priceHkd": 88,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-cnc-peek-lightweight-4-3-guide-rod-plug-for-hicapa-series-gbbp",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-cnc-peek-lightweight-43-guide-rod-plug-for-hicapa-series-gbbprevanchist-airsoft-cnc-peek-lightweight-43-guide-rod-plug-for-hicapa-series-gbbp-6316805.jpg?v=1776065468&width=1080",
+      "meta": {
+        "length": "4.3"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-012"
+    },
+    {
+      "name": "Revanchist Airsoft CNC PEEK Lightweight 5.1 Guide Rod Plug for HIcapa Series GBBP",
+      "brand": "Revanchist",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 11.28,
+      "priceHkd": 88,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver",
+        "Red",
+        "Blue",
+        "Gold",
+        "Purple"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-cnc-peek-lightweight-5-1-guide-rod-plug-for-hicapa-series-gbbp",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-cnc-peek-lightweight-51-guide-rod-plug-for-hicapa-series-gbbprevanchist-airsoft-cnc-peek-lightweight-51-guide-rod-plug-for-hicapa-series-gbbp-2116057.jpg?v=1776065467&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-013"
+    },
+    {
+      "name": "Dr. Black Recoil Spring Guide Plug for TM Hi-Capa",
+      "brand": "Dr. Black",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 9.1,
+      "priceHkd": 71,
+      "priceTbd": false,
+      "finishes": [
+        "Black"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/dr-black-recoil-spring-guide-plug-for-tm-hi-capa",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-recoil-spring-guide-plug-for-tm-hi-capadr-black-recoil-spring-guide-plug-for-tm-hi-capagbb-pistol-guide-roddr-black-1697587.jpg?v=1776068649&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-014"
+    },
+    {
+      "name": "Airsoft Masterpiece Recoil Spring Guide Plug for Tokyo Marui Hi-Capa 5.1 GBB - Silver",
+      "brand": "Airsoft Masterpiece",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "nexxspeed_fluted",
+      "priceUsd": 8.97,
+      "priceHkd": 70,
+      "priceTbd": false,
+      "finishes": [
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": true,
+      "url": "https://www.bangbang.com.hk/products/airsoft-masterpiece-recoil-spring-guide-plug-for-tokyo-marui-hi-capa-5-1-gbb",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/airsoft-masterpiece-recoil-spring-guide-plug-for-tokyo-marui-hi-capa-51-gbb-silverairsoft-masterpiece-recoil-spring-guide-plug-for-tokyo-marui-hi-capa-51-gbb-si-1231761.jpg?v=1778749513&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-015"
+    },
+    {
+      "name": "KEKE TAC Tungsten Steel Heavy Weight Guide Rod For Hi-Capa",
+      "brand": "KEKE TAC",
+      "store": "Bang Bang",
+      "category": "guide_rods",
+      "categoryLabelZh": "回膛桿組 Guide Rods",
+      "partSlot": "guideRod",
+      "styleKey": "keketac_tungsten",
+      "priceUsd": 80.51,
+      "priceHkd": 628,
+      "priceTbd": false,
+      "finishes": [
+        "Black",
+        "Silver"
+      ],
+      "divisions": [
+        "open",
+        "standard"
+      ],
+      "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+      "inStock": false,
+      "url": "https://www.bangbang.com.hk/products/keketac-tungsten-steel-heavy-weight-guide-rod-for-hi-capa",
+      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/keketac-tungsten-steel-heavy-weight-guide-rod-for-hi-capa-gbbpkeketac-tungsten-steel-heavy-weight-guide-rod-for-hi-capa-gbbpgbb-pistol-guide-rodkeketac-1180323.png?v=1776061343&width=1080",
+      "meta": {
+        "length": "5.1"
+      },
+      "isFeatured": true,
+      "id": "bb-grd-016"
     },
     {
       "name": "Revanchist Aluminum Open Slide Compensator For Marui TM Hi-Capa GBBP Series",
@@ -4912,31 +7042,6 @@
       "id": "bb-com-006"
     },
     {
-      "name": "Revanchist Airsoft Stainless Steel Compensator Outer Barrel For Hicapa 4.3 Airsoft GBB Pistols",
-      "brand": "Revanchist",
-      "store": "Bang Bang",
-      "category": "compensators",
-      "categoryLabelZh": "槍口制退器 Compensators",
-      "partSlot": "compensator",
-      "styleKey": "revanchist_open",
-      "priceUsd": 100.0,
-      "priceHkd": 780,
-      "priceTbd": false,
-      "finishes": [
-        "Silver"
-      ],
-      "divisions": [
-        "open"
-      ],
-      "complianceNotes": "只限 Open 組別：Standard 組別嚴禁外掛槍口制退器 (Compensator)。",
-      "inStock": true,
-      "url": "https://www.bangbang.com.hk/products/revanchist-airsoft-stainless-steel-compensator-outer-barrel-for-hicapa-4-3-airsoft-gbb-pistols",
-      "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-stainless-steel-compensator-outer-barrel-for-hicapa-43-airsoft-gbb-pistolsrevanchist-airsoft-stainless-steel-compensator-outer-barrel-for-hic-2856783.jpg?v=1776064393&width=1080",
-      "meta": {},
-      "isFeatured": true,
-      "id": "bb-com-054"
-    },
-    {
       "name": "Revanchist Airsoft 14mm CCW INF Style Compensator for Hicapa Series Airsoft GBB Pistol",
       "brand": "Revanchist",
       "store": "Bang Bang",
@@ -4964,7 +7069,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-14mm-ccw-inf-style-compensator-for-hicapa-series-airsoft-gbb-pistolrevanchist-airsoft-14mm-ccw-inf-style-compensator-for-hicapa-series-airsof-1638365.jpg?v=1776067277&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-com-055"
+      "id": "bb-com-054"
     },
     {
       "name": "Revanchist Airsoft Dr. Black Style Compensator For Hi-Capa Series Airsoft GBB Pistol 14mm CCW",
@@ -4989,7 +7094,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-dr-black-style-compensator-for-hicapa-series-airsoft-gbb-pistol-14mm-ccwrevanchist-airsoft-dr-black-style-compensator-for-hicapa-series-airso-8084552.jpg?v=1776067269&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-com-138"
+      "id": "bb-com-142"
     },
     {
       "name": "Mechanics Guy Aluminium 2011 Type Magwell For Marui TM Hi-Capa GBBP Series ( For Aluminum Grip Only ) ( Black / Silver )",
@@ -5441,7 +7546,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-stainless-steel-standard-division-magwell-for-hi-capa-plasticpolymer-griprevanchist-stainless-steel-standard-division-magwell-for-hi-capa-plasticpoly-2466205.png?v=1776064627&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-mag-074"
+      "id": "bb-mag-083"
     },
     {
       "name": "Revanchist Airsoft Stainless Steel Lim Style XL Magwell for Hicapa GBBP",
@@ -5467,7 +7572,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-stainless-steel-lim-style-xl-magwell-for-hicapa-gbbprevanchist-airsoft-stainless-steel-lim-style-xl-magwell-for-hicapa-gbbpgbb-pistol-magwell-9855792.png?v=1776062529&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-mag-075"
+      "id": "bb-mag-084"
     },
     {
       "name": "Revanchist Airsoft Stainless Steel Standard Division Magwell for Hicapa Aluminum Grip",
@@ -5493,7 +7598,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-stainless-steel-standard-division-magwell-for-hicapa-aluminum-griprevanchist-airsoft-stainless-steel-standard-division-magwell-for-hicapa-alu-3669118.jpg?v=1776065533&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-mag-076"
+      "id": "bb-mag-085"
     },
     {
       "name": "Revanchist Airsoft Stainless Steel XL Magwell for Hi-Capa Aluminum Grip",
@@ -5519,7 +7624,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-stainless-steel-xl-magwell-for-hi-capa-aluminum-griprevanchist-airsoft-stainless-steel-xl-magwell-for-hi-capa-aluminum-gripgbb-pistol-magwell-6646303.png?v=1776063968&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-mag-077"
+      "id": "bb-mag-086"
     },
     {
       "name": "Revanchist Airsoft Aluminum Lim Style XL Magwell for Hicapa GBBP",
@@ -5550,7 +7655,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-aluminum-lim-style-xl-magwell-for-hicapa-gbbprevanchist-airsoft-aluminum-lim-style-xl-magwell-for-hicapa-gbbpgbb-pistol-magwellrevanchist-7219188.png?v=1776062773&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-mag-078"
+      "id": "bb-mag-087"
     },
     {
       "name": "Revanchist Airsoft Aluminum Lim Style XL Magwell for Hicapa Polymer Grip",
@@ -5581,7 +7686,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-aluminum-lim-style-xl-magwell-for-hicapa-polymer-griprevanchist-airsoft-aluminum-lim-style-xl-magwell-for-hicapa-polymer-gripgbb-pistol-magwe-9884189.png?v=1776062237&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-mag-079"
+      "id": "bb-mag-088"
     },
     {
       "name": "Revanchist Airsoft Aluminum Standard Division Magwell for Hi-Capa Polymer Grip - V2",
@@ -5612,7 +7717,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-aluminum-standard-division-magwell-for-hi-capa-polymer-grip-v2revanchist-airsoft-aluminum-standard-division-magwell-for-hi-capa-polymer-grip--5044030.png?v=1776062052&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-mag-080"
+      "id": "bb-mag-089"
     },
     {
       "name": "Revanchist Airsoft Aluminum XL Magwell for HI-Capa GBBP (Aluminum Grip)",
@@ -5643,7 +7748,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-aluminum-xl-magwell-for-hi-capa-gbbp-aluminum-griprevanchist-airsoft-aluminum-xl-magwell-for-hi-capa-gbbp-aluminum-gripgbb-pistol-magwellreva-3045782.jpg?v=1776064337&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-mag-081"
+      "id": "bb-mag-090"
     },
     {
       "name": "Revanchist Airsoft Aluminum Magwell (XL) for Hi-Capa Series Airsoft GBB Pistols",
@@ -5674,7 +7779,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-aluminum-magwell-xl-for-hi-capa-series-airsoft-gbb-pistolsrevanchist-airsoft-aluminum-magwell-xl-for-hi-capa-series-airsoft-gbb-pistolsgbb-pi-2073546.jpg?v=1776068052&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-mag-082"
+      "id": "bb-mag-091"
     },
     {
       "name": "Fuji Airsoft Aluminum Standard Magwell for Hi-capa",
@@ -5701,7 +7806,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/fuji-airsoft-aluminum-standard-magwell-for-hi-capafuji-airsoft-aluminum-standard-magwell-for-hi-capagbb-pistol-magwellfuji-airsoft-7864398.png?v=1793236936&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-mag-117"
+      "id": "bb-mag-121"
     },
     {
       "name": "Gunsmith Bros STI Style CNC Aluminum Magwell for TM Hi-capa",
@@ -5728,7 +7833,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/gunsmith-bros-sti-style-cnc-aluminum-magwell-for-tm-hi-capagunsmith-bros-sti-style-cnc-aluminum-magwell-for-tm-hi-capagbb-pistol-magwellgunsmith-bros-1483516.jpg?v=1776067571&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-mag-118"
+      "id": "bb-mag-122"
     },
     {
       "name": "Novritsch SSP1/SSP5 Mag Well",
@@ -5755,7 +7860,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/novritsch-ssp1ssp5-mag-wellnovritsch-ssp1ssp5-mag-wellgbb-pistol-magwellnovritsch-4353742.jpg?v=1778746394&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-mag-119"
+      "id": "bb-mag-123"
     },
     {
       "name": "Gunsmith Bros SV Style CNC Aluminum Magwell for TM Hi-capa",
@@ -5781,7 +7886,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/gunsmith-bros-sv-style-cnc-aluminum-magwell-for-tm-hi-capagunsmith-bros-sv-style-cnc-aluminum-magwell-for-tm-hi-capagbb-pistol-magwellgunsmith-bros-8695092.jpg?v=1776067574&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-mag-120"
+      "id": "bb-mag-124"
     },
     {
       "name": "Revanchist CNC Aluminum Flat Trigger Type L For Marui TM Hi-Capa GBBP Series",
@@ -6193,7 +8298,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-aluminum-curved-trigger-type-f-for-hicapa-gbbprevanchist-airsoft-aluminum-curved-trigger-type-f-for-hicapa-gbbpgbb-pistol-trigger-partsrevanc-3638456.jpg?v=1776064754&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-tri-105"
+      "id": "bb-tri-109"
     },
     {
       "name": "Revanchist Airsoft Aluminum Flat Short Trigger Type G For Hi-Capa GBBP",
@@ -6224,7 +8329,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-aluminum-flat-short-trigger-type-g-for-hicapa-gbbprevanchist-airsoft-aluminum-flat-short-trigger-type-g-for-hicapa-gbbpgbb-pistol-trigger-par-6627990.png?v=1776063680&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-tri-106"
+      "id": "bb-tri-110"
     },
     {
       "name": "Fuji Airsoft Aluminum Flat Trigger for Hi-capa - Type B",
@@ -6251,7 +8356,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/fuji-airsoft-aluminum-flat-trigger-for-hi-capa-type-bfuji-airsoft-aluminum-flat-trigger-for-hi-capa-type-bgbb-pistol-trigger-partsfuji-airsoft-3135973.png?v=1793333415&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-tri-135"
+      "id": "bb-tri-139"
     },
     {
       "name": "5KU Tokyo Marui Hi-Capa GBB Aluminum Adjustable Trigger",
@@ -6282,7 +8387,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/5ku-tokyo-marui-hi-capa-gbb-aluminum-short-flat-adjustable-trigger-purple5ku-tokyo-marui-hi-capa-gbb-aluminum-short-flat-adjustable-trigger-purple5ku-5077318.jpg?v=1776061343&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-tri-149"
+      "id": "bb-tri-157"
     },
     {
       "name": "Airsoft Masterpiece AM Steel Grip Safety INFINITY Signature For Tokyo Marui TM Hi-Capa / 1911 / MEU GBBP",
@@ -7079,7 +9184,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-grip-safety-for-hi-capa-type-cdr-black-aluminum-grip-safety-for-hi-capa-type-cgbb-pistol-safety-gripdr-black-3053882.jpg?v=1776063077&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-ham-063"
+      "id": "bb-ham-062"
     },
     {
       "name": "Dr. Black Aluminum Thumb Safety for Hi-capa Type C",
@@ -7105,7 +9210,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-thumb-safety-for-hi-capa-type-cdr-black-aluminum-thumb-safety-for-hi-capa-type-cgbb-pistol-safety-thumbdr-black-7097642.jpg?v=1776063078&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-ham-064"
+      "id": "bb-ham-063"
     },
     {
       "name": "Dr. Black Aluminum Grip Safety For Hi-capa Type A",
@@ -7131,7 +9236,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-grip-safety-for-hi-capa-type-adr-black-aluminum-grip-safety-for-hi-capa-type-agbb-pistol-safety-gripdr-black-1891967.jpg?v=1776063078&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-ham-065"
+      "id": "bb-ham-064"
     },
     {
       "name": "Dr. Black Aluminum Thumb Safety for Hi-capa Type A",
@@ -7157,7 +9262,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-thumb-safety-for-hi-capa-type-adr-black-aluminum-thumb-safety-for-hi-capa-type-agbb-pistol-safety-thumbdr-black-9029716.jpg?v=1776063080&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-ham-066"
+      "id": "bb-ham-065"
     },
     {
       "name": "Dr. Black Aluminum Grip Safety For Hi-capa Type B",
@@ -7183,7 +9288,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-grip-safety-for-hi-capa-type-bdr-black-aluminum-grip-safety-for-hi-capa-type-bgbb-pistol-safety-gripdr-black-4521773.jpg?v=1776063077&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-ham-067"
+      "id": "bb-ham-066"
     },
     {
       "name": "Dr. Black Aluminum Thumb Safety for Hi-capa Type B",
@@ -7209,7 +9314,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-thumb-safety-for-hi-capa-type-bdr-black-aluminum-thumb-safety-for-hi-capa-type-bgbb-pistol-safety-thumbdr-black-2718551.jpg?v=1776063079&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-ham-068"
+      "id": "bb-ham-067"
     },
     {
       "name": "Dr. Black Aluminum Slide Stop Type B for Hi-capa",
@@ -7235,7 +9340,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-slide-stop-type-b-for-hi-capadr-black-aluminum-slide-stop-type-b-for-hi-capagbb-pistol-slide-stopdr-black-6838868.png?v=1776063137&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-ham-069"
+      "id": "bb-ham-068"
     },
     {
       "name": "Dr. Black Aluminum Slide Stop Type A for Hi-capa",
@@ -7261,7 +9366,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-slide-stop-type-a-for-hi-capadr-black-aluminum-slide-stop-type-a-for-hi-capagbb-pistol-slide-stopdr-black-9968871.png?v=1776063137&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-ham-070"
+      "id": "bb-ham-069"
     },
     {
       "name": "Dr. Black Aluminum Slide Stop Type C for Hi-capa",
@@ -7287,7 +9392,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-slide-stop-type-c-for-hi-capadr-black-aluminum-slide-stop-type-c-for-hi-capagbb-pistol-slide-stopdr-black-7972228.png?v=1776063137&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-ham-071"
+      "id": "bb-ham-070"
     },
     {
       "name": "Gunsmith Bros Aluminium ST Style Fiber Rear Sight For Marui TM Hi-Capa 5.1 GBBP Series",
@@ -7493,7 +9598,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-fiber-optic-rear-sight-for-tm-hi-capa-51dr-black-aluminum-fiber-optic-rear-sight-for-tm-hi-capa-51gbb-pistol-iron-sightsdr-black-3873486.jpg?v=1776066495&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-sig-085"
+      "id": "bb-sig-094"
     },
     {
       "name": "Dr. Black Aluminum Rear Sight for TM Hi-Capa 5.1",
@@ -7519,7 +9624,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-rear-sight-for-tm-hi-capa-51dr-black-aluminum-rear-sight-for-tm-hi-capa-51gbb-pistol-iron-sightsdr-black-5257071.jpg?v=1776066494&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-sig-086"
+      "id": "bb-sig-095"
     },
     {
       "name": "Dr. Black Aluminum Fiber Optic Front Sight for TM Hi-CAPA",
@@ -7545,7 +9650,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-fiber-optic-front-sight-for-tm-hi-capadr-black-aluminum-fiber-optic-front-sight-for-tm-hi-capagbb-pistol-iron-sightsdr-black-9486121.jpg?v=1776068597&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-sig-087"
+      "id": "bb-sig-096"
     },
     {
       "name": "Dr. Black Aluminum Fiber Optic Rear Sight for TM Hi-Capa 4.3",
@@ -7571,7 +9676,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/dr-black-aluminum-fiber-optic-rear-sight-for-tm-hi-capa-43dr-black-aluminum-fiber-optic-rear-sight-for-tm-hi-capa-43gbb-pistol-iron-sightsdr-black-2884714.jpg?v=1776067819&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-sig-088"
+      "id": "bb-sig-097"
     },
     {
       "name": "Nutrek Optics ALPHA CORE 1x30x22 Large Window RMR Reflex Red Dot Sight ( 2MOA / 6MOA Dot )",
@@ -8002,7 +10107,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-limcat-style-universal-optic-mount-for-hi-capa-series-gbb-pistolrevanchist-airsoft-limcat-style-universal-optic-mount-for-hi-capa-series-gbb--3238928.jpg?v=1776067037&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-opt-083"
+      "id": "bb-opt-092"
     },
     {
       "name": "Revanchist Airsoft Fast Mounting optic Mount V2 for Hi-Capa GBB",
@@ -8032,7 +10137,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-fast-mounting-optic-mount-v2-for-hi-capa-gbbrevanchist-airsoft-fast-mounting-optic-mount-v2-for-hi-capa-gbboptic-mountrevanchist-3424681.jpg?v=1776066499&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-opt-084"
+      "id": "bb-opt-093"
     },
     {
       "name": "HKK XH01 Micro Red Dot Sight",
@@ -8057,7 +10162,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/hkk-xh01-micro-red-dot-sighthkk-xh01-micro-red-dot-sightred-dot-sighthkk-5033821.png?v=1776061525&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-opt-121"
+      "id": "bb-opt-125"
     },
     {
       "name": "Gunsmith Bros Limcat Single Side Lion Pic Cmore Sight Mount for HI-Capa",
@@ -8083,7 +10188,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/gunsmith-bros-limcat-single-side-lion-pic-cmore-sight-mount-for-hi-capagunsmith-bros-limcat-single-side-lion-pic-cmore-sight-mount-for-hi-capaoptic-mountgunsmit-1750070.jpg?v=1778746818&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-opt-122"
+      "id": "bb-opt-126"
     },
     {
       "name": "AIP RMR RTS2 Sight Mount",
@@ -8113,7 +10218,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/aip-rmrrts2-sight-mountaip-rmrrts2-sight-mountoptic-mountaip-7303234.jpg?v=1776069074&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-opt-123"
+      "id": "bb-opt-127"
     },
     {
       "name": "Armorer Work IPSC Optics Mount Speed Cocking Handle Left Right For Hi-Capa GBB",
@@ -8139,7 +10244,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/armorer-work-ipsc-optics-mount-speed-cocking-handle-left-right-for-hi-capa-gbb-pistolarmorer-work-ipsc-optics-mount-speed-cocking-handle-left-right-for-hi-capa--8144069.jpg?v=1778749031&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-opt-145"
+      "id": "bb-opt-153"
     },
     {
       "name": "AIP Sight Mount Type (3)",
@@ -8169,7 +10274,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/aip-pistol-sight-mount-type-3aip-pistol-sight-mount-type-3optic-mountaip-1636832.jpg?v=1776069073&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-opt-146"
+      "id": "bb-opt-154"
     },
     {
       "name": "Mechanics Guy Zig Racker Slide Cocking Handle For Marui TM Hi-Capa GBBP Series",
@@ -8524,7 +10629,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-inf-style-adjustable-thumbrest-for-hicapa-gbbrevanchist-airsoft-inf-style-adjustable-thumbrest-for-hicapa-gbbgbb-pistol-thumb-restrevanchist-2011357.jpg?v=1776067396&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-con-056"
+      "id": "bb-con-055"
     },
     {
       "name": "Revanchist Airsoft INF Style Adjustable Thumbrest V2 for Hi-Capa GBB",
@@ -8554,7 +10659,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-inf-style-adjustable-thumbrest-v2-for-hi-capa-gbbrevanchist-airsoft-inf-style-adjustable-thumbrest-v2-for-hi-capa-gbbgbb-pistol-thumb-restrev-8615063.png?v=1776063976&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-con-057"
+      "id": "bb-con-056"
     },
     {
       "name": "Revanchist Airsoft Aluminium Cocking Handle Left V2 for Hi-capa 5.1 Series Airsoft GBB Pistol",
@@ -8584,7 +10689,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-aluminium-cocking-handle-left-v2-for-hi-capa-51-series-airsoft-gbb-pistolrevanchist-airsoft-aluminium-cocking-handle-left-v2-for-hi-capa-51-s-2681385.png?v=1776061634&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-con-058"
+      "id": "bb-con-057"
     },
     {
       "name": "Revanchist Airsoft Thumbrest V2 for Marui Hicapa & Novritsch SSP5",
@@ -8614,7 +10719,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-thumbrest-v2-for-marui-hicapa-novritsch-ssp5revanchist-airsoft-thumbrest-v2-for-marui-hicapa-novritsch-ssp5gbb-pistol-thumb-restrevanchist-9863180.png?v=1776062836&width=1080",
       "meta": {},
       "isFeatured": true,
-      "id": "bb-con-059"
+      "id": "bb-con-058"
     },
     {
       "name": "KEKETAC CNC 6061-T6 Pear Thumb Rest for Hicapa",
@@ -8640,7 +10745,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/keketac-cnc-6061-t6-pear-thumb-rest-for-hicapakeketac-cnc-6061-t6-pear-thumb-rest-for-hicapagbb-pistol-thumb-restkeketac-3363335.png?v=1789411392&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-con-107"
+      "id": "bb-con-111"
     },
     {
       "name": "AIP Magazine Catch Set Ver.2 -Ruled",
@@ -8671,7 +10776,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/aip-magazine-catch-set-ver2-ruledaip-magazine-catch-set-ver2-ruledgbb-pistol-magazine-catchaip-3808175.jpg?v=1776069072&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-con-108"
+      "id": "bb-con-112"
     },
     {
       "name": "Revanchist Airsoft Limcat Style Thumbrest For Hi-Capa Series GBB Pistol",
@@ -8701,7 +10806,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/revanchist-airsoft-limcat-style-thumbrest-for-hi-capa-series-gbb-pistolrevanchist-airsoft-limcat-style-thumbrest-for-hi-capa-series-gbb-pistolgbb-pistol-safety--6625954.jpg?v=1776067041&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-con-139"
+      "id": "bb-con-143"
     },
     {
       "name": "Revanchist Airsoft Thumbrest For Marui Hi-Capa And Novritsch SSP5",
@@ -8731,7 +10836,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/products/revanchist-airsoft-thumbrest-for-marui-hi-capa-and-novritsch-ssp5revanchist-airsoft-thumbrest-for-marui-hi-capa-and-novritsch-ssp5gbb-pistol-thumb-restrevanchis-2593674.jpg?v=1776069190&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-con-140"
+      "id": "bb-con-144"
     },
     {
       "name": "AIP Cocking Handle For TM Hi-Capa 5.1\" Ver 2 Red",
@@ -8756,7 +10861,7 @@
       "imageUrl": "https://www.bangbang.com.hk/cdn/shop/files/aip-cocking-handle-for-tm-hi-capa-51-ver2aip-cocking-handle-for-tm-hi-capa-51-ver2gbb-pistol-cocking-handleaip-8116451.jpg?v=1776069071&width=1080",
       "meta": {},
       "isFeatured": false,
-      "id": "bb-con-141"
+      "id": "bb-con-145"
     },
     {
       "name": "Mechanics Guy M Type MagBase Pad For Marui TM Hi-Capa GBBP Series ( Titanium )",
@@ -9044,7 +11149,7 @@
         "is170mm": false
       },
       "isFeatured": true,
-      "id": "bb-mag-072"
+      "id": "bb-mag-081"
     },
     {
       "name": "Dr. Black Steel Magazine Base for TM Hi-CAPA (Silver)",
@@ -9073,7 +11178,7 @@
         "is170mm": false
       },
       "isFeatured": true,
-      "id": "bb-mag-073"
+      "id": "bb-mag-082"
     },
     {
       "name": "Tokyo Marui 31rd Magazine for Hi-Capa 5.1 (Stainless)",
@@ -9101,7 +11206,7 @@
         "is170mm": false
       },
       "isFeatured": false,
-      "id": "bb-mag-112"
+      "id": "bb-mag-116"
     },
     {
       "name": "Novritsch Hi-Capa Extended Magbase",
@@ -9130,7 +11235,7 @@
         "is170mm": false
       },
       "isFeatured": false,
-      "id": "bb-mag-113"
+      "id": "bb-mag-117"
     },
     {
       "name": "Fuji Airsoft Aluminum Magazine Base Pad for Hi-Capa",
@@ -9159,7 +11264,7 @@
         "is170mm": false
       },
       "isFeatured": false,
-      "id": "bb-mag-114"
+      "id": "bb-mag-118"
     },
     {
       "name": "AIP CNC Limcat Magazine Base For Marui Hi-Capa Purple (1)",
@@ -9187,7 +11292,7 @@
         "is170mm": false
       },
       "isFeatured": false,
-      "id": "bb-mag-115"
+      "id": "bb-mag-119"
     },
     {
       "name": "Novritsch Hi-Capa V2 SSP2 V1 Gas Magazine Bottom Plate",
@@ -9216,7 +11321,7 @@
         "is170mm": false
       },
       "isFeatured": false,
-      "id": "bb-mag-116"
+      "id": "bb-mag-120"
     },
     {
       "name": "Revanchist Airsoft Stainless Steel Magazine Base For Hi-Capa Series GBB",
@@ -9244,34 +11349,7 @@
         "is170mm": false
       },
       "isFeatured": false,
-      "id": "bb-mag-144"
-    },
-    {
-      "name": "Gunsmith Bros CNC Steel 5.1 Recoil Spring Guide Rod For TM Hi-Capa 5.1 GBBP Series",
-      "brand": "Gunsmith Bros",
-      "category": "internals",
-      "categoryLabelZh": "IPSC 必改內部件 Internal Upgrades",
-      "partSlot": "internal",
-      "styleKey": "internal_upgrade",
-      "priceUsd": 19.23,
-      "priceHkd": 150,
-      "priceTbd": false,
-      "finishes": [
-        "Black",
-        "Silver",
-        "Gold"
-      ],
-      "divisions": [
-        "open",
-        "standard"
-      ],
-      "complianceNotes": "Open 及 Standard 通用內部改裝件：提升循環射速、氣密及彈道穩定度，不影響外部盒規。",
-      "inStock": true,
-      "url": "https://shop.jkarmy.com/gs-tm-rsg-51.html",
-      "meta": {},
-      "isFeatured": true,
-      "id": "jk-int-179",
-      "store": "J.K. ARMY"
+      "id": "bb-mag-152"
     },
     {
       "name": "4UANTUM Magnus Pro 2011 Precision TDC Hop Up Chamber For TM Hi-Capa / 1911 GBBP Series",

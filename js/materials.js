@@ -8,8 +8,8 @@ import * as THREE from 'three';
  */
 
 export const FINISH_PRESETS = [
-  { id: 'matte_black',     nameZh: '磨砂黑 Cerakote',   hex: '#1c1f24', metalness: 0.35, roughness: 0.62 },
-  { id: 'gloss_black',     nameZh: '亮黑陽極電鍍',       hex: '#14171c', metalness: 0.88, roughness: 0.22 },
+  { id: 'matte_black',     nameZh: '磨砂黑 Cerakote',   hex: '#262b34', metalness: 0.36, roughness: 0.56 },
+  { id: 'gloss_black',     nameZh: '亮黑陽極電鍍',       hex: '#202630', metalness: 0.86, roughness: 0.22 },
   { id: 'brushed_silver',  nameZh: '拉絲不鏽鋼銀',       hex: '#d7dde5', metalness: 0.94, roughness: 0.24, texture: 'brushed' },
   { id: 'tin_gold',        nameZh: 'TiN 氮化鈦金',       hex: '#e0b13a', metalness: 0.96, roughness: 0.16 },
   { id: 'anodized_red',    nameZh: '陽極電鍍紅',         hex: '#c91f2e', metalness: 0.88, roughness: 0.26 },

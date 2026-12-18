@@ -1,4 +1,10 @@
 import { formatPrice, exportCatalogCsv } from './bomExport.js';
+import {
+  escapeHtml,
+  matchesSearchQuery,
+  buildPartSearchText,
+  highlightText,
+} from './partSearch.js';
 
 /**
  * Renders the searchable, filterable HK IPSC Parts Catalog Explorer
@@ -30,7 +36,7 @@ export class CatalogViewController {
   }
 
   getFilteredParts() {
-    const q = this.filters.query.trim().toLowerCase();
+    const q = this.filters.query.trim();
     let list = this.parts.filter((p) => {
       const store = p.store || 'J.K. ARMY';
       if (this.filters.store !== 'all' && store !== this.filters.store) return false;
@@ -38,12 +44,10 @@ export class CatalogViewController {
       if (this.filters.brand !== 'all' && p.brand !== this.filters.brand) return false;
       if (this.filters.division === 'standard' && !p.divisions.includes('standard')) return false;
       if (this.filters.division === 'open_only' && !(p.divisions.includes('open') && !p.divisions.includes('standard'))) return false;
+      if (this.filters.division === 'kits_only' && p.category !== 'kits') return false;
       if (this.filters.division === 'internals' && p.category !== 'internals') return false;
       if (this.filters.stockOnly && !p.inStock) return false;
-      if (q) {
-        const hay = `${p.name} ${p.brand} ${store} ${p.categoryLabelZh} ${(p.finishes || []).join(' ')} ${p.complianceNotes}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && !matchesSearchQuery(buildPartSearchText(p), q)) return false;
       return true;
     });
 
@@ -85,6 +89,11 @@ export class CatalogViewController {
       catCounts[p.category] = (catCounts[p.category] || 0) + 1;
     }
 
+    const activeCatObj = this.categories.find((c) => c.key === this.filters.category);
+    const searchPlaceholder = activeCatObj
+      ? `搜尋「${activeCatObj.labelZh}」內嘅零件名稱、品牌、顏色、現貨...`
+      : '搜尋零件名稱、品牌（如 Dr. Black、Revanchist、Hypertek、Gunsmith Bros、EDGE）...';
+
     this.container.innerHTML = `
       <div class="catalog-shell">
         <section class="catalog-hero">
@@ -115,7 +124,11 @@ export class CatalogViewController {
         </section>
 
         <section class="catalog-toolbar">
-          <input id="catSearchInput" class="input-search" type="search" placeholder="搜尋零件名稱、品牌（如 Dr. Black、Revanchist、Hypertek、Gunsmith Bros、EDGE）..." value="${this._esc(this.filters.query)}" />
+          <div class="catalog-search-wrap">
+            <span class="part-search-icon" aria-hidden="true">🔍</span>
+            <input id="catSearchInput" class="input-search" type="text" autocomplete="off" spellcheck="false" placeholder="${this._esc(searchPlaceholder)}" value="${this._esc(this.filters.query)}" />
+            <button id="btnClearCatSearch" type="button" class="part-search-clear ${this.filters.query ? '' : 'hidden'}" title="清除搜尋 (Esc)" aria-label="清除搜尋">✕</button>
+          </div>
           <select id="catStoreSelect" class="select-ctrl">
             <option value="all" ${this.filters.store === 'all' ? 'selected' : ''}>全部商店 (${this.parts.length})</option>
             <option value="Bang Bang" ${this.filters.store === 'Bang Bang' ? 'selected' : ''}>🎯 Bang Bang Airsoft (${storeCounts['Bang Bang']})</option>
@@ -127,6 +140,7 @@ export class CatalogViewController {
           </select>
           <select id="catDivSelect" class="select-ctrl">
             <option value="all" ${this.filters.division === 'all' ? 'selected' : ''}>全部組別</option>
+            <option value="kits_only" ${this.filters.division === 'kits_only' ? 'selected' : ''}>🧩 完整套件 / 套裝 Kits Only</option>
             <option value="standard" ${this.filters.division === 'standard' ? 'selected' : ''}>✅ Standard 合規通用件</option>
             <option value="open_only" ${this.filters.division === 'open_only' ? 'selected' : ''}>🏁 Open 公開組專用件</option>
             <option value="internals" ${this.filters.division === 'internals' ? 'selected' : ''}>⚙️ IPSC 內部升級件</option>
@@ -164,12 +178,12 @@ export class CatalogViewController {
           `).join('')}
         </div>
 
-        <div class="catalog-result-meta">
-          顯示 <strong>${filtered.length}</strong> / ${this.parts.length} 件合規零件
+        <div id="catalogResultMeta" class="catalog-result-meta">
+          ${this._renderResultMetaHtml(filtered.length, activeCatObj)}
         </div>
 
-        <div class="catalog-grid">
-          ${filtered.map((p) => this._renderCard(p, currency)).join('')}
+        <div id="catalogGrid" class="catalog-grid">
+          ${this._renderGridItemsHtml(filtered, currency)}
         </div>
       </div>
     `;
@@ -177,30 +191,74 @@ export class CatalogViewController {
     this._bindEvents();
   }
 
+  _renderResultMetaHtml(count, activeCatObj) {
+    const scopeLabel = activeCatObj ? `「${this._esc(activeCatObj.labelZh)}」中` : '';
+    return `顯示 ${scopeLabel} <strong>${count}</strong> / ${this.parts.length} 件合規零件`;
+  }
+
+  _renderGridItemsHtml(filtered, currency) {
+    if (!filtered.length) {
+      return `
+        <div class="catalog-empty-state">
+          <div class="catalog-empty-title">找不到符合目前搜尋或篩選條件嘅零件</div>
+          <p class="catalog-empty-sub">可以嘗試縮短關鍵字、切換商店或清除篩選條件。</p>
+          <button type="button" id="btnResetCatalogFilters" class="btn btn-primary btn-sm">↺ 重置所有搜尋與篩選</button>
+        </div>
+      `;
+    }
+    return filtered.map((p) => this._renderCard(p, currency)).join('');
+  }
+
+  _updateResultsOnly() {
+    const currency = this.getCurrency();
+    const filtered = this.getFilteredParts();
+    const activeCatObj = this.categories.find((c) => c.key === this.filters.category);
+    const metaEl = this.container.querySelector('#catalogResultMeta');
+    if (metaEl) metaEl.innerHTML = this._renderResultMetaHtml(filtered.length, activeCatObj);
+    const gridEl = this.container.querySelector('#catalogGrid');
+    if (gridEl) {
+      gridEl.innerHTML = this._renderGridItemsHtml(filtered, currency);
+      this._bindCardActions(gridEl);
+    }
+  }
+
   _renderCard(p, currency) {
     const isStd = p.divisions.includes('standard');
     const isInternal = p.category === 'internals';
+    const isKit = p.category === 'kits' && !!p.kitSpec;
     const isBangBang = (p.store || 'J.K. ARMY') === 'Bang Bang';
     const finishesHtml = (p.finishes || []).slice(0, 6).map((f) => `<span class="finish-tag">${this._esc(f)}</span>`).join('');
     const thumbHtml = p.imageUrl
       ? `<div class="part-thumb-wrap"><img class="part-thumb" src="${this._esc(p.imageUrl)}" alt="${this._esc(p.name)}" loading="lazy" decoding="async" /></div>`
       : '';
+    const kitContentsHtml = isKit
+      ? `
+        <div class="kit-contents-strip">
+          <span class="kit-contents-label">整組內含：</span>
+          <div class="kit-slot-pills compact">
+            ${(p.kitSpec.includedLabelsZh || []).map((lbl) => `<span class="kit-slot-pill">${this._esc(lbl)}</span>`).join('')}
+          </div>
+        </div>
+      `
+      : '';
     return `
-      <article class="part-card ${p.imageUrl ? 'has-thumb' : ''}">
+      <article class="part-card ${p.imageUrl ? 'has-thumb' : ''} ${isKit ? 'is-kit-card' : ''}">
         ${thumbHtml}
         <div class="part-card-top">
           <div class="part-brand-group">
-            <span class="brand-pill">${this._esc(p.brand)}</span>
+            <span class="brand-pill">${highlightText(p.brand, this.filters.query)}</span>
             <span class="store-tag ${isBangBang ? 'store-bb' : 'store-jk'}">${isBangBang ? 'Bang Bang' : 'JK Army'}</span>
           </div>
           <div class="part-badges">
+            ${isKit ? '<span class="badge badge-kit">🧩 整組套件</span>' : ''}
             <span class="badge badge-open">OPEN</span>
             ${isStd ? '<span class="badge badge-std">STANDARD</span>' : '<span class="badge badge-warn">OPEN ONLY</span>'}
             <span class="badge ${p.inStock ? 'badge-stock' : 'badge-oos'}">${p.inStock ? '現貨' : '暫缺'}</span>
           </div>
         </div>
-        <div class="part-cat-line">${this._esc(p.categoryLabelZh)}</div>
-        <h3 class="part-title">${this._esc(p.name)}</h3>
+        <div class="part-cat-line">${this._esc(p.categoryLabelZh)}${isKit ? ` · ${this._esc(p.kitSpec.kitTypeLabelZh)}` : ''}</div>
+        <h3 class="part-title">${highlightText(p.name, this.filters.query)}</h3>
+        ${kitContentsHtml}
         <div class="part-finishes">${finishesHtml}</div>
         <p class="part-compliance">${this._esc(p.complianceNotes)}</p>
         <div class="part-card-footer">
@@ -209,8 +267,8 @@ export class CatalogViewController {
             <small>${p.priceUsd > 0 ? (currency === 'HKD' ? `US$${p.priceUsd.toFixed(2)}` : `HK$${p.priceHkd}`) : '可套用至 3D 設計預覽'}</small>
           </div>
           <div class="part-actions">
-            <button class="btn btn-sm btn-primary btn-apply-3d" data-id="${p.id}">
-              ${isInternal ? '＋ 加入內改配單' : '⚡ 套用到 3D'}
+            <button class="btn btn-sm ${isKit ? 'btn-gold' : 'btn-primary'} btn-apply-3d" data-id="${p.id}">
+              ${isInternal ? '＋ 加入內改配單' : (isKit ? '🧩 套用整組套件' : '⚡ 套用到 3D')}
             </button>
             <a class="btn btn-sm btn-ghost" href="${this._esc(p.url)}" target="_blank" rel="noopener">${isBangBang ? 'Bang Bang ↗' : 'JK Army ↗'}</a>
           </div>
@@ -219,19 +277,58 @@ export class CatalogViewController {
     `;
   }
 
+  _bindCardActions(root) {
+    root.querySelectorAll('.btn-apply-3d').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const part = this.parts.find((p) => p.id === btn.dataset.id);
+        if (part && this.onApplyPart) {
+          this.onApplyPart(part);
+        }
+      });
+    });
+
+    root.querySelector('#btnResetCatalogFilters')?.addEventListener('click', () => {
+      this.filters = {
+        query: '',
+        store: 'all',
+        category: 'all',
+        brand: 'all',
+        division: 'all',
+        stockOnly: false,
+        sort: 'featured',
+      };
+      this.render();
+    });
+  }
+
   _bindEvents() {
     const search = this.container.querySelector('#catSearchInput');
+    const clearBtn = this.container.querySelector('#btnClearCatSearch');
     if (search) {
       search.addEventListener('input', (e) => {
         this.filters.query = e.target.value;
-        this.render();
-        const next = this.container.querySelector('#catSearchInput');
-        if (next) {
-          next.focus();
-          next.setSelectionRange(next.value.length, next.value.length);
+        clearBtn?.classList.toggle('hidden', !this.filters.query);
+        this._updateResultsOnly();
+      });
+      search.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.filters.query) {
+          e.preventDefault();
+          this.filters.query = '';
+          search.value = '';
+          clearBtn?.classList.add('hidden');
+          this._updateResultsOnly();
         }
       });
     }
+    clearBtn?.addEventListener('click', () => {
+      this.filters.query = '';
+      if (search) {
+        search.value = '';
+        search.focus();
+      }
+      clearBtn.classList.add('hidden');
+      this._updateResultsOnly();
+    });
 
     this.container.querySelector('#catStoreSelect')?.addEventListener('change', (e) => {
       this.filters.store = e.target.value;
@@ -271,21 +368,10 @@ export class CatalogViewController {
       });
     });
 
-    this.container.querySelectorAll('.btn-apply-3d').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const part = this.parts.find((p) => p.id === btn.dataset.id);
-        if (part && this.onApplyPart) {
-          this.onApplyPart(part);
-        }
-      });
-    });
+    this._bindCardActions(this.container);
   }
 
   _esc(s) {
-    return String(s ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    return escapeHtml(s);
   }
 }

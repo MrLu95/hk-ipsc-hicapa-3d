@@ -12,6 +12,7 @@ Bang Bang Airsoft with real product image URLs, HKD/USD pricing, and 3D style ma
 import json
 import re
 import time
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,14 +22,17 @@ BB_RAW_FILE = Path(
     r"C:\Users\leola\.gemini\antigravity\brain\301498f9-f10a-4187-9d52-76c01ebe9e6e\scratch\bangbang_merged_all.json"
 )
 BB_SAVED_DATA = ROOT / "data" / "bangbang_ipsc_source.json"
+GUIDE_RODS_SOURCE = ROOT / "data" / "guide_rods_source.json"
 
 HKD_RATE = 7.80
 
 CATEGORY_META = {
+    "kits": {"labelZh": "完整套件 Kits & Sets", "labelEn": "Complete Kits & Sets", "slot": "kit"},
     "slides": {"labelZh": "滑套 Slides", "labelEn": "Slides", "slot": "slide"},
     "frames": {"labelZh": "下身槍架 Frames", "labelEn": "Frames", "slot": "frame"},
     "grips": {"labelZh": "握把 Grips", "labelEn": "Grips", "slot": "grip"},
     "outer_barrels": {"labelZh": "外管 Outer Barrels", "labelEn": "Outer Barrels", "slot": "outerBarrel"},
+    "guide_rods": {"labelZh": "回膛桿組 Guide Rods", "labelEn": "Guide Rods & Plugs", "slot": "guideRod"},
     "compensators": {"labelZh": "槍口制退器 Compensators", "labelEn": "Compensators", "slot": "compensator"},
     "magwells": {"labelZh": "彈匣井 Magwells", "labelEn": "Magwells", "slot": "magwell"},
     "triggers": {"labelZh": "扳機 Triggers", "labelEn": "Triggers", "slot": "trigger"},
@@ -38,6 +42,21 @@ CATEGORY_META = {
     "controls": {"labelZh": "拉柄與拇指托 Rackers & Thumb Rests", "labelEn": "Rackers & Thumb Rests", "slot": "controls"},
     "magazines": {"labelZh": "彈匣與加長底板 Mags & Base Pads", "labelEn": "Magazines & Base Pads", "slot": "magBasePad"},
     "internals": {"labelZh": "IPSC 必改內部件 Internal Upgrades", "labelEn": "Internal Upgrades", "slot": "internal"},
+}
+
+SLOT_LABELS_ZH = {
+    "slide": "滑套 Slide",
+    "frame": "下身槍架 Frame",
+    "outerBarrel": "外管 Outer Barrel",
+    "compensator": "槍口制退器 Comp",
+}
+
+KIT_TYPE_LABELS_ZH = {
+    "open_slide_frame_kit": "Open 上下身全套件（滑套＋槍架＋外管＋制退器）",
+    "open_slide_kit": "Open 開放組滑套套件（滑套＋外管＋制退器）",
+    "slide_frame_kit": "上下身套裝（滑套＋槍架）",
+    "slide_barrel_kit": "滑套連外管套裝（滑套＋外管）",
+    "barrel_comp_kit": "一體制退器外管套裝（外管＋制退器）",
 }
 
 KNOWN_BRANDS = [
@@ -64,6 +83,9 @@ KNOWN_BRANDS = [
     ("NexxSpeed", ["nexxspeed"]),
     ("Guarder", ["guarder"]),
     ("Armorer Works", ["armorer-work", "armorer work"]),
+    ("Unicorn Airsoft", ["unicorn-airsoft", "unicorn "]),
+    ("JL Progression", ["jl-progression", "jlp "]),
+    ("MWC", ["mwc "]),
     ("Tokyo Marui", ["tokyo-marui", "tokyo marui"]),
     ("Mechanics Guy", ["mechanics-guy", "mechanics guy"]),
     ("SAVIA", ["savia"]),
@@ -88,6 +110,8 @@ COLOR_KEYWORDS = [
 
 def slug_to_clean_english_title(handle: str) -> str:
     """Convert Shopify product handle to a clean, readable English product title."""
+    # Decode URL-encoded unicode characters (e.g. %e6%ac%b2... -> 欲速則不達)
+    handle = urllib.parse.unquote(handle)
     # Remove redundant category prefixes some older Bang Bang handles carry
     cleaned = re.sub(
         r"^(?:accessories-gbb-(?:hammers-and-triggers|other-wa-m4-parts|hop-ups-related-parts|precision-barrels-gbb)|magazines-mag-clamps-mag-wells-accessories)-",
@@ -150,6 +174,7 @@ def slug_to_clean_english_title(handle: str) -> str:
             out.append(w.capitalize())
         i += 1
     title = " ".join(out)
+    title = re.sub(r"\bTokyo Marui Hi$", "Tokyo Marui Hi-Capa", title)
     title = re.sub(r"\s+", " ", title).strip()
     return title
 
@@ -447,6 +472,159 @@ def assign_ipsc_compliance(category: str, handle: str, part_slot: str, style_key
     return (["open", "standard"], "Open 及 Standard 通用：符合 HK IPSC Action Air Hi-Capa 2011 規範（Standard 須配合盒規檢驗）。")
 
 
+def detect_kit_spec(part: dict) -> dict | None:
+    """
+    Detect whether a catalog item is a multi-component bundled kit/set that must NOT be
+    split into loose slots (e.g., Limcat Open Slide Kit, Slide & Frame Kit, Sight Tracker Set,
+    Compensator Outer Barrel Kit). Safe and idempotent on both fresh & already-classified items.
+    """
+    cat = part.get("category", "")
+    if cat not in ("slides", "compensators", "kits"):
+        return None
+
+    name = part.get("name", "")
+    low = name.lower()
+    price_usd = float(part.get("priceUsd") or 0)
+    base_slide_style = part.get("styleKey") or "limcat_open"
+    if base_slide_style not in (
+        "drblack_type_y", "hypertek_sight_tracker", "edge_shield_hex",
+        "limcat_open", "edge_mega", "gsb_2k11", "split_naviara", "lacapa_hyper",
+    ):
+        base_slide_style = "limcat_open"
+
+    slide_len = "4.3" if ("4.3" in low or "4-3" in low) else "5.1"
+
+    # 1. One-piece Compensator + Outer Barrel Kit
+    if ("compensator" in low and "outer barrel" in low) and "slide" not in low:
+        slots = ["outerBarrel", "compensator"]
+        return {
+            "kitType": "barrel_comp_kit",
+            "kitTypeLabelZh": KIT_TYPE_LABELS_ZH["barrel_comp_kit"],
+            "includedSlots": slots,
+            "includedLabelsZh": [SLOT_LABELS_ZH[s] for s in slots],
+            "presetConfig": {
+                "division": "open",
+                "slideLength": slide_len,
+                "outerBarrel": "threaded",
+                "compensator": "revanchist_open",
+            },
+        }
+
+    # 2. Slide & Frame Kits (with or without Open Comp/Barrel)
+    if any(k in low for k in ["slide & frame", "slide and frame", "frame kit", "w/ long dust cover frame"]):
+        is_open = any(k in low for k in ["imm", "open", "comp", '7"'])
+        frame_style = "tactical_39" if "3.9" in low else "full_51"
+        if is_open:
+            slots = ["slide", "frame", "outerBarrel", "compensator"]
+            comp_style = "inf_2port" if ("imm" in low or "inf " in low) else "limcat_3port"
+            return {
+                "kitType": "open_slide_frame_kit",
+                "kitTypeLabelZh": KIT_TYPE_LABELS_ZH["open_slide_frame_kit"],
+                "includedSlots": slots,
+                "includedLabelsZh": [SLOT_LABELS_ZH[s] for s in slots],
+                "presetConfig": {
+                    "division": "open",
+                    "slideLength": slide_len,
+                    "slideStyle": base_slide_style,
+                    "frameStyle": frame_style,
+                    "outerBarrel": "fluted",
+                    "compensator": comp_style,
+                },
+            }
+        slots = ["slide", "frame"]
+        return {
+            "kitType": "slide_frame_kit",
+            "kitTypeLabelZh": KIT_TYPE_LABELS_ZH["slide_frame_kit"],
+            "includedSlots": slots,
+            "includedLabelsZh": [SLOT_LABELS_ZH[s] for s in slots],
+            "presetConfig": {
+                "slideLength": slide_len,
+                "slideStyle": base_slide_style,
+                "frameStyle": frame_style,
+            },
+        }
+
+    # 3. Open Slide Kits / Comp Slide Sets (Slide + Outer Barrel + Compensator)
+    is_kit_word = any(k in low for k in ["kit", "set", "with comp", "gold comp", "comp optic slide"])
+    is_open_comp = any(k in low for k in [
+        "open slide", "saber cat", "sabercat", "tigercat", "imm ", "smoking holes",
+        "dvc steel open", "carry comp", "concealed comp", "pit viper",
+        "combat master style open", '7" open', '6" open', '7" lim style',
+        '4.3" hybrid slide kit', "tactical kit set", "inf style open slide kit",
+        "2k11 comp optic slide",
+    ])
+    if is_kit_word and is_open_comp:
+        slots = ["slide", "outerBarrel", "compensator"]
+        if any(k in low for k in ["limcat", "saber", "lim style", "tigercat"]):
+            comp_style = "limcat_3port"
+        elif any(k in low for k in ["imm ", "inf ", "inf-"]):
+            comp_style = "inf_2port"
+        elif any(k in low for k in ["stac", "carry comp", "concealed comp", "pit viper", "dvc", "costa", "2k11"]):
+            comp_style = "rev_stac"
+        else:
+            comp_style = "revanchist_open"
+        barrel_style = "threaded" if "thread" in low else "fluted"
+        return {
+            "kitType": "open_slide_kit",
+            "kitTypeLabelZh": KIT_TYPE_LABELS_ZH["open_slide_kit"],
+            "includedSlots": slots,
+            "includedLabelsZh": [SLOT_LABELS_ZH[s] for s in slots],
+            "presetConfig": {
+                "division": "open",
+                "slideLength": slide_len,
+                "slideStyle": base_slide_style,
+                "outerBarrel": barrel_style,
+                "compensator": comp_style,
+            },
+        }
+
+    # 4. Sight Tracker & Standard / Optic Division Slide + Outer Barrel Kits
+    is_sight_tracker_bundle = ("sight tracker" in low) and (is_kit_word or price_usd >= 200)
+    is_named_slide_barrel_kit = is_kit_word and any(k in low for k in [
+        "tracker standard", "tracker optics", "optic division slide kit",
+        "optics slide kit", "double tap 2011 slide kit",
+    ])
+    if is_sight_tracker_bundle or is_named_slide_barrel_kit:
+        slots = ["slide", "outerBarrel"]
+        slide_style = "hypertek_sight_tracker" if "tracker" in low else base_slide_style
+        barrel_style = "threaded" if "thread" in low else "bull"
+        return {
+            "kitType": "slide_barrel_kit",
+            "kitTypeLabelZh": KIT_TYPE_LABELS_ZH["slide_barrel_kit"],
+            "includedSlots": slots,
+            "includedLabelsZh": [SLOT_LABELS_ZH[s] for s in slots],
+            "presetConfig": {
+                "slideLength": slide_len,
+                "slideStyle": slide_style,
+                "outerBarrel": barrel_style,
+            },
+        }
+
+    return None
+
+
+def apply_kit_classification(part: dict) -> dict:
+    """Promote multi-part kits into category='kits' with structured kitSpec & accurate IPSC compliance."""
+    kit_spec = detect_kit_spec(part)
+    if not kit_spec:
+        part.pop("kitSpec", None)
+        return part
+
+    part["category"] = "kits"
+    part["categoryLabelZh"] = CATEGORY_META["kits"]["labelZh"]
+    part["partSlot"] = "kit"
+    part["kitSpec"] = kit_spec
+
+    included_txt = " ＋ ".join(kit_spec["includedLabelsZh"])
+    if kit_spec["kitType"] in ("open_slide_frame_kit", "open_slide_kit", "barrel_comp_kit"):
+        part["divisions"] = ["open"]
+        part["complianceNotes"] = f"完整 Open 套件（內含：{included_txt}），整組配單唔拆散；含制退器或 Open 結構只限 Open 組別。"
+    else:
+        part["divisions"] = ["open", "standard"]
+        part["complianceNotes"] = f"完整套裝（內含：{included_txt}），整組配單唔拆散；Open 及 Standard 通用（Standard 須配合 225×150×45mm 盒規及機械瞄具）。"
+    return part
+
+
 def normalize_dedup_key(name: str) -> str:
     color_only = re.compile(
         r"(?:\(\s*(?:black|silver|gold|red|blue|purple|grey|gray|green|orange|pink|bronze|tan|fde|brown|bk|sv|gd|rd|bl|pu)\s*\)|\s*-\s*(?:black|silver|gold|red|blue|purple|grey|gray|green|orange|pink|bronze|tan|fde|brown|2\s*tone)\b)",
@@ -464,7 +642,7 @@ def build_markdown_doc(parts: list[dict]) -> str:
         "# HK IPSC Action Air (Hi-Capa 2011) 合規改裝零件總表（J.K. ARMY × Bang Bang Airsoft）",
         "",
         f"> 資料來源：[J.K. ARMY](https://shop.jkarmy.com)（{jk_count} 件）＋ [Bang Bang Airsoft](https://www.bangbang.com.hk)（{bb_count} 件）",
-        f"> 本精選庫共收錄 **{len(parts)} 件** 香港 IPSC Action Air 實戰 Hi-Capa 2011 零件，涵蓋 13 大外部與內部升級分類（匯率以 1 USD ≈ 7.80 HKD 換算）。",
+        f"> 本精選庫共收錄 **{len(parts)} 件** 香港 IPSC Action Air 實戰 Hi-Capa 2011 零件與完整套件，涵蓋 {len(CATEGORY_META)} 大分類（匯率以 1 USD ≈ 7.80 HKD 換算）。",
         "",
         "## HK IPSC Action Air（HKAPSC）組別合規速查",
         "",
@@ -494,20 +672,145 @@ def build_markdown_doc(parts: list[dict]) -> str:
             stock = "✅ 現貨" if p["inStock"] else "⏳ 暫缺"
             price_str = f"HK${p['priceHkd']} / US${p['priceUsd']:.2f}" if p["priceUsd"] > 0 else "暫缺待定"
             name_link = f"[{p['name'].replace('|', '-')}]({p['url']})"
+            note_txt = p["complianceNotes"]
+            if p.get("kitSpec"):
+                note_txt = f"**【套裝】** {note_txt}"
             lines.append(
-                f"| {store} | {p['brand']} | {name_link} | {price_str} | {divs} | {finishes} | {stock} | {p['complianceNotes']} |"
+                f"| {store} | {p['brand']} | {name_link} | {price_str} | {divs} | {finishes} | {stock} | {note_txt} |"
             )
         lines.append("")
 
     return "\n".join(lines)
 
 
+def map_guide_rod_style(title: str) -> tuple[str, dict]:
+    low = title.lower()
+    meta = {"length": "4.3" if "4.3" in low else "5.1"}
+    if "tornado" in low:
+        return ("lacapa_tornado", meta)
+    if any(k in low for k in ["tungsten", "heavy", "gunsmith bros", "airsoft masterpiece", "guarder", "unicorn", "mwc"]):
+        if "plug" not in low:
+            return ("keketac_tungsten", meta)
+    if any(k in low for k in ["nexxspeed", "aga", "xtreme", "dr. black", "dr black", "plug"]):
+        return ("nexxspeed_fluted", meta)
+    return ("cowcow_rm1", meta)
+
+
+def build_guide_rod_parts(existing_urls: set[str]) -> tuple[list[dict], list[dict]]:
+    """Build curated Guide Rod & Guide Plug parts from both J.K. ARMY & Bang Bang Airsoft."""
+    if not GUIDE_RODS_SOURCE.exists():
+        return [], []
+    src = json.loads(GUIDE_RODS_SOURCE.read_text(encoding="utf-8"))
+    jk_rods = []
+    bb_rods = []
+    seen_norm_jk = set()
+    seen_norm_bb = set()
+
+    for r in src.get("jk", []):
+        url = r.get("url", "")
+        title = re.sub(r"\s+", " ", r.get("title", "")).strip()
+        if not url or url in existing_urls or not title:
+            continue
+        price_usd = round(float(r.get("price_usd") or 0), 2)
+        if price_usd <= 0 or price_usd >= 5000:
+            continue
+        norm = normalize_dedup_key(title)
+        if norm in seen_norm_jk:
+            continue
+        seen_norm_jk.add(norm)
+        existing_urls.add(url)
+        style_key, meta = map_guide_rod_style(title)
+        brand = detect_brand(url, title)
+        if brand == "Bang Bang":
+            brand = "CowCow" if title.lower().startswith("cow ") else title.split(" ")[0]
+        jk_rods.append({
+            "name": title,
+            "brand": brand,
+            "store": "J.K. ARMY",
+            "category": "guide_rods",
+            "categoryLabelZh": CATEGORY_META["guide_rods"]["labelZh"],
+            "partSlot": "guideRod",
+            "styleKey": style_key,
+            "priceUsd": price_usd,
+            "priceHkd": round(price_usd * HKD_RATE),
+            "priceTbd": False,
+            "finishes": detect_finishes(url, title),
+            "divisions": ["open", "standard"],
+            "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+            "inStock": bool(r.get("in_stock")),
+            "url": url,
+            "meta": meta,
+            "isFeatured": brand in {"CowCow", "LA Capa Customs", "Revanchist", "NexxSpeed", "Gunsmith Bros", "Airsoft Masterpiece"},
+        })
+
+    for r in src.get("bb", []):
+        url = r.get("url", "")
+        handle = r.get("handle", "")
+        if not url or url in existing_urls or not r.get("image_url"):
+            continue
+        title = r.get("title", "").strip()
+        if not title or re.search(r"[\u4e00-\u9fff]", title):
+            title = slug_to_clean_english_title(handle)
+        title = re.sub(r"\bRevant(?:i|c)?hist\b", "Revanchist", title, flags=re.I)
+        title = re.sub(r"\s+", " ", title).strip()
+        price_hkd = round(float(r.get("price_hkd") or 0))
+        if price_hkd <= 0:
+            continue
+        norm = normalize_dedup_key(title)
+        if norm in seen_norm_bb:
+            continue
+        seen_norm_bb.add(norm)
+        existing_urls.add(url)
+        style_key, meta = map_guide_rod_style(title)
+        brand = detect_brand(handle, title)
+        bb_rods.append({
+            "name": title,
+            "brand": brand,
+            "store": "Bang Bang",
+            "category": "guide_rods",
+            "categoryLabelZh": CATEGORY_META["guide_rods"]["labelZh"],
+            "partSlot": "guideRod",
+            "styleKey": style_key,
+            "priceUsd": round(price_hkd / HKD_RATE, 2),
+            "priceHkd": price_hkd,
+            "priceTbd": False,
+            "finishes": detect_finishes(handle, title),
+            "divisions": ["open", "standard"],
+            "complianceNotes": "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。",
+            "inStock": bool(r.get("in_stock")),
+            "url": url,
+            "imageUrl": r["image_url"],
+            "meta": meta,
+            "isFeatured": bool(r.get("in_stock") or brand in {"KEKE TAC", "CowCow", "Dr. Black", "Revanchist"}),
+        })
+
+    jk_rods.sort(key=lambda x: (not x["inStock"], not x["isFeatured"], -x["priceUsd"]))
+    bb_rods.sort(key=lambda x: (not x["inStock"], not x["isFeatured"], -x["priceHkd"]))
+    for idx, p in enumerate(jk_rods, 1):
+        p["id"] = f"jk-grd-{idx:03d}"
+    for idx, p in enumerate(bb_rods, 1):
+        p["id"] = f"bb-grd-{idx:03d}"
+    return jk_rods[:16], bb_rods[:16]
+
+
 def main():
     existing_payload = json.loads(DATA_FILE.read_text(encoding="utf-8"))
-    # Keep all J.K. ARMY parts intact (idempotent if re-run)
-    jk_parts = [p for p in existing_payload["parts"] if p.get("store") != "Bang Bang" and not p["id"].startswith("bb-")]
+    # Keep all J.K. ARMY parts intact (idempotent if re-run) & apply unified kit + guide_rod classification
+    jk_parts = [
+        p for p in existing_payload["parts"]
+        if p.get("store") != "Bang Bang" and not p["id"].startswith("bb-") and not p["id"].startswith("jk-grd-")
+    ]
     for p in jk_parts:
         p["store"] = "J.K. ARMY"
+        if p["category"] == "internals" and "guide rod" in p["name"].lower():
+            style_key, meta = map_guide_rod_style(p["name"])
+            p["category"] = "guide_rods"
+            p["categoryLabelZh"] = CATEGORY_META["guide_rods"]["labelZh"]
+            p["partSlot"] = "guideRod"
+            p["styleKey"] = style_key
+            p["meta"] = meta
+            p["complianceNotes"] = "Open 及 Standard 通用：獨立回膛桿／導桿帽組件，不超出槍口即完全符合 Standard 225mm 盒規。"
+        apply_kit_classification(p)
 
     # Load Bang Bang source (save a clean copy into data/ for reproducibility)
     if BB_RAW_FILE.exists():
@@ -538,7 +841,7 @@ def main():
         brand = detect_brand(handle, title)
         finishes = detect_finishes(handle, title)
 
-        bb_candidates.append({
+        cand = {
             "name": title,
             "brand": brand,
             "store": "Bang Bang",
@@ -557,7 +860,9 @@ def main():
             "imageUrl": item["image_url"],
             "meta": extra_meta,
             "isFeatured": bool(item.get("in_stock") and brand in {"Dr. Black", "Hypertek", "Revanchist", "EDGE", "LA Capa Customs", "EMG Staccato", "Double Alpha Academy"}),
-        })
+        }
+        apply_kit_classification(cand)
+        bb_candidates.append(cand)
 
     # Deduplicate single-color Bang Bang variants (prefer iconic flagship styles, in-stock, clean EN)
     flagship_styles = {"hypertek_sight_tracker", "edge_shield_hex", "drblack_type_y", "split_naviara", "hexcut", "drblack_skeleton", "staccato_master", "rev_stac", "inf_bridge", "drblack_anvil", "rev_type_h", "rev_ts_pedal", "drblack_type_c"}
@@ -578,7 +883,8 @@ def main():
     # Per-category generous cap so catalog stays super crisp, rich, and balanced
     per_cat_count = {}
     per_cat_cap = {
-        "slides": 34,
+        "kits": 24,
+        "slides": 26,
         "frames": 14,
         "grips": 12,
         "outer_barrels": 16,
@@ -609,6 +915,11 @@ def main():
     # Assign stable sequential Bang Bang IDs
     for idx, p in enumerate(curated_bb, 1):
         p["id"] = f"bb-{p['category'][:3]}-{idx:03d}"
+
+    # Add curated Guide Rods & Guide Plugs from BOTH J.K. ARMY & Bang Bang Airsoft!
+    jk_guide_rods, bb_guide_rods = build_guide_rod_parts(seen_urls)
+    jk_parts.extend(jk_guide_rods)
+    curated_bb.extend(bb_guide_rods)
 
     # Merge JK Army + Bang Bang grouped nicely by category order
     merged = []

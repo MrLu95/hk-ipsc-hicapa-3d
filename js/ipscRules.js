@@ -185,9 +185,17 @@ export function evaluateBuild(config) {
   };
 }
 
-export function autoFixConfigForDivision(config, targetDivision) {
-  const next = { ...config, division: targetDivision };
+export function autoFixConfigForDivision(config, targetDivision, activeKit = null) {
+  const next = {
+    ...config,
+    division: targetDivision,
+    selectedSkus: { ...(config.selectedSkus || {}) },
+  };
   if (targetDivision === 'standard') {
+    if (activeKit && !activeKit.divisions?.includes('standard')) {
+      next.activeKitId = null;
+      delete next.selectedSkus.kit;
+    }
     next.opticMode = 'iron';
     next.compensator = 'none';
     next.thumbRest = 'none';

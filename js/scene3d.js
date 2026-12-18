@@ -18,6 +18,14 @@ function buildAuroraBackdropTexture() {
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, 512, 512);
 
+  // Soft center studio backlight halo so dark slides & barrels have crisp edge separation
+  const g0 = ctx.createRadialGradient(256, 236, 18, 256, 236, 235);
+  g0.addColorStop(0, 'rgba(130, 148, 235, 0.26)');
+  g0.addColorStop(0.55, 'rgba(79, 70, 229, 0.12)');
+  g0.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = g0;
+  ctx.fillRect(0, 0, 512, 512);
+
   // Soft violet-magenta upper-left glow
   const g1 = ctx.createRadialGradient(95, 95, 10, 95, 95, 290);
   g1.addColorStop(0, 'rgba(168, 85, 247, 0.42)');
@@ -53,7 +61,8 @@ function buildAuroraBackdropTexture() {
  */
 function buildStudioEnvironment(renderer) {
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x0c1018);
+  // Balanced mid-dark studio cyclorama: prevents pitch-black voids on dark guns while preserving crisp metallic reflection contrast on brushed silver
+  envScene.background = new THREE.Color(0x252d40);
 
   const addPanel = (w, h, color, intensity, pos, rot) => {
     const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), side: THREE.DoubleSide });
@@ -63,25 +72,27 @@ function buildStudioEnvironment(renderer) {
     envScene.add(mesh);
   };
 
-  // Main overhead dual studio light strips (creates classic gun-photography specular streaks along slide & barrel)
-  addPanel(32, 5.5, 0xffffff, 4.2, [0, 18, -4], [Math.PI / 2, 0, 0]);
-  addPanel(28, 3.2, 0xfff3de, 3.0, [2, 16, 8], [Math.PI / 2 + 0.3, 0, 0]);
+  // Main overhead dual studio light strips (creates razor-sharp gun-photography specular streaks along slide & barrel)
+  addPanel(34, 6.2, 0xffffff, 4.0, [0, 18, -4], [Math.PI / 2, 0, 0]);
+  addPanel(30, 4.2, 0xfff5e4, 2.8, [2, 16, 8], [Math.PI / 2 + 0.28, 0, 0]);
 
-  // Front-left key softbox
-  addPanel(16, 12, 0xfff8ee, 2.4, [14, 8, -18], [0, -0.6, 0]);
+  // Camera-side (-Z) softbox wrap: reveals CNC serrations, lightening cuts & optic mount chamfers without blowing out silver
+  addPanel(24, 12, 0xf2f7ff, 2.0, [4, 7, -23], [0.16, 0, 0]);
+  addPanel(16, 10, 0xfff6ea, 2.1, [18, 8, -16], [0, -0.65, 0]);
 
-  // Cool tactical cyan/blue rim panel (rear-right highlights along slide chamfers)
-  addPanel(20, 10, 0x6cb4ff, 2.6, [-16, 7, 16], [0, Math.PI * 0.75, 0]);
+  // Opposite-side (+Z) softbox wrap: keeps right side ejection port & controls crisp and readable
+  addPanel(24, 12, 0xe4f0ff, 1.9, [-4, 7, 23], [-0.16, Math.PI, 0]);
+  addPanel(18, 9, 0x7ec0ff, 2.4, [-16, 8, 16], [0, Math.PI * 0.75, 0]);
 
-  // Warm subtle floor bounce strip (illuminates trigger guard undercut & flared magwell underside)
-  addPanel(26, 14, 0xd4a450, 0.9, [0, -14, -4], [-Math.PI / 2, 0, 0]);
+  // Subtle warm studio floor bounce strip (illuminates trigger guard undercut, dustcover & flared magwell underside)
+  addPanel(30, 16, 0xd9c8a8, 1.25, [0, -14, -2], [-Math.PI / 2, 0, 0]);
 
-  // Side accent strips for crisp CNC serration highlights
-  addPanel(18, 4, 0xdce8ff, 1.8, [-18, 2, -10], [0, Math.PI / 3, 0]);
-  addPanel(14, 4, 0xffe4bd, 1.5, [18, 1, 10], [0, -Math.PI * 0.65, 0]);
+  // Crisp side accent strips for high-contrast CNC serration & bevel definition
+  addPanel(20, 4.5, 0xe8f2ff, 2.1, [-20, 3, -10], [0, Math.PI / 3, 0]);
+  addPanel(16, 4.5, 0xffebd0, 1.85, [20, 2, 10], [0, -Math.PI * 0.65, 0]);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTex = pmrem.fromScene(envScene, 0.025).texture;
+  const envTex = pmrem.fromScene(envScene, 0.024).texture;
   pmrem.dispose();
   envScene.traverse((o) => {
     if (o.geometry) o.geometry.dispose();
@@ -158,7 +169,7 @@ export class PistolStudio3D {
     this.renderer.setSize(w, h);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.16;
+    this.renderer.toneMappingExposure = 1.18;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
@@ -167,6 +178,7 @@ export class PistolStudio3D {
 
     // High-contrast Gunsmith Studio Softbox IBL reflections (baked once, zero FPS cost!)
     this.scene.environment = buildStudioEnvironment(this.renderer);
+    this.scene.environmentIntensity = 1.08;
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
@@ -191,8 +203,9 @@ export class PistolStudio3D {
   }
 
   _initLights() {
-    const key = new THREE.DirectionalLight(0xfff5e8, 2.2);
-    key.position.set(14, 22, -16);
+    // Primary studio key light (overhead front-left, casts crisp turntable shadow)
+    const key = new THREE.DirectionalLight(0xfffaf2, 2.15);
+    key.position.set(16, 24, -22);
     key.castShadow = true;
     key.shadow.mapSize.set(1024, 1024);
     key.shadow.camera.near = 4;
@@ -205,15 +218,28 @@ export class PistolStudio3D {
     key.shadow.bias = -0.0005;
     this.scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0x7cb8ff, 1.45);
-    rim.position.set(-18, 12, 18);
+    // Oblique front-left raking detail light: carves out slide serrations, lightening cuts & grip normal relief
+    const detailRake = new THREE.DirectionalLight(0xeaf4ff, 1.3);
+    detailRake.position.set(-18, 5, -26);
+    this.scene.add(detailRake);
+
+    // Rear-right cool studio rim light (crisp chamfer separation + illuminates right-side view)
+    const rim = new THREE.DirectionalLight(0x93c5fd, 1.55);
+    rim.position.set(-18, 14, 24);
     this.scene.add(rim);
 
-    const fill = new THREE.DirectionalLight(0xffd2a6, 0.7);
-    fill.position.set(8, -10, 12);
-    this.scene.add(fill);
+    // Front-right warm balance fill (illuminates muzzle ports, compensator & right-side ejection port)
+    const rightFill = new THREE.DirectionalLight(0xfff0db, 0.95);
+    rightFill.position.set(20, 4, 22);
+    this.scene.add(rightFill);
 
-    this.scene.add(new THREE.HemisphereLight(0xdbe8ff, 0x181c26, 0.55));
+    // Soft under-bounce fill (keeps trigger guard undercut, trigger shoe & flared magwell clearly legible)
+    const underFill = new THREE.DirectionalLight(0xcbdcf8, 0.55);
+    underFill.position.set(4, -14, -10);
+    this.scene.add(underFill);
+
+    // Balanced studio hemisphere ambient so matte black shows detail without flattening 3D contrast
+    this.scene.add(new THREE.HemisphereLight(0xeef4ff, 0x2a3350, 0.82));
   }
 
   _initStage() {
@@ -431,6 +457,7 @@ export class PistolStudio3D {
     if (assemblies.slide) assemblies.slide.position.x -= slideStroke;
     if (assemblies.slideRacker) assemblies.slideRacker.position.x -= slideStroke;
     if (assemblies.ironSights && !this.pistolData.isSplitSlide) assemblies.ironSights.position.x -= slideStroke;
+    if (assemblies.guidePlug && !this.pistolData.isSplitSlide) assemblies.guidePlug.position.x -= slideStroke;
     if (rmrRidesSlide && assemblies.optic) assemblies.optic.position.x -= slideStroke;
     if (assemblies.trigger) assemblies.trigger.position.x -= recoilAmt * 0.45;
     if (assemblies.hammerPivot) assemblies.hammerPivot.rotation.z = recoilAmt * 0.95;

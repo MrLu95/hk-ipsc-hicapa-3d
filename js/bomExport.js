@@ -17,12 +17,30 @@ export function formatPrice(usd, currency = 'HKD', allowZeroLabel = false) {
 }
 
 /**
- * Find the best matching real JK Army catalog item for a given 3D part slot & styleKey.
+ * Resolve the currently equipped multi-part Kit SKU from config.activeKitId.
+ * Returns null when building from loose standalone parts.
+ */
+export function resolveActiveKit(config, parts) {
+  if (!config?.activeKitId || !Array.isArray(parts) || !parts.length) return null;
+  const found = parts.find((p) => p.id === config.activeKitId && p.category === 'kits' && p.kitSpec);
+  return found || null;
+}
+
+/**
+ * Return the Set of external part slots bundled (and therefore locked/deduplicated) by activeKit.
+ */
+export function getKitLockedSlots(activeKit) {
+  const slots = activeKit?.kitSpec?.includedSlots;
+  return new Set(Array.isArray(slots) ? slots : []);
+}
+
+/**
+ * Find the best matching real JK Army / Bang Bang catalog item for a given 3D part slot & styleKey.
  */
 export function matchCatalogPart(parts, slot, styleKey, preferredId = null) {
   if (!Array.isArray(parts) || !parts.length) return null;
   if (preferredId) {
-    const exact = parts.find((p) => p.id === preferredId);
+    const exact = parts.find((p) => p.id === preferredId && p.partSlot === slot);
     if (exact) return exact;
   }
   const slotPool = parts.filter((p) => p.partSlot === slot);
@@ -36,17 +54,35 @@ export function matchCatalogPart(parts, slot, styleKey, preferredId = null) {
 }
 
 /**
- * Build the complete live BOM list from current 3D config + selected internal upgrades.
+ * Build the complete live BOM list from current 3D config + active Kit + selected internal upgrades.
+ * When a multi-part Kit is active, it appears as ONE bundled line item and all slots inside
+ * kitSpec.includedSlots are skipped so they are NEVER split or double-charged.
  */
 export function buildBomItems(config, parts) {
   const rows = [];
   const sel = config.selectedSkus || {};
+  const activeKit = resolveActiveKit(config, parts);
+  const lockedSlots = getKitLockedSlots(activeKit);
+
+  if (activeKit) {
+    const incSlots = activeKit.kitSpec.includedSlots || [];
+    const incLabels = activeKit.kitSpec.includedLabelsZh || [];
+    rows.push({
+      group: 'external',
+      isKit: true,
+      slotLabel: `完整套件 Kit (${incSlots.length} 件合一)`,
+      includedSlots: incSlots,
+      includedLabelsZh: incLabels,
+      part: activeKit,
+    });
+  }
 
   const externalSlots = [
     { label: '滑套 Slide', slot: 'slide', style: config.slideStyle, enabled: true },
     { label: '下身槍架 Frame', slot: 'frame', style: config.frameStyle, enabled: true },
     { label: '握把 Grip', slot: 'grip', style: config.gripStyle, enabled: true },
     { label: '外管 Outer Barrel', slot: 'outerBarrel', style: config.outerBarrel, enabled: true },
+    { label: '回膛桿組 Guide Rod & Plug', slot: 'guideRod', style: config.guideRodStyle || 'cowcow_rm1', enabled: true },
     { label: '槍口制退器 Comp', slot: 'compensator', style: config.compensator, enabled: config.compensator !== 'none' },
     { label: '彈匣井 Magwell', slot: 'magwell', style: config.magwell, enabled: config.magwell !== 'none' },
     { label: '扳機 Trigger', slot: 'trigger', style: config.triggerStyle, enabled: true },
@@ -66,10 +102,12 @@ export function buildBomItems(config, parts) {
 
   for (const entry of externalSlots) {
     if (!entry.enabled) continue;
+    if (lockedSlots.has(entry.slot)) continue;
     const part = matchCatalogPart(parts, entry.slot, entry.style, sel[entry.slot]);
     if (part) {
       rows.push({
         group: 'external',
+        isKit: false,
         slotLabel: entry.label,
         part,
       });
@@ -134,8 +172,11 @@ export function exportBomCsv(bom, config) {
   const lines = [header.map(csvCell).join(',')];
   for (const row of bom.rows) {
     const p = row.part;
+    const slotText = row.isKit && row.includedLabelsZh?.length
+      ? `${row.slotLabel} (內含: ${row.includedLabelsZh.join(' / ')})`
+      : row.slotLabel;
     lines.push([
-      row.slotLabel,
+      slotText,
       p.store || 'J.K. ARMY',
       p.brand,
       p.name,
@@ -150,13 +191,14 @@ export function exportBomCsv(bom, config) {
 }
 
 export function exportCatalogCsv(parts) {
-  const header = ['ID', '商店 Store', '分類 Category', '品牌 Brand', '零件名稱 Part Name', 'USD', 'HKD', '組別 Divisions', '可選顏色 Finishes', '庫存 Stock', '合規備註 Notes', '商品連結 URL'];
+  const header = ['ID', '商店 Store', '分類 Category', '內含部件 Bundled Parts', '品牌 Brand', '零件名稱 Part Name', 'USD', 'HKD', '組別 Divisions', '可選顏色 Finishes', '庫存 Stock', '合規備註 Notes', '商品連結 URL'];
   const lines = [header.map(csvCell).join(',')];
   for (const p of parts) {
     lines.push([
       p.id,
       p.store || 'J.K. ARMY',
       p.categoryLabelZh,
+      p.kitSpec?.includedLabelsZh?.join(' + ') || '',
       p.brand,
       p.name,
       p.priceUsd > 0 ? p.priceUsd.toFixed(2) : 'TBD',
@@ -178,11 +220,14 @@ export function formatBomPlainText(bom, config, currency = 'HKD') {
   ];
   for (const row of bom.rows) {
     const p = row.part;
-    lines.push(`• [${row.slotLabel}] ${p.brand} - ${p.name}`);
+    const kitNote = row.isKit && row.includedLabelsZh?.length
+      ? `（內含：${row.includedLabelsZh.join(' ＋ ')}）`
+      : '';
+    lines.push(`• [${row.slotLabel}]${kitNote} ${p.brand} - ${p.name}`);
     lines.push(`  價錢: ${formatPrice(p.priceUsd, currency)} | 連結: ${p.url}`);
   }
   lines.push('');
-  lines.push(`總計 (${bom.rows.length} 件): ${formatPrice(bom.totalUsd, currency, true)} (US$${bom.totalUsd.toFixed(2)} / HK$${bom.totalHkd.toLocaleString('en-US')})`);
+  lines.push(`總計 (${bom.rows.length} 項): ${formatPrice(bom.totalUsd, currency, true)} (US$${bom.totalUsd.toFixed(2)} / HK$${bom.totalHkd.toLocaleString('en-US')})`);
   return lines.join('\n');
 }
 

@@ -3,6 +3,8 @@ import { FINISH_PRESETS, mapJkColorToFinishId } from './materials.js';
 import { evaluateBuild, autoFixConfigForDivision } from './ipscRules.js';
 import {
   buildBomItems,
+  resolveActiveKit,
+  getKitLockedSlots,
   formatPrice,
   matchCatalogPart,
   exportBomCsv,
@@ -12,6 +14,12 @@ import {
   downloadBuildJson,
 } from './bomExport.js';
 import { CatalogViewController } from './catalogView.js';
+import {
+  escapeHtml,
+  matchesSearchQuery,
+  filterParts,
+  highlightText,
+} from './partSearch.js';
 
 /**
  * Main Application Controller for HK IPSC Hi-Capa 2011 3D Studio
@@ -28,6 +36,7 @@ const PRESET_BUILDS = [
       frameStyle: 'full_51',
       gripStyle: 'limcat_checkered',
       outerBarrel: 'fluted',
+      guideRodStyle: 'cowcow_rm1',
       compensator: 'limcat_3port',
       magwell: 'am_huge_inf',
       triggerStyle: 'skeleton_curved',
@@ -46,6 +55,8 @@ const PRESET_BUILDS = [
         grip: { finishId: 'matte_black' },
         gripInsert: { finishId: 'tin_gold' },
         outerBarrel: { finishId: 'brushed_silver' },
+        guideRod: { finishId: 'brushed_silver' },
+        guidePlug: { finishId: 'tin_gold' },
         compensator: { finishId: 'brushed_silver' },
         magwell: { finishId: 'brushed_silver' },
         trigger: { finishId: 'tin_gold' },
@@ -57,7 +68,8 @@ const PRESET_BUILDS = [
         thumbRest: { finishId: 'gunmetal_grey' },
         magBasePad: { finishId: 'tin_gold' },
       },
-      selectedSkus: {},
+      activeKitId: 'jk-sli-002',
+      selectedSkus: { kit: 'jk-sli-002' },
       selectedInternals: [],
     },
   },
@@ -71,6 +83,7 @@ const PRESET_BUILDS = [
       frameStyle: 'ctm_xfire',
       gripStyle: 'cnc_vulcan',
       outerBarrel: 'rainbow_fluted',
+      guideRodStyle: 'lacapa_tornado',
       compensator: 'revanchist_open',
       magwell: 'comp_2011',
       triggerStyle: 'flat_type_l',
@@ -89,6 +102,8 @@ const PRESET_BUILDS = [
         grip: { finishId: 'gunmetal_grey' },
         gripInsert: { finishId: 'anodized_purple' },
         outerBarrel: { finishId: 'rainbow_oil' },
+        guideRod: { finishId: 'rainbow_oil' },
+        guidePlug: { finishId: 'anodized_purple' },
         compensator: { finishId: 'anodized_purple' },
         magwell: { finishId: 'anodized_purple' },
         trigger: { finishId: 'anodized_purple' },
@@ -100,6 +115,7 @@ const PRESET_BUILDS = [
         thumbRest: { finishId: 'anodized_purple' },
         magBasePad: { finishId: 'anodized_purple' },
       },
+      activeKitId: null,
       selectedSkus: {},
       selectedInternals: [],
     },
@@ -114,6 +130,7 @@ const PRESET_BUILDS = [
       frameStyle: 'full_51',
       gripStyle: 'gsb_nexus',
       outerBarrel: 'fluted',
+      guideRodStyle: 'keketac_tungsten',
       compensator: 'none',
       magwell: 'comp_2011',
       triggerStyle: 'skeleton_curved',
@@ -132,6 +149,8 @@ const PRESET_BUILDS = [
         grip: { finishId: 'matte_black' },
         gripInsert: { finishId: 'anodized_blue' },
         outerBarrel: { finishId: 'tin_gold' },
+        guideRod: { finishId: 'brushed_silver' },
+        guidePlug: { finishId: 'gloss_black' },
         compensator: { finishId: 'brushed_silver' },
         magwell: { finishId: 'brushed_silver' },
         trigger: { finishId: 'brushed_silver' },
@@ -143,6 +162,7 @@ const PRESET_BUILDS = [
         thumbRest: { finishId: 'brushed_silver' },
         magBasePad: { finishId: 'anodized_blue' },
       },
+      activeKitId: null,
       selectedSkus: {},
       selectedInternals: [],
     },
@@ -157,6 +177,7 @@ const PRESET_BUILDS = [
       frameStyle: 'tactical_39',
       gripStyle: 'staccato_master',
       outerBarrel: 'hexcut',
+      guideRodStyle: 'lacapa_tornado',
       compensator: 'none',
       magwell: 'drblack_type_c',
       triggerStyle: 'rev_type_h',
@@ -175,6 +196,8 @@ const PRESET_BUILDS = [
         grip: { finishId: 'matte_black' },
         gripInsert: { finishId: 'anodized_red' },
         outerBarrel: { finishId: 'tin_gold' },
+        guideRod: { finishId: 'tin_gold' },
+        guidePlug: { finishId: 'anodized_red' },
         compensator: { finishId: 'matte_black' },
         magwell: { finishId: 'anodized_red' },
         trigger: { finishId: 'anodized_red' },
@@ -186,6 +209,7 @@ const PRESET_BUILDS = [
         thumbRest: { finishId: 'anodized_red' },
         magBasePad: { finishId: 'anodized_red' },
       },
+      activeKitId: null,
       selectedSkus: {},
       selectedInternals: [],
     },
@@ -200,6 +224,7 @@ const PRESET_BUILDS = [
       frameStyle: 'drblack_skeleton',
       gripStyle: 'drblack_skeleton',
       outerBarrel: 'tornado',
+      guideRodStyle: 'nexxspeed_fluted',
       compensator: 'rev_stac',
       magwell: 'drblack_type_c',
       triggerStyle: 'rev_type_h',
@@ -218,6 +243,8 @@ const PRESET_BUILDS = [
         grip: { finishId: 'matte_black' },
         gripInsert: { finishId: 'anodized_blue' },
         outerBarrel: { finishId: 'gloss_black' },
+        guideRod: { finishId: 'anodized_blue' },
+        guidePlug: { finishId: 'brushed_silver' },
         compensator: { finishId: 'matte_black' },
         magwell: { finishId: 'matte_black' },
         trigger: { finishId: 'anodized_blue' },
@@ -229,6 +256,7 @@ const PRESET_BUILDS = [
         thumbRest: { finishId: 'matte_black' },
         magBasePad: { finishId: 'anodized_blue' },
       },
+      activeKitId: null,
       selectedSkus: {},
       selectedInternals: [],
     },
@@ -239,27 +267,99 @@ const PRESET_BUILDS = [
 PRESET_BUILDS[1].config.outerBarrel = 'fluted';
 
 const PART_TABS = [
-  { id: 'slide',       label: '滑套 Slide',      finishKey: 'slide',       accentKey: 'slideAccent', twoToneKey: 'slide', slot: 'slide',       configKey: 'slideStyle' },
-  { id: 'frame',       label: '槍架 Frame',      finishKey: 'frame',       accentKey: 'frameAccent', twoToneKey: 'frame', slot: 'frame',       configKey: 'frameStyle' },
-  { id: 'grip',        label: '握把 Grip',       finishKey: 'grip',        accentKey: 'gripInsert',  twoToneKey: null,    slot: 'grip',        configKey: 'gripStyle' },
-  { id: 'outerBarrel', label: '外管 Barrel',     finishKey: 'outerBarrel', accentKey: null,          twoToneKey: null,    slot: 'outerBarrel', configKey: 'outerBarrel' },
-  { id: 'compensator', label: '制退器 Comp',     finishKey: 'compensator', accentKey: null,          twoToneKey: null,    slot: 'compensator', configKey: 'compensator' },
-  { id: 'magwell',     label: '彈匣井 Magwell',  finishKey: 'magwell',     accentKey: null,          twoToneKey: null,    slot: 'magwell',     configKey: 'magwell' },
-  { id: 'optic',       label: '瞄具 / 紅點',     finishKey: 'opticMount',  accentKey: 'redDot',      twoToneKey: null,    slot: 'optic',       configKey: 'opticMode' },
-  { id: 'trigger',     label: '扳機 Trigger',    finishKey: 'trigger',     accentKey: null,          twoToneKey: null,    slot: 'trigger',     configKey: 'triggerStyle' },
-  { id: 'hammer',      label: '擊鎚與保險',      finishKey: 'hammer',      accentKey: 'safeties',    twoToneKey: null,    slot: 'hammer',      configKey: 'hammerStyle' },
-  { id: 'controls',    label: '拉柄 / 拇指托',   finishKey: 'slideRacker', accentKey: 'thumbRest',   twoToneKey: null,    slot: 'controls',    configKey: 'slideRacker' },
-  { id: 'magBasePad',  label: '彈匣底板 Mag',    finishKey: 'magBasePad',  accentKey: null,          twoToneKey: null,    slot: 'magBasePad',  configKey: 'magBasePad' },
+  { id: 'kit',         label: '🧩 套件 Kit',      finishKey: null,          accentKey: null,          twoToneKey: null,    slot: 'kit',         configKey: null,           isKitTab: true },
+  { id: 'slide',       label: '滑套 Slide',       finishKey: 'slide',       accentKey: 'slideAccent', twoToneKey: 'slide', slot: 'slide',       configKey: 'slideStyle' },
+  { id: 'frame',       label: '槍架 Frame',       finishKey: 'frame',       accentKey: 'frameAccent', twoToneKey: 'frame', slot: 'frame',       configKey: 'frameStyle' },
+  { id: 'grip',        label: '握把 Grip',        finishKey: 'grip',        accentKey: 'gripInsert',  twoToneKey: null,    slot: 'grip',        configKey: 'gripStyle' },
+  { id: 'outerBarrel', label: '外管 Barrel',      finishKey: 'outerBarrel', accentKey: null,          twoToneKey: null,    slot: 'outerBarrel', configKey: 'outerBarrel' },
+  { id: 'guideRod',    label: '回膛桿 Guide Rod',  finishKey: 'guideRod',    accentKey: 'guidePlug',   twoToneKey: null,    slot: 'guideRod',    configKey: 'guideRodStyle' },
+  { id: 'compensator', label: '制退器 Comp',      finishKey: 'compensator', accentKey: null,          twoToneKey: null,    slot: 'compensator', configKey: 'compensator' },
+  { id: 'magwell',     label: '彈匣井 Magwell',   finishKey: 'magwell',     accentKey: null,          twoToneKey: null,    slot: 'magwell',     configKey: 'magwell' },
+  { id: 'optic',       label: '瞄具 / 紅點',      finishKey: 'opticMount',  accentKey: 'redDot',      twoToneKey: null,    slot: 'optic',       configKey: 'opticMode' },
+  { id: 'trigger',     label: '扳機 Trigger',     finishKey: 'trigger',     accentKey: null,          twoToneKey: null,    slot: 'trigger',     configKey: 'triggerStyle' },
+  { id: 'hammer',      label: '擊鎚與保險',       finishKey: 'hammer',      accentKey: 'safeties',    twoToneKey: null,    slot: 'hammer',      configKey: 'hammerStyle' },
+  { id: 'controls',    label: '拉柄 / 拇指托',    finishKey: 'slideRacker', accentKey: 'thumbRest',   twoToneKey: null,    slot: 'controls',    configKey: 'slideRacker' },
+  { id: 'magBasePad',  label: '彈匣底板 Mag',     finishKey: 'magBasePad',  accentKey: null,          twoToneKey: null,    slot: 'magBasePad',  configKey: 'magBasePad' },
+];
+
+const CURATED_KIT_CARDS = [
+  {
+    key: 'limcat_saber_5ku',
+    filterGroup: 'open',
+    name: '5KU Limcat Saber Cat Open 滑套套件',
+    desc: '經典 Limcat Open 三氣室制退器＋鏤空滑套＋外管一整組套裝（高性價比 Open 必備）',
+    findPart: (kits) => kits.find((p) => p.id === 'jk-sli-002')
+      || kits.find((p) => p.name.toLowerCase().includes('5ku') && p.name.toLowerCase().includes('saber cat')),
+  },
+  {
+    key: 'limcat_saber_gsb',
+    filterGroup: 'open',
+    name: 'Gunsmith Bros Limcat Saber Cat Open CNC 套件',
+    desc: 'GSB 頂級全 CNC 鋁合金 Limcat Saber Cat 整組 Open 滑套＋外管＋制退器套裝',
+    findPart: (kits) => kits.find((p) => p.id === 'jk-sli-011')
+      || kits.find((p) => p.brand === 'Gunsmith Bros' && p.name.toLowerCase().includes('saber cat') && p.priceUsd > 0),
+  },
+  {
+    key: 'revanchist_7_limcat',
+    filterGroup: 'open',
+    name: 'Revanchist 3DP 7" Limcat Saber Cat 輕量套件',
+    desc: 'Bang Bang 實物 3D 列印超輕量 7" 開放式 Limcat 套裝，極速低後座往復',
+    findPart: (kits) => kits.find((p) => p.brand === 'Revanchist' && p.name.toLowerCase().includes('saber cat')),
+  },
+  {
+    key: 'hypertek_43_limcat',
+    filterGroup: 'open',
+    name: 'Hypertek 4.3" Limcat Hybrid Open 混合套件',
+    desc: 'Bang Bang 實物 4.3" Heavyweight Hybrid 混合開孔 Open 滑套＋外管＋制退器套裝',
+    findPart: (kits) => kits.find((p) => p.brand === 'Hypertek' && p.name.toLowerCase().includes('limcat') && p.name.toLowerCase().includes('hybrid')),
+  },
+  {
+    key: 'gsb_imm_spider_7',
+    filterGroup: 'slide_frame',
+    name: 'GSB INF IMM Spider 7" 上下身豪華全套件',
+    desc: '一次包齊 7" Open 滑套＋長塵蓋槍架＋外管＋制退器四件合一旗艦套件',
+    findPart: (kits) => kits.find((p) => p.id === 'jk-sli-006')
+      || kits.find((p) => p.kitSpec?.kitType === 'open_slide_frame_kit'),
+  },
+  {
+    key: 'drblack_clean_sf',
+    filterGroup: 'slide_frame',
+    name: 'Dr. Black Type CLEAN 上下身滑套槍架套裝',
+    desc: 'Bang Bang 實物 CNC 鋁合金滑套＋下身槍架成套配對，Open / Standard 皆合規',
+    findPart: (kits) => kits.find((p) => p.brand === 'Dr. Black' && p.kitSpec?.kitType === 'slide_frame_kit'),
+  },
+  {
+    key: 'gsb_limcat_sf',
+    filterGroup: 'slide_frame',
+    name: 'GSB Limcat Multicuts 5" 上下身套裝',
+    desc: 'Gunsmith Bros Limcat 多切面 5" 滑套配全包覆長塵蓋槍架（滑套＋槍架不拆散）',
+    findPart: (kits) => kits.find((p) => p.id === 'jk-sli-019')
+      || kits.find((p) => p.brand === 'Gunsmith Bros' && p.kitSpec?.kitType === 'slide_frame_kit'),
+  },
+  {
+    key: 'hypertek_sight_tracker_kit',
+    filterGroup: 'slide_barrel',
+    name: 'Hypertek SV Sight Tracker 5.1" 滑套連外管套裝',
+    desc: 'Bang Bang 實物 V2 內嵌準星島 Sight Tracker 滑套＋專用匹配外管套裝（Standard 合規）',
+    findPart: (kits) => kits.find((p) => p.brand === 'Hypertek' && p.kitSpec?.kitType === 'slide_barrel_kit' && p.name.toLowerCase().includes('v2')),
+  },
+  {
+    key: 'revanchist_comp_barrel_kit',
+    filterGroup: 'open',
+    name: 'Revanchist 4.3" 不鏽鋼一體制退器外管套裝',
+    desc: 'Bang Bang 實物不鏽鋼一體式外管連制退器，可自由配搭你心水嘅 4.3" 獨立滑套',
+    findPart: (kits) => kits.find((p) => p.kitSpec?.kitType === 'barrel_comp_kit'),
+  },
 ];
 
 const STYLE_OPTIONS = {
   slide: [
     { key: 'drblack_type_y',         name: 'Dr. Black Type-Y 終極鏤空 CNC 滑套', desc: '前後多段桁架全通鏤空＋三道立體橋肋，超輕高速往復（Bang Bang 實物塑型）' },
-    { key: 'hypertek_sight_tracker', name: 'Hypertek SV Sight Tracker 5.1', desc: '無縫內嵌式前段準星島 (Sight Tracker)＋前後魚鱗防滑紋（Standard / Open 皆宜）' },
+    { key: 'hypertek_sight_tracker', name: 'Hypertek SV Sight Tracker 5.1（🧩 整組套裝）', desc: '無縫內嵌式前段準星島須與專用外管成套配裝，點選將自動套用完整 Sight Tracker 套件', autoBindKitKey: 'hypertek_sight_tracker_kit' },
     { key: 'edge_shield_hex',        name: 'EDGE Custom Shield 蜂巢六角滑套', desc: '前段側壁與頂部全通蜂巢六角鏤空＋尾部六角防滑紋（Standard / Open 皆宜）' },
-    { key: 'limcat_open',            name: '5KU / Revanchist Limcat Saber Cat', desc: '四道斜向排氣孔配雙 3+3 尾槽 Open 頂級名槍造型' },
+    { key: 'limcat_open',            name: 'GSB Limcat Multicuts / Protector 單件滑套', desc: '獨立單賣 Limcat 多切面滑套（如需整組 Limcat Open 滑套＋外管＋制退器請前往「🧩 套件 Kit」分頁）' },
     { key: 'edge_mega',              name: 'EDGE MEGA 鏤空比賽滑套', desc: '雙斜角大減重窗，極速循環，Open / Standard 皆宜' },
-    { key: 'gsb_2k11',               name: 'Gunsmith Bros Kimber 2K11 / SV Standard', desc: '俐落立體倒角配直切防滑紋，經典 2011 實戰外型' },
+    { key: 'gsb_2k11',               name: 'Gunsmith Bros / Hypertek SV Standard 2011 滑套', desc: '俐落立體倒角配直切防滑紋，經典 2011 實戰外型' },
     { key: 'split_naviara',          name: 'CTM NAVIARA / Flatline 分體滑套', desc: '固定前段＋超輕後段往復，極致低後座力 Open 神器' },
     { key: 'lacapa_hyper',           name: 'LA Capa Hyper 菱格開孔', desc: 'T6 鋁合金三段菱形減重孔，賽車視覺焦點' },
   ],
@@ -285,6 +385,12 @@ const STYLE_OPTIONS = {
     { key: 'fluted',   name: 'Dr. Black Dinging / AM 直槽外管', desc: '8 道直向 CNC 輕量化凹槽＋雙閉鎖肋條藥室，經典實戰結構' },
     { key: 'threaded', name: 'CowCow / Nine Ball 11mm CW 螺紋外管', desc: '外螺紋比賽管，方便直鎖 Open 制退器或轉接頭' },
     { key: 'bull',     name: 'Revanchist / Match 厚壁平口比賽管', desc: '漸粗錐形厚壁平口配 .38 Super 平面藥室，經典 Standard 淨槍質感' },
+  ],
+  guideRod: [
+    { key: 'cowcow_rm1',       name: 'CowCow RM1 / Revanchist 可調短行程不鏽鋼回膛桿', desc: '雙法蘭模組不鏽鋼導桿＋多片短行程緩衝墊＋獨立平滑導桿帽（JK Army & Bang Bang 實物塑型）' },
+    { key: 'lacapa_tornado',   name: 'LA Capa Customs Duralumin 螺旋扭紋回膛桿', desc: '超輕鋁合金螺旋深槽導桿配環紋導桿帽，於鏤空滑套與後座時展現閃耀彩鈦／金色光澤' },
+    { key: 'nexxspeed_fluted', name: 'NexxSpeed / Dr. Black 鏤空槽回膛桿＋環紋導桿帽', desc: '前段直槽減重導桿配 Dr. Black 7 道車削環紋 CNC 導桿帽，極致輕量化循環' },
+    { key: 'keketac_tungsten', name: 'KEKE TAC 鎢鋼加重配重回膛桿 / GSB 鋼桿', desc: '後段大直徑加重配重法蘭＋實心重型導桿＋內六角拆裝孔，有效抑制槍口上揚' },
   ],
   compensator: [
     { key: 'none',            name: '無制退器 (Standard 合規)', desc: '保留標準槍口長度，符合 Standard 225mm 盒規' },
@@ -342,7 +448,10 @@ class AppController {
     this.parts = [];
     this.currency = 'HKD';
     this.activeMainTab = 'studio';
-    this.activePartTab = 'slide';
+    this.activePartTab = 'kit';
+    this.activeKitFilter = 'all';
+    this.partSearchState = {};
+    this.internalsSearchQuery = '';
     this.config = this._loadInitialConfig();
 
     this.studio = new PistolStudio3D(document.getElementById('canvasContainer'));
@@ -360,17 +469,25 @@ class AppController {
     return JSON.parse(JSON.stringify(obj));
   }
 
+  _ensureConfigDefaults(cfg) {
+    if (!cfg.guideRodStyle) cfg.guideRodStyle = 'cowcow_rm1';
+    if (!cfg.finishes) cfg.finishes = {};
+    if (!cfg.finishes.guideRod) cfg.finishes.guideRod = { finishId: 'brushed_silver' };
+    if (!cfg.finishes.guidePlug) cfg.finishes.guidePlug = { finishId: 'gunmetal_grey' };
+    return cfg;
+  }
+
   _loadInitialConfig() {
     const fromHash = decodeConfigFromHash(window.location.hash);
-    if (fromHash && fromHash.finishes) return fromHash;
+    if (fromHash && fromHash.finishes) return this._ensureConfigDefaults(fromHash);
     try {
       const saved = localStorage.getItem('hk_ipsc_hicapa_build_v1');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed && parsed.finishes) return parsed;
+        if (parsed && parsed.finishes) return this._ensureConfigDefaults(parsed);
       }
     } catch {}
-    return this._clone(PRESET_BUILDS[0].config);
+    return this._ensureConfigDefaults(this._clone(PRESET_BUILDS[0].config));
   }
 
   async _init() {
@@ -494,6 +611,8 @@ class AppController {
       this.config.finishes.grip = { finishId: 'matte_black' };
       this.config.finishes.gripInsert = { finishId: accent };
       this.config.finishes.outerBarrel = { finishId: pick() };
+      this.config.finishes.guideRod = { finishId: pick() };
+      this.config.finishes.guidePlug = { finishId: accent };
       this.config.finishes.compensator = { finishId: base };
       this.config.finishes.magwell = { finishId: accent };
       this.config.finishes.trigger = { finishId: accent };
@@ -642,13 +761,61 @@ class AppController {
     });
   }
 
+  _getTabSearchState(tabId) {
+    if (!this.partSearchState[tabId]) {
+      this.partSearchState[tabId] = { query: '', store: 'all', stockOnly: false };
+    }
+    return this.partSearchState[tabId];
+  }
+
+  _hasActiveTabSearch(tabId) {
+    const st = this.partSearchState[tabId];
+    return !!(st && (st.query.trim() || st.store !== 'all' || st.stockOnly));
+  }
+
+  _resetTabSearch(tabId) {
+    this.partSearchState[tabId] = { query: '', store: 'all', stockOnly: false };
+  }
+
+  _shortPartName(name) {
+    return String(name ?? '')
+      .replace(/\s*For\s+(?:Tokyo\s+)?(?:Marui\s+)?(?:TM\s+)?Hi-?Capa.*$/i, '')
+      .trim();
+  }
+
+  _formatSearchMeta(filteredCount, totalCount, isFiltered) {
+    if (isFiltered) {
+      return `符合 ${filteredCount} / ${totalCount} 款`;
+    }
+    return `共 ${totalCount} 款實物`;
+  }
+
   _renderPartTabs() {
     const wrap = document.getElementById('partTabs');
-    wrap.innerHTML = PART_TABS.map((t) => `
-      <button class="part-tab-btn ${this.activePartTab === t.id ? 'active' : ''}" data-part="${t.id}">
-        ${t.label}
-      </button>
-    `).join('');
+    const activeKit = resolveActiveKit(this.config, this.parts);
+    const lockedSlots = getKitLockedSlots(activeKit);
+
+    wrap.innerHTML = PART_TABS.map((t) => {
+      const isLocked = !t.isKitTab && lockedSlots.has(t.slot);
+      const hasSearch = this._hasActiveTabSearch(t.id);
+      const classes = [
+        'part-tab-btn',
+        this.activePartTab === t.id ? 'active' : '',
+        t.isKitTab ? 'is-kit-tab' : '',
+        t.isKitTab && activeKit ? 'is-kit-active' : '',
+        isLocked ? 'is-locked' : '',
+        hasSearch ? 'has-search' : '',
+      ].filter(Boolean).join(' ');
+      const suffix = t.isKitTab && activeKit ? ' ●' : (isLocked ? ' 🔒' : '');
+      const titleText = isLocked
+        ? `已由套件「${activeKit.name}」包含（可入內改色）`
+        : (hasSearch ? `${t.label}（已套用搜尋篩選）` : t.label);
+      return `
+        <button class="${classes}" data-part="${t.id}" title="${escapeHtml(titleText)}">
+          ${t.label}${suffix}
+        </button>
+      `;
+    }).join('');
     wrap.querySelectorAll('.part-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.activePartTab = btn.dataset.part;
@@ -706,6 +873,7 @@ class AppController {
       frame: ['frame'],
       grip: ['grip'],
       outerBarrel: ['outerBarrel'],
+      guideRod: ['guideRod'],
       compensator: ['compensator'],
       magwell: ['magwell'],
       optic: ['optic', 'ironSights'],
@@ -718,82 +886,514 @@ class AppController {
     return this.parts.filter((p) => allowed.includes(p.partSlot));
   }
 
-  _renderSlotSkuPickerHtml(tab) {
-    const slotParts = this._getSlotCatalogParts(tab.id);
-    if (!slotParts.length) return '';
-
-    const bbParts = slotParts.filter((p) => p.store === 'Bang Bang');
-    const gsbParts = slotParts.filter((p) => p.store !== 'Bang Bang' && p.brand === 'Gunsmith Bros');
-    const mgParts = slotParts.filter((p) => p.store !== 'Bang Bang' && p.brand === 'Mechanics Guy');
-    const otherParts = slotParts.filter((p) => p.store !== 'Bang Bang' && p.brand !== 'Gunsmith Bros' && p.brand !== 'Mechanics Guy');
-
+  _getActiveSkuIdsForTab(tab) {
     const sel = this.config.selectedSkus || {};
-    const activeId = sel[tab.slot] || (tab.id === 'controls' ? (sel.slideRacker || sel.thumbRest) : '') || (tab.id === 'optic' ? sel.ironSights : '') || '';
+    const ids = new Set();
+    if (tab.isKitTab) {
+      const activeKit = resolveActiveKit(this.config, this.parts);
+      if (activeKit) ids.add(activeKit.id);
+      return ids;
+    }
+    const keysByTab = {
+      optic: ['optic', 'ironSights'],
+      hammer: ['hammer', 'gripSafety', 'thumbSafety'],
+      controls: ['slideRacker', 'thumbRest', 'controls'],
+    };
+    const keys = keysByTab[tab.id] || [tab.slot];
+    for (const k of keys) {
+      if (sel[k]) ids.add(sel[k]);
+    }
+    return ids;
+  }
 
-    const renderOpt = (p) => {
-      const stockTag = p.inStock ? '現貨' : '暫缺';
-      const priceTag = p.priceUsd > 0 ? formatPrice(p.priceUsd, this.currency) : '價格待定';
-      const shortName = p.name.replace(/\s*For\s+(?:Tokyo\s+)?(?:Marui\s+)?(?:TM\s+)?Hi-?Capa.*$/i, '').trim();
-      return `<option value="${p.id}" ${activeId === p.id ? 'selected' : ''}>[${stockTag}] ${shortName} (${priceTag})</option>`;
+  _clearPinnedSkusForTab(tab) {
+    if (!this.config.selectedSkus) return;
+    const keysByTab = {
+      optic: ['optic', 'ironSights'],
+      hammer: ['hammer', 'gripSafety', 'thumbSafety'],
+      controls: ['slideRacker', 'thumbRest', 'controls'],
+    };
+    const keys = keysByTab[tab.id] || [tab.slot];
+    for (const k of keys) {
+      delete this.config.selectedSkus[k];
+    }
+  }
+
+  _renderPartSearchBarHtml(tab, totalCount, filteredCount, hasBothStores) {
+    const state = this._getTabSearchState(tab.id);
+    const isFiltered = this._hasActiveTabSearch(tab.id);
+    return `
+      <div class="part-search-panel" data-search-tab="${tab.id}">
+        <div class="part-search-box">
+          <span class="part-search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="partSearchInput"
+            class="part-search-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="搜尋「${escapeHtml(tab.label)}」（名稱 / 品牌 / 顏色 / 現貨）..."
+            value="${escapeHtml(state.query)}"
+          />
+          <button
+            id="btnClearPartSearch"
+            type="button"
+            class="part-search-clear ${state.query ? '' : 'hidden'}"
+            title="清除搜尋 (Esc)"
+            aria-label="清除搜尋"
+          >✕</button>
+        </div>
+        <div class="part-quick-filters">
+          ${hasBothStores ? `
+            <button type="button" class="part-qf-btn ${state.store === 'all' ? 'active' : ''}" data-qstore="all">全部店</button>
+            <button type="button" class="part-qf-btn ${state.store === 'Bang Bang' ? 'active' : ''}" data-qstore="Bang Bang">🎯 Bang Bang</button>
+            <button type="button" class="part-qf-btn ${state.store === 'J.K. ARMY' ? 'active' : ''}" data-qstore="J.K. ARMY">🏪 JK Army</button>
+          ` : ''}
+          <button type="button" class="part-qf-btn ${state.stockOnly ? 'active' : ''}" data-qstock="1">✅ 只看現貨</button>
+          <span id="partSearchMeta" class="part-search-meta">${this._formatSearchMeta(filteredCount, totalCount, isFiltered)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  _bindPartSearchBar(container, tab, onResultsChange) {
+    const state = this._getTabSearchState(tab.id);
+    const input = container.querySelector('#partSearchInput');
+    const clearBtn = container.querySelector('#btnClearPartSearch');
+
+    const syncTabDot = () => {
+      const tabBtn = document.querySelector(`#partTabs .part-tab-btn[data-part="${tab.id}"]`);
+      if (tabBtn) tabBtn.classList.toggle('has-search', this._hasActiveTabSearch(tab.id));
     };
 
-    const groupsHtml = [
-      bbParts.length ? `<optgroup label="🎯 Bang Bang Airsoft 實物零件 (${bbParts.length} 款)">${bbParts.map(renderOpt).join('')}</optgroup>` : '',
-      gsbParts.length ? `<optgroup label="⭐ Gunsmith Bros — JK Army (${gsbParts.length} 款)">${gsbParts.map(renderOpt).join('')}</optgroup>` : '',
-      mgParts.length ? `<optgroup label="⭐ Mechanics Guy — JK Army (${mgParts.length} 款)">${mgParts.map(renderOpt).join('')}</optgroup>` : '',
-      otherParts.length ? `<optgroup label="其他 IPSC 品牌 — JK Army (${otherParts.length} 款)">${otherParts.map(renderOpt).join('')}</optgroup>` : '',
-    ].join('');
+    if (input) {
+      input.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        clearBtn?.classList.toggle('hidden', !state.query);
+        syncTabDot();
+        onResultsChange();
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.query) {
+          e.preventDefault();
+          state.query = '';
+          input.value = '';
+          clearBtn?.classList.add('hidden');
+          syncTabDot();
+          onResultsChange();
+        }
+      });
+    }
+
+    clearBtn?.addEventListener('click', () => {
+      state.query = '';
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      clearBtn.classList.add('hidden');
+      syncTabDot();
+      onResultsChange();
+    });
+
+    container.querySelectorAll('.part-qf-btn[data-qstore]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.store = btn.dataset.qstore;
+        container.querySelectorAll('.part-qf-btn[data-qstore]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.qstore === state.store);
+        });
+        syncTabDot();
+        onResultsChange();
+      });
+    });
+
+    const stockBtn = container.querySelector('.part-qf-btn[data-qstock]');
+    stockBtn?.addEventListener('click', () => {
+      state.stockOnly = !state.stockOnly;
+      stockBtn.classList.toggle('active', state.stockOnly);
+      syncTabDot();
+      onResultsChange();
+    });
+  }
+
+  _renderVisualSkuPickerHtml(filteredParts, {
+    title,
+    query = '',
+    activeIds = new Set(),
+    isKit = false,
+    totalCount = 0,
+    isFiltered = false,
+    hasPinnedSku = false,
+    resetPinLabel = '↺ 恢復自動配對',
+  }) {
+    if (!totalCount) return '';
+
+    const countText = isFiltered ? `${filteredParts.length} / ${totalCount} 款` : `${totalCount} 款可選`;
+
+    const listHtml = filteredParts.length
+      ? `
+        <div class="studio-sku-list ${isFiltered ? 'is-expanded' : ''}">
+          ${filteredParts.map((p) => {
+            const isActive = activeIds.has(p.id);
+            const isBangBang = (p.store || 'J.K. ARMY') === 'Bang Bang';
+            const shortName = this._shortPartName(p.name);
+            const priceTag = p.priceUsd > 0 ? formatPrice(p.priceUsd, this.currency) : '價格待定';
+            const kitBadge = isKit && p.kitSpec?.includedSlots?.length
+              ? `<span class="studio-sku-kit-slots">${escapeHtml(this._shortKitSlotBadge(p.kitSpec.includedSlots))}</span>`
+              : '';
+            const thumbHtml = p.imageUrl
+              ? `<div class="studio-sku-thumb"><img src="${escapeHtml(p.imageUrl)}" alt="" loading="lazy" decoding="async" /></div>`
+              : '';
+            return `
+              <button
+                type="button"
+                class="studio-sku-item ${isActive ? 'active' : ''} ${p.imageUrl ? 'has-thumb' : ''}"
+                data-sku-id="${escapeHtml(p.id)}"
+                title="${escapeHtml(p.name)}"
+              >
+                ${thumbHtml}
+                <div class="studio-sku-body">
+                  <div class="studio-sku-meta-row">
+                    <span class="studio-sku-brand">${highlightText(p.brand, query)}</span>
+                    <span class="store-tag ${isBangBang ? 'store-bb' : 'store-jk'}">${isBangBang ? 'Bang Bang' : 'JK Army'}</span>
+                    <span class="studio-sku-stock ${p.inStock ? 'in' : 'oos'}">${p.inStock ? '現貨' : '暫缺'}</span>
+                    <span class="studio-sku-price">${escapeHtml(priceTag)}</span>
+                  </div>
+                  <div class="studio-sku-name">${highlightText(shortName, query)}</div>
+                  ${(kitBadge || isActive) ? `
+                    <div class="studio-sku-foot">
+                      ${kitBadge}
+                      ${isActive ? '<span class="studio-sku-selected-tag">✓ 已裝配</span>' : ''}
+                    </div>
+                  ` : ''}
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `
+      : `
+        <div class="studio-sku-empty">
+          <div>找不到符合「<strong>${escapeHtml(query || '目前篩選')}</strong>」嘅實物零件</div>
+          <button type="button" class="btn btn-ghost btn-sm btn-reset-part-search">↺ 清除搜尋條件</button>
+        </div>
+      `;
 
     return `
       <div class="finish-studio studio-sku-picker">
         <div class="finish-title-row">
-          <span class="field-label" style="margin:0">實物型號直選（Bang Bang × J.K. ARMY）</span>
-          <span style="font-size:11px;color:var(--gold);font-weight:700">${slotParts.length} 款可選</span>
+          <span class="field-label" style="margin:0">${title}</span>
+          <div class="studio-sku-head-right">
+            ${hasPinnedSku ? `<button type="button" id="btnClearPinnedSku" class="studio-sku-reset-pin">${resetPinLabel}</button>` : ''}
+            <span class="studio-sku-count">${countText}</span>
+          </div>
         </div>
-        <select id="slotSkuSelect" class="select-ctrl studio-sku-select">
-          <option value="">— 自動依上方 3D 款式配對實物零件 —</option>
-          ${groupsHtml}
-        </select>
+        ${listHtml}
       </div>
     `;
+  }
+
+  _matchesKitGroup(part, group) {
+    if (!group || group === 'all') return true;
+    const kt = part.kitSpec?.kitType || '';
+    if (group === 'open') return kt === 'open_slide_kit' || kt === 'open_slide_frame_kit' || kt === 'barrel_comp_kit';
+    if (group === 'slide_frame') return kt === 'slide_frame_kit' || kt === 'open_slide_frame_kit';
+    if (group === 'slide_barrel') return kt === 'slide_barrel_kit';
+    return true;
+  }
+
+  _getAllKitParts() {
+    return this.parts.filter((p) => p.category === 'kits' && p.kitSpec);
+  }
+
+  _shortKitSlotBadge(slots) {
+    const shortMap = {
+      slide: '滑套',
+      frame: '槍架',
+      outerBarrel: '外管',
+      compensator: '制退',
+    };
+    return (slots || []).map((s) => shortMap[s] || s).join('+');
+  }
+
+  applyKitPart(kitPart, { switchTab = false, applyFinishHint = false } = {}) {
+    if (!kitPart || !kitPart.kitSpec) return;
+    const spec = kitPart.kitSpec;
+    const preset = spec.presetConfig || {};
+
+    this.config.activeKitId = kitPart.id;
+    if (!this.config.selectedSkus) this.config.selectedSkus = {};
+    this.config.selectedSkus.kit = kitPart.id;
+
+    // Clear individual loose SKU pins for every slot bundled by this kit
+    for (const s of spec.includedSlots || []) {
+      delete this.config.selectedSkus[s];
+    }
+
+    // Apply all bundled 3D geometry settings as a unified kit
+    if (preset.division) this.config.division = preset.division;
+    if (preset.slideLength) this.config.slideLength = preset.slideLength;
+    if (preset.slideStyle) this.config.slideStyle = preset.slideStyle;
+    if (preset.frameStyle) this.config.frameStyle = preset.frameStyle;
+    if (preset.outerBarrel) this.config.outerBarrel = preset.outerBarrel;
+    if (preset.compensator) this.config.compensator = preset.compensator;
+
+    // Optional color hint when explicitly chosen from Catalog SKU card
+    if (applyFinishHint && kitPart.finishes?.[0]) {
+      const finishId = mapJkColorToFinishId(kitPart.finishes[0]);
+      if (finishId) {
+        if (spec.includedSlots.includes('slide')) this.config.finishes.slide = { finishId };
+        else if (spec.includedSlots.includes('outerBarrel')) this.config.finishes.outerBarrel = { finishId };
+      }
+    }
+
+    this.activePartTab = 'kit';
+    if (switchTab) {
+      document.getElementById('tabBtnStudio').click();
+    }
+    this.syncAll(true);
+    const incText = (spec.includedLabelsZh || []).join(' ＋ ');
+    this.showToast(`🧩 已整組裝配套件：${kitPart.brand}（內含 ${incText}）`);
+  }
+
+  detachActiveKit(silent = false) {
+    this.config.activeKitId = null;
+    if (this.config.selectedSkus) {
+      delete this.config.selectedSkus.kit;
+    }
+    this.syncAll(false);
+    if (!silent) {
+      this.showToast('🔓 已解除套件綁定，所有部件已轉為獨立散件自組與計價');
+    }
+  }
+
+  _renderKitEditor(container) {
+    const tab = PART_TABS[0];
+    const kits = this._getAllKitParts();
+    const activeKit = resolveActiveKit(this.config, this.parts);
+    const searchState = this._getTabSearchState(tab.id);
+    const hasBothStores = kits.some((p) => p.store === 'Bang Bang') && kits.some((p) => (p.store || 'J.K. ARMY') !== 'Bang Bang');
+
+    const statusHtml = activeKit
+      ? `
+        <div class="kit-status-card is-bound">
+          <div class="kit-status-top">
+            <span class="badge badge-kit">🧩 目前整組套件</span>
+            <strong class="style-price">${formatPrice(activeKit.priceUsd, this.currency)}</strong>
+          </div>
+          <div class="kit-status-name">${escapeHtml(activeKit.name)}</div>
+          <div class="kit-status-meta">${escapeHtml(activeKit.brand)} · ${escapeHtml(activeKit.store || 'J.K. ARMY')} · ${activeKit.inStock ? '現貨' : '暫缺預覽'}</div>
+          <div class="kit-slot-pills">
+            ${(activeKit.kitSpec.includedLabelsZh || []).map((lbl) => `<span class="kit-slot-pill">🔒 ${escapeHtml(lbl)}</span>`).join('')}
+          </div>
+          <div class="kit-status-hint">內含部位已鎖定款式且 BOM 單一計價（唔拆散）；你仍可點入各 🔒 分頁獨立調整每個部位嘅金屬配色。</div>
+          <div class="kit-status-actions">
+            <button id="btnDetachKitMain" class="btn btn-ghost btn-sm">🔓 解除套件，轉為散件自組</button>
+            <a class="btn btn-ghost btn-sm" href="${escapeHtml(activeKit.url)}" target="_blank" rel="noopener">查看實物頁 ↗</a>
+          </div>
+        </div>
+      `
+      : `
+        <div class="kit-status-card is-loose">
+          <div class="kit-status-top">
+            <span class="badge badge-std">🛠️ 散件自由組裝模式</span>
+          </div>
+          <div class="kit-status-hint">目前未綁定任何套件，所有部位可各自獨立選款並逐件計價。點選下方任一套裝即可整組裝配唔拆散！</div>
+        </div>
+      `;
+
+    const filterBtns = [
+      { key: 'all', label: '全部精選' },
+      { key: 'open', label: '🏁 Open 套件' },
+      { key: 'slide_frame', label: '🧱 上下身套裝' },
+      { key: 'slide_barrel', label: '🎯 滑套連外管' },
+    ];
+
+    const getFilteredKits = () => {
+      const groupFiltered = kits.filter((p) => this._matchesKitGroup(p, this.activeKitFilter));
+      return filterParts(groupFiltered, searchState);
+    };
+
+    const renderBodyHtml = () => {
+      const q = searchState.query.trim();
+      const isFiltered = this._hasActiveTabSearch(tab.id) || this.activeKitFilter !== 'all';
+      const filteredKits = getFilteredKits();
+
+      const visibleCurated = CURATED_KIT_CARDS
+        .map((card) => ({ card, part: card.findPart(kits) }))
+        .filter(({ card, part }) => {
+          if (!part) return false;
+          if (this.activeKitFilter !== 'all' && card.filterGroup !== this.activeKitFilter) return false;
+          if (searchState.store !== 'all' && (part.store || 'J.K. ARMY') !== searchState.store) return false;
+          if (searchState.stockOnly && !part.inStock) return false;
+          if (q) {
+            const cardHay = `${card.name} ${card.desc} ${part.name} ${part.brand} ${part.store || 'J.K. ARMY'} ${(part.kitSpec?.includedLabelsZh || []).join(' ')}`;
+            if (!matchesSearchQuery(cardHay, q)) return false;
+          }
+          return true;
+        });
+
+      const curatedGridHtml = (visibleCurated.length || !isFiltered)
+        ? `
+          <div class="style-grid">
+            ${visibleCurated.map(({ card, part }) => {
+              const isActive = activeKit?.id === part.id;
+              return `
+                <button type="button" class="style-card kit-card-opt ${isActive ? 'active' : ''}" data-kit-id="${escapeHtml(part.id)}">
+                  <div class="style-card-top">
+                    <span class="style-name">${highlightText(card.name, q)}</span>
+                    <span class="style-price">${formatPrice(part.priceUsd, this.currency)}</span>
+                  </div>
+                  <div class="style-sub">${highlightText(card.desc, q)}</div>
+                  <div class="kit-slot-pills compact">
+                    ${(part.kitSpec.includedLabelsZh || []).map((lbl) => `<span class="kit-slot-pill">${escapeHtml(lbl)}</span>`).join('')}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+
+            ${!q ? `
+              <button type="button" class="style-card kit-loose-opt ${!activeKit ? 'active' : ''}" id="btnKitLooseMode">
+                <div class="style-card-top">
+                  <span class="style-name">🛠️ 不使用套件（散件自由組裝）</span>
+                  <span class="style-price">逐件計價</span>
+                </div>
+                <div class="style-sub">解除所有套件鎖定，自由混搭獨立滑套、槍架、外管與制退器</div>
+              </button>
+            ` : ''}
+          </div>
+        `
+        : '';
+
+      const skuPickerHtml = this._renderVisualSkuPickerHtml(filteredKits, {
+        title: '全部實物套件直選（Bang Bang × J.K. ARMY）',
+        query: q,
+        activeIds: this._getActiveSkuIdsForTab(tab),
+        isKit: true,
+        totalCount: kits.length,
+        isFiltered,
+        hasPinnedSku: !!activeKit,
+        resetPinLabel: '🛠️ 解除套件',
+      });
+
+      return `${curatedGridHtml}${skuPickerHtml}`;
+    };
+
+    const initialFiltered = getFilteredKits();
+
+    container.innerHTML = `
+      <div class="editor-header">
+        <h3>🧩 完整套件 Kits &amp; Sets</h3>
+        <span>整組套裝唔拆散 · 共 ${kits.length} 款</span>
+      </div>
+
+      ${statusHtml}
+
+      ${this._renderPartSearchBarHtml(tab, kits.length, initialFiltered.length, hasBothStores)}
+
+      <div class="kit-filter-row">
+        ${filterBtns.map((f) => `
+          <button type="button" class="kit-filter-btn ${this.activeKitFilter === f.key ? 'active' : ''}" data-kfilter="${f.key}">${f.label}</button>
+        `).join('')}
+      </div>
+
+      <div id="partSearchableBody">${renderBodyHtml()}</div>
+    `;
+
+    const bindBodyEvents = () => {
+      const bodyEl = container.querySelector('#partSearchableBody');
+      if (!bodyEl) return;
+
+      bodyEl.querySelector('#btnKitLooseMode')?.addEventListener('click', () => {
+        if (this.config.activeKitId) this.detachActiveKit();
+      });
+
+      bodyEl.querySelectorAll('.kit-card-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = kits.find((p) => p.id === btn.dataset.kitId);
+          if (found) this.applyKitPart(found, { switchTab: false, applyFinishHint: false });
+        });
+      });
+
+      bodyEl.querySelectorAll('.studio-sku-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const found = kits.find((p) => p.id === btn.dataset.skuId);
+          if (found) this.applyKitPart(found, { switchTab: false, applyFinishHint: false });
+        });
+      });
+
+      bodyEl.querySelector('#btnClearPinnedSku')?.addEventListener('click', () => {
+        this.detachActiveKit();
+      });
+
+      bodyEl.querySelectorAll('.btn-reset-part-search').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this._resetTabSearch(tab.id);
+          this.activeKitFilter = 'all';
+          this._renderPartTabs();
+          this._renderPartEditor();
+        });
+      });
+    };
+
+    const refreshResults = () => {
+      const bodyEl = container.querySelector('#partSearchableBody');
+      if (bodyEl) {
+        bodyEl.innerHTML = renderBodyHtml();
+        bindBodyEvents();
+      }
+      const metaEl = container.querySelector('#partSearchMeta');
+      if (metaEl) {
+        const filtered = getFilteredKits();
+        const isFiltered = this._hasActiveTabSearch(tab.id) || this.activeKitFilter !== 'all';
+        metaEl.textContent = this._formatSearchMeta(filtered.length, kits.length, isFiltered);
+      }
+    };
+
+    container.querySelector('#btnDetachKitMain')?.addEventListener('click', () => this.detachActiveKit());
+
+    container.querySelectorAll('.kit-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.activeKitFilter = btn.dataset.kfilter;
+        container.querySelectorAll('.kit-filter-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.kfilter === this.activeKitFilter);
+        });
+        refreshResults();
+      });
+    });
+
+    this._bindPartSearchBar(container, tab, refreshResults);
+    bindBodyEvents();
   }
 
   _renderPartEditor() {
     const container = document.getElementById('partEditorContainer');
     const tab = PART_TABS.find((t) => t.id === this.activePartTab) || PART_TABS[0];
+
+    if (tab.isKitTab) {
+      this._renderKitEditor(container);
+      return;
+    }
+
+    const activeKit = resolveActiveKit(this.config, this.parts);
+    const lockedSlots = getKitLockedSlots(activeKit);
+    const isLockedByKit = lockedSlots.has(tab.slot);
+
     const styles = STYLE_OPTIONS[tab.id] || [];
     const currentStyle = this.config[tab.configKey];
+    const slotParts = this._getSlotCatalogParts(tab.id);
+    const searchState = this._getTabSearchState(tab.id);
+    const hasBothStores = slotParts.some((p) => p.store === 'Bang Bang') && slotParts.some((p) => (p.store || 'J.K. ARMY') !== 'Bang Bang');
 
-    let extraControlsHtml = '';
+    let fiberControlHtml = '';
     if (tab.id === 'optic' && this.config.opticMode === 'iron') {
-      extraControlsHtml = `
+      fiberControlHtml = `
         <div class="finish-studio">
           <span class="field-label">光纖管發光顏色 (Fiber Optic Rod)</span>
           <div class="segmented full-width">
             <button class="seg-btn fiber-btn ${this.config.fiberColor === 'green' ? 'active' : ''}" data-fiber="green">🟢 亮綠 Green</button>
             <button class="seg-btn fiber-btn ${this.config.fiberColor === 'red' ? 'active' : ''}" data-fiber="red">🔴 亮紅 Red</button>
             <button class="seg-btn fiber-btn ${this.config.fiberColor === 'orange' ? 'active' : ''}" data-fiber="orange">🟠 亮橙 Orange</button>
-          </div>
-        </div>
-      `;
-    }
-
-    if (tab.id === 'controls') {
-      extraControlsHtml = `
-        <div class="finish-studio">
-          <span class="field-label">拇指托款式 Thumb Rest (Gas Pedal)</span>
-          <div class="style-grid" style="margin-bottom:0">
-            ${THUMBREST_OPTIONS.map((opt) => {
-              const sku = opt.key !== 'none' ? matchCatalogPart(this.parts, 'thumbRest', opt.key) : null;
-              return `
-                <button class="style-card thumbrest-opt ${this.config.thumbRest === opt.key ? 'active' : ''}" data-tr="${opt.key}">
-                  <div class="style-card-top">
-                    <span class="style-name">${opt.name}</span>
-                    ${sku ? `<span class="style-price">${formatPrice(sku.priceUsd, this.currency)}</span>` : ''}
-                  </div>
-                </button>
-              `;
-            }).join('')}
           </div>
         </div>
       `;
@@ -818,6 +1418,7 @@ class AppController {
           slideAccent: '滑套副色（雙色倒角與溝槽）',
           frameAccent: '槍架副色（導軌與切槽點綴）',
           gripInsert: '握把止滑砂紙 / 內插色',
+          guidePlug: '導桿帽 & 緩衝墊點綴色 (Guide Plug / Buffer)',
           redDot: '紅點鏡本體顏色',
           safeties: '虎口保險 & 雙邊拇指保險顏色',
           thumbRest: '拇指托 (Gas Pedal) 顏色',
@@ -831,6 +1432,7 @@ class AppController {
       frame: '下身槍架主體材質與顏色',
       grip: '握把主體材質與顏色',
       outerBarrel: '外管金屬質感與顏色',
+      guideRod: '回膛桿本體材質與顏色 (Guide Rod)',
       compensator: '制退器材質與顏色',
       magwell: '彈匣井材質與顏色',
       opticMount: '鏡橋 / 鏡座材質與顏色',
@@ -840,81 +1442,222 @@ class AppController {
       magBasePad: '彈匣底板顏色',
     };
 
+    const renderSearchableBodyHtml = () => {
+      const q = searchState.query.trim();
+      const isFiltered = this._hasActiveTabSearch(tab.id);
+      const filteredSlotParts = filterParts(slotParts, searchState);
+
+      const visibleStyles = q
+        ? styles.filter((st) => matchesSearchQuery(`${st.name} ${st.desc} ${st.key}`, q))
+        : styles;
+
+      const stylesHtml = visibleStyles.length
+        ? `
+          <div class="style-grid">
+            ${visibleStyles.map((st) => {
+              let matchedSku = null;
+              if (st.autoBindKitKey) {
+                const kitCard = CURATED_KIT_CARDS.find((c) => c.key === st.autoBindKitKey);
+                matchedSku = kitCard ? kitCard.findPart(this._getAllKitParts()) : null;
+              } else if (st.key !== 'none') {
+                matchedSku = matchCatalogPart(this.parts, tab.id === 'controls' ? 'slideRacker' : (tab.id === 'optic' && st.key === 'iron' ? 'ironSights' : tab.slot), st.key);
+              }
+              return `
+                <button type="button" class="style-card part-style-opt ${currentStyle === st.key ? 'active' : ''}" data-style="${st.key}" ${st.autoBindKitKey ? `data-autobind-kit="${st.autoBindKitKey}"` : ''}>
+                  <div class="style-card-top">
+                    <span class="style-name">${highlightText(st.name, q)}</span>
+                    ${matchedSku ? `<span class="style-price">${formatPrice(matchedSku.priceUsd, this.currency)}</span>` : '<span class="style-price">HK$0</span>'}
+                  </div>
+                  <div class="style-sub">${highlightText(st.desc, q)}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `
+        : (q && filteredSlotParts.length
+          ? `<div class="search-style-skip-note">3D 款式卡無直接相符項目，已直接列出以下 <strong>${filteredSlotParts.length}</strong> 款符合實物零件：</div>`
+          : '');
+
+      let thumbRestHtml = '';
+      if (tab.id === 'controls') {
+        const visibleThumbRests = q
+          ? THUMBREST_OPTIONS.filter((opt) => matchesSearchQuery(`${opt.name} ${opt.key} 拇指托 thumb rest gas pedal`, q))
+          : THUMBREST_OPTIONS;
+        if (visibleThumbRests.length) {
+          thumbRestHtml = `
+            <div class="finish-studio">
+              <span class="field-label">拇指托款式 Thumb Rest (Gas Pedal)</span>
+              <div class="style-grid" style="margin-bottom:0">
+                ${visibleThumbRests.map((opt) => {
+                  const sku = opt.key !== 'none' ? matchCatalogPart(this.parts, 'thumbRest', opt.key) : null;
+                  return `
+                    <button type="button" class="style-card thumbrest-opt ${this.config.thumbRest === opt.key ? 'active' : ''}" data-tr="${opt.key}">
+                      <div class="style-card-top">
+                        <span class="style-name">${highlightText(opt.name, q)}</span>
+                        ${sku ? `<span class="style-price">${formatPrice(sku.priceUsd, this.currency)}</span>` : ''}
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const activeIds = this._getActiveSkuIdsForTab(tab);
+      const skuPickerHtml = this._renderVisualSkuPickerHtml(filteredSlotParts, {
+        title: '實物型號直選（Bang Bang × J.K. ARMY）',
+        query: q,
+        activeIds,
+        isKit: false,
+        totalCount: slotParts.length,
+        isFiltered,
+        hasPinnedSku: activeIds.size > 0,
+        resetPinLabel: '↺ 恢復自動配對',
+      });
+
+      const noAnyMatchHtml = (!visibleStyles.length && !thumbRestHtml && !slotParts.length && q)
+        ? `
+          <div class="studio-sku-empty">
+            <div>找不到符合「<strong>${escapeHtml(q)}</strong>」嘅款式或零件</div>
+            <button type="button" class="btn btn-ghost btn-sm btn-reset-part-search">↺ 清除搜尋條件</button>
+          </div>
+        `
+        : '';
+
+      return `${stylesHtml}${thumbRestHtml}${skuPickerHtml}${noAnyMatchHtml}`;
+    };
+
+    const initialFilteredCount = filterParts(slotParts, searchState).length;
+
+    const styleSectionHtml = isLockedByKit
+      ? `
+        <div class="kit-lock-banner">
+          <div class="kit-lock-head">
+            <span class="badge badge-kit">🔒 已由整組套件包含</span>
+            <strong class="style-price">${formatPrice(activeKit.priceUsd, this.currency)}</strong>
+          </div>
+          <div class="kit-lock-title">${escapeHtml(activeKit.name)}</div>
+          <div class="kit-slot-pills compact">
+            ${(activeKit.kitSpec.includedLabelsZh || []).map((lbl) => `<span class="kit-slot-pill">${escapeHtml(lbl)}</span>`).join('')}
+          </div>
+          <p class="kit-lock-desc">為避免拆散套件及重複計價，此部位款式已鎖定為整組套件配置；你仍可直接於下方自由調整此部位嘅金屬材質與顏色。</p>
+          <div class="kit-status-actions">
+            <button id="btnGotoKitTab" class="btn btn-primary btn-sm">🧩 前往套件分頁切換</button>
+            <button id="btnUnlockKit" class="btn btn-ghost btn-sm">🔓 解除套件轉散件</button>
+          </div>
+        </div>
+      `
+      : `
+        ${this._renderPartSearchBarHtml(tab, slotParts.length, initialFilteredCount, hasBothStores)}
+        <div id="partSearchableBody">${renderSearchableBodyHtml()}</div>
+      `;
+
     container.innerHTML = `
       <div class="editor-header">
-        <h3>${tab.label}</h3>
-        <span>款式與塗裝自訂</span>
+        <h3>${tab.label}${isLockedByKit ? ' 🔒' : ''}</h3>
+        <span>${isLockedByKit ? '套件鎖定款式 · 可自由調色' : '款式與塗裝自訂'}</span>
       </div>
 
-      <div class="style-grid">
-        ${styles.map((st) => {
-          const matchedSku = st.key !== 'none'
-            ? matchCatalogPart(this.parts, tab.id === 'controls' ? 'slideRacker' : (tab.id === 'optic' && st.key === 'iron' ? 'ironSights' : tab.slot), st.key)
-            : null;
-          return `
-            <button class="style-card part-style-opt ${currentStyle === st.key ? 'active' : ''}" data-style="${st.key}">
-              <div class="style-card-top">
-                <span class="style-name">${st.name}</span>
-                ${matchedSku ? `<span class="style-price">${formatPrice(matchedSku.priceUsd, this.currency)}</span>` : '<span class="style-price">HK$0</span>'}
-              </div>
-              <div class="style-sub">${st.desc}</div>
-            </button>
-          `;
-        }).join('')}
-      </div>
-
-      ${this._renderSlotSkuPickerHtml(tab)}
-      ${extraControlsHtml}
+      ${styleSectionHtml}
+      ${fiberControlHtml}
       ${twoToneToggleHtml}
       ${this._renderFinishPickerHtml(tab.finishKey, mainFinishLabels[tab.finishKey] || '材質與顏色')}
       ${secondaryFinishHtml}
     `;
 
-    // Bind direct J.K. ARMY SKU selector (works for both in-stock & out-of-stock parts!)
-    const slotSkuSelect = container.querySelector('#slotSkuSelect');
-    if (slotSkuSelect) {
-      slotSkuSelect.addEventListener('change', (e) => {
-        const partId = e.target.value;
-        if (!partId) {
+    // Bind Kit lock banner actions
+    container.querySelector('#btnGotoKitTab')?.addEventListener('click', () => {
+      this.activePartTab = 'kit';
+      this._renderPartTabs();
+      this._renderPartEditor();
+    });
+    container.querySelector('#btnUnlockKit')?.addEventListener('click', () => {
+      this.detachActiveKit();
+    });
+
+    const bindSearchableBodyEvents = () => {
+      const bodyEl = container.querySelector('#partSearchableBody');
+      if (!bodyEl) return;
+
+      // Bind visual J.K. ARMY / Bang Bang SKU list items
+      bodyEl.querySelectorAll('.studio-sku-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const part = this.parts.find((p) => p.id === btn.dataset.skuId);
+          if (part) {
+            this.applyCatalogPartTo3D(part, false);
+          }
+        });
+      });
+
+      bodyEl.querySelector('#btnClearPinnedSku')?.addEventListener('click', () => {
+        this._clearPinnedSkusForTab(tab);
+        this.syncAll(true);
+        this.showToast(`↺ 已恢復「${tab.label}」自動配對實物零件`);
+      });
+
+      bodyEl.querySelectorAll('.btn-reset-part-search').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this._resetTabSearch(tab.id);
+          this._renderPartTabs();
+          this._renderPartEditor();
+        });
+      });
+
+      // Bind Style selection
+      bodyEl.querySelectorAll('.part-style-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const autoKitKey = btn.dataset.autobindKit;
+          if (autoKitKey) {
+            const kitCard = CURATED_KIT_CARDS.find((c) => c.key === autoKitKey);
+            const kitPart = kitCard ? kitCard.findPart(this._getAllKitParts()) : null;
+            if (kitPart) {
+              this.applyKitPart(kitPart, { switchTab: false, applyFinishHint: false });
+              return;
+            }
+          }
+          this.config[tab.configKey] = btn.dataset.style;
+          // Clear pinned custom SKU for this slot so it auto-matches the new style
           if (this.config.selectedSkus) {
             delete this.config.selectedSkus[tab.slot];
+            if (tab.id === 'controls') delete this.config.selectedSkus.slideRacker;
           }
           this.syncAll(true);
-          return;
-        }
-        const part = this.parts.find((p) => p.id === partId);
-        if (part) {
-          this.applyCatalogPartTo3D(part, false);
-        }
+        });
       });
-    }
 
-    // Bind Style selection
-    container.querySelectorAll('.part-style-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        this.config[tab.configKey] = btn.dataset.style;
-        // Clear pinned custom SKU for this slot so it auto-matches the new style
-        if (this.config.selectedSkus) {
-          delete this.config.selectedSkus[tab.slot];
-          if (tab.id === 'controls') delete this.config.selectedSkus.slideRacker;
-        }
-        this.syncAll(true);
+      // Bind Thumb rest style
+      bodyEl.querySelectorAll('.thumbrest-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this.config.thumbRest = btn.dataset.tr;
+          if (this.config.selectedSkus) delete this.config.selectedSkus.thumbRest;
+          this.syncAll(true);
+        });
       });
-    });
+    };
+
+    if (!isLockedByKit) {
+      const refreshResults = () => {
+        const bodyEl = container.querySelector('#partSearchableBody');
+        if (bodyEl) {
+          bodyEl.innerHTML = renderSearchableBodyHtml();
+          bindSearchableBodyEvents();
+        }
+        const metaEl = container.querySelector('#partSearchMeta');
+        if (metaEl) {
+          const filtered = filterParts(slotParts, searchState);
+          metaEl.textContent = this._formatSearchMeta(filtered.length, slotParts.length, this._hasActiveTabSearch(tab.id));
+        }
+      };
+      this._bindPartSearchBar(container, tab, refreshResults);
+      bindSearchableBodyEvents();
+    }
 
     // Bind Fiber color
     container.querySelectorAll('.fiber-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         this.config.fiberColor = btn.dataset.fiber;
-        this.syncAll(true);
-      });
-    });
-
-    // Bind Thumb rest style
-    container.querySelectorAll('.thumbrest-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        this.config.thumbRest = btn.dataset.tr;
-        if (this.config.selectedSkus) delete this.config.selectedSkus.thumbRest;
         this.syncAll(true);
       });
     });
@@ -997,7 +1740,7 @@ class AppController {
       btn.addEventListener('click', () => {
         const fk = btn.dataset.finishKey;
         const spec = this._clone(this.config.finishes[fk] || { finishId: 'tin_gold' });
-        ['slideAccent', 'frameAccent', 'magwell', 'trigger', 'hammer', 'safeties', 'opticMount', 'slideRacker', 'thumbRest', 'magBasePad'].forEach((k) => {
+        ['slideAccent', 'frameAccent', 'guidePlug', 'magwell', 'trigger', 'hammer', 'safeties', 'opticMount', 'slideRacker', 'thumbRest', 'magBasePad'].forEach((k) => {
           this.config.finishes[k] = this._clone(spec);
         });
         this.syncAll(true);
@@ -1040,75 +1783,192 @@ class AppController {
     `;
 
     hud.querySelector('#btnAutoFixDiv')?.addEventListener('click', () => {
-      this.config = autoFixConfigForDivision(this.config, this.config.division);
+      const activeKit = resolveActiveKit(this.config, this.parts);
+      this.config = autoFixConfigForDivision(this.config, this.config.division, activeKit);
       this.syncAll(true);
       this.showToast(`✅ 已自動調整為 HK IPSC ${res.divisionLabelZh} 合規配置！`);
     });
   }
 
-  _renderBom() {
+  _updateBomHeaderTotals() {
     const bom = buildBomItems(this.config, this.parts);
     document.getElementById('bomTotalPrimary').textContent = formatPrice(bom.totalUsd, this.currency, true);
     document.getElementById('bomTotalSecondary').textContent =
       this.currency === 'HKD' ? `US$${bom.totalUsd.toFixed(2)}` : `HK$${bom.totalHkd.toLocaleString('en-US')}`;
     document.getElementById('bomCountTag').textContent = `${bom.rows.length} 件`;
+    return bom;
+  }
 
+  _renderBomInternalsHtml(allInternals, selectedIntSet) {
+    const q = this.internalsSearchQuery.trim();
+    const filtered = filterParts(allInternals, { query: q });
+    if (!filtered.length) {
+      return `
+        <div class="studio-sku-empty bom-internals-empty">
+          <div>找不到符合「<strong>${escapeHtml(q)}</strong>」嘅內部升級件</div>
+          <button type="button" id="btnResetInternalsSearch" class="btn btn-ghost btn-sm">↺ 清除搜尋</button>
+        </div>
+      `;
+    }
+    return filtered.map((p) => `
+      <label class="internal-check-row">
+        <input type="checkbox" class="chk-internal" data-id="${escapeHtml(p.id)}" ${selectedIntSet.has(p.id) ? 'checked' : ''} />
+        <div style="flex:1;min-width:0">
+          <div class="bom-row-top">
+            <span style="font-size:11px;font-weight:700;color:var(--text-1)">${highlightText(p.brand, q)}</span>
+            <span class="bom-price">${formatPrice(p.priceUsd, this.currency)}</span>
+          </div>
+          <div class="bom-name" style="margin:2px 0">${highlightText(p.name, q)}</div>
+          <div class="bom-link-row">
+            <span>${p.inStock ? '現貨' : '暫缺'}</span>
+            <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">商品頁 ↗</a>
+          </div>
+        </div>
+      </label>
+    `).join('');
+  }
+
+  _renderBom() {
+    const bom = this._updateBomHeaderTotals();
     const container = document.getElementById('bomListContainer');
     const externalRows = bom.rows.filter((r) => r.group === 'external');
     const allInternals = this.parts.filter((p) => p.category === 'internals');
     const selectedIntSet = new Set(this.config.selectedInternals || []);
+    const filteredInternals = filterParts(allInternals, { query: this.internalsSearchQuery });
+    const q = this.internalsSearchQuery.trim();
 
     container.innerHTML = `
       <div class="bom-section-title">外部 3D 配裝零件 (${externalRows.length})</div>
       ${externalRows.map((r) => `
-        <div class="bom-row">
+        <div class="bom-row ${r.isKit ? 'bom-row-kit' : ''}">
           <div class="bom-row-top">
-            <span class="bom-slot">${r.slotLabel}</span>
+            <span class="bom-slot">${r.isKit ? '🧩 ' : ''}${escapeHtml(r.slotLabel)}</span>
             <span class="bom-price">${formatPrice(r.part.priceUsd, this.currency)}</span>
           </div>
-          <div class="bom-name">${r.part.name}</div>
+          <div class="bom-name">${escapeHtml(r.part.name)}</div>
+          ${r.isKit && r.includedLabelsZh?.length ? `
+            <div class="kit-slot-pills compact bom-kit-pills">
+              ${r.includedLabelsZh.map((lbl) => `<span class="kit-slot-pill">✓ ${escapeHtml(lbl)}</span>`).join('')}
+            </div>
+          ` : ''}
           <div class="bom-link-row">
-            <span>${r.part.brand}${r.part.inStock ? '' : ' · 暫缺'}</span>
-            <a href="${r.part.url}" target="_blank" rel="noopener">${r.part.store === 'Bang Bang' ? 'Bang Bang 購買頁 ↗' : 'JK Army 購買頁 ↗'}</a>
+            <span>${escapeHtml(r.part.brand)}${r.part.inStock ? '' : ' · 暫缺'}</span>
+            <a href="${escapeHtml(r.part.url)}" target="_blank" rel="noopener">${r.part.store === 'Bang Bang' ? 'Bang Bang 購買頁 ↗' : 'JK Army 購買頁 ↗'}</a>
           </div>
         </div>
       `).join('')}
 
-      <div class="bom-section-title">IPSC 必改內部升級件（勾選計入總價）</div>
-      ${allInternals.map((p) => `
-        <label class="internal-check-row">
-          <input type="checkbox" class="chk-internal" data-id="${p.id}" ${selectedIntSet.has(p.id) ? 'checked' : ''} />
-          <div style="flex:1;min-width:0">
-            <div class="bom-row-top">
-              <span style="font-size:11px;font-weight:700;color:var(--text-1)">${p.brand}</span>
-              <span class="bom-price">${formatPrice(p.priceUsd, this.currency)}</span>
-            </div>
-            <div class="bom-name" style="margin:2px 0">${p.name}</div>
-            <div class="bom-link-row">
-              <span>${p.inStock ? '現貨' : '暫缺'}</span>
-              <a href="${p.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">商品頁 ↗</a>
-            </div>
-          </div>
-        </label>
-      `).join('')}
+      <div class="bom-section-head">
+        <div class="bom-section-title" style="margin:0">IPSC 必改內部升級件（勾選計入總價）</div>
+        <span id="bomInternalsMeta" class="bom-internals-meta">${q ? `${filteredInternals.length} / ${allInternals.length}` : `${allInternals.length} 款`}</span>
+      </div>
+      <div class="part-search-box bom-internals-search">
+        <span class="part-search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="internalsSearchInput"
+          class="part-search-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="搜尋內部升級件（品牌 / 名稱 / 現貨）..."
+          value="${escapeHtml(this.internalsSearchQuery)}"
+        />
+        <button
+          id="btnClearInternalsSearch"
+          type="button"
+          class="part-search-clear ${this.internalsSearchQuery ? '' : 'hidden'}"
+          title="清除搜尋 (Esc)"
+          aria-label="清除搜尋"
+        >✕</button>
+      </div>
+      <div id="bomInternalsList">
+        ${this._renderBomInternalsHtml(allInternals, selectedIntSet)}
+      </div>
     `;
 
-    container.querySelectorAll('.chk-internal').forEach((chk) => {
-      chk.addEventListener('change', () => {
-        const set = new Set(this.config.selectedInternals || []);
-        if (chk.checked) set.add(chk.dataset.id);
-        else set.delete(chk.dataset.id);
-        this.config.selectedInternals = Array.from(set);
-        this.persistLocal();
-        this._renderBom();
+    const bindInternalListEvents = () => {
+      const listEl = container.querySelector('#bomInternalsList');
+      if (!listEl) return;
+
+      listEl.querySelectorAll('.chk-internal').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          const set = new Set(this.config.selectedInternals || []);
+          if (chk.checked) set.add(chk.dataset.id);
+          else set.delete(chk.dataset.id);
+          this.config.selectedInternals = Array.from(set);
+          this.persistLocal();
+          this._updateBomHeaderTotals();
+        });
       });
+
+      listEl.querySelector('#btnResetInternalsSearch')?.addEventListener('click', () => {
+        this.internalsSearchQuery = '';
+        const inp = container.querySelector('#internalsSearchInput');
+        if (inp) {
+          inp.value = '';
+          inp.focus();
+        }
+        container.querySelector('#btnClearInternalsSearch')?.classList.add('hidden');
+        refreshInternalsList();
+      });
+    };
+
+    const refreshInternalsList = () => {
+      const listEl = container.querySelector('#bomInternalsList');
+      const curSet = new Set(this.config.selectedInternals || []);
+      if (listEl) {
+        listEl.innerHTML = this._renderBomInternalsHtml(allInternals, curSet);
+        bindInternalListEvents();
+      }
+      const metaEl = container.querySelector('#bomInternalsMeta');
+      if (metaEl) {
+        const matched = filterParts(allInternals, { query: this.internalsSearchQuery });
+        metaEl.textContent = this.internalsSearchQuery.trim()
+          ? `${matched.length} / ${allInternals.length}`
+          : `${allInternals.length} 款`;
+      }
+    };
+
+    const intSearchInput = container.querySelector('#internalsSearchInput');
+    const intClearBtn = container.querySelector('#btnClearInternalsSearch');
+    if (intSearchInput) {
+      intSearchInput.addEventListener('input', (e) => {
+        this.internalsSearchQuery = e.target.value;
+        intClearBtn?.classList.toggle('hidden', !this.internalsSearchQuery);
+        refreshInternalsList();
+      });
+      intSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.internalsSearchQuery) {
+          e.preventDefault();
+          this.internalsSearchQuery = '';
+          intSearchInput.value = '';
+          intClearBtn?.classList.add('hidden');
+          refreshInternalsList();
+        }
+      });
+    }
+    intClearBtn?.addEventListener('click', () => {
+      this.internalsSearchQuery = '';
+      if (intSearchInput) {
+        intSearchInput.value = '';
+        intSearchInput.focus();
+      }
+      intClearBtn.classList.add('hidden');
+      refreshInternalsList();
     });
+
+    bindInternalListEvents();
   }
 
   /**
-   * Called when user clicks "⚡ 套用到 3D" on any real JK Army SKU in the Catalog Explorer!
+   * Called when user clicks "⚡ 套用到 3D" or "🧩 套用整組套件" on any real SKU in the Catalog Explorer!
    */
   applyCatalogPartTo3D(part, switchTab = true) {
+    if (part.category === 'kits' && part.kitSpec) {
+      this.applyKitPart(part, { switchTab, applyFinishHint: true });
+      return;
+    }
+
     if (part.category === 'internals') {
       const set = new Set(this.config.selectedInternals || []);
       set.add(part.id);
@@ -1116,6 +1976,17 @@ class AppController {
       this.syncAll(false);
       this.showToast(`⚙️ 已加入內部升級件到配單：${part.brand}`);
       return;
+    }
+
+    // If user explicitly applies a standalone part whose slot is locked by an active kit,
+    // detach the active kit cleanly so the build switches to loose-part pricing without conflict.
+    const activeKit = resolveActiveKit(this.config, this.parts);
+    const lockedSlots = getKitLockedSlots(activeKit);
+    let detachedKitName = null;
+    if (activeKit && lockedSlots.has(part.partSlot)) {
+      detachedKitName = activeKit.brand;
+      this.config.activeKitId = null;
+      if (this.config.selectedSkus) delete this.config.selectedSkus.kit;
     }
 
     if (!this.config.selectedSkus) this.config.selectedSkus = {};
@@ -1143,6 +2014,10 @@ class AppController {
       this.config.outerBarrel = st;
       if (finishId) this.config.finishes.outerBarrel = { finishId };
       this.activePartTab = 'outerBarrel';
+    } else if (slot === 'guideRod') {
+      this.config.guideRodStyle = st;
+      if (finishId) this.config.finishes.guideRod = { finishId };
+      this.activePartTab = 'guideRod';
     } else if (slot === 'compensator') {
       this.config.compensator = st;
       if (finishId) this.config.finishes.compensator = { finishId };
@@ -1188,7 +2063,8 @@ class AppController {
       document.getElementById('tabBtnStudio').click();
     }
     this.syncAll(true);
-    this.showToast(`⚡ 已裝配到 3D 手槍：${part.brand} ${part.inStock ? '' : '(暫缺預覽) '}${part.categoryLabelZh}`);
+    const detachNote = detachedKitName ? `（已自動解除 ${detachedKitName} 套件綁定轉為散件）` : '';
+    this.showToast(`⚡ 已裝配到 3D 手槍：${part.brand} ${part.inStock ? '' : '(暫缺預覽) '}${part.categoryLabelZh}${detachNote}`);
   }
 }
 

@@ -139,6 +139,7 @@ CATEGORY_PAGES = [
 ]
 
 CATEGORY_META = {
+    "kits": {"labelZh": "完整套件 Kits & Sets", "labelEn": "Complete Kits & Sets", "slot": "kit", "targetCount": 20},
     "slides": {"labelZh": "滑套 Slides", "labelEn": "Slides", "slot": "slide", "targetCount": 12},
     "frames": {"labelZh": "下身槍架 Frames", "labelEn": "Frames", "slot": "frame", "targetCount": 8},
     "grips": {"labelZh": "握把 Grips", "labelEn": "Grips", "slot": "grip", "targetCount": 9},
